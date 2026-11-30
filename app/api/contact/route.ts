@@ -1,15 +1,60 @@
 import { NextResponse } from "next/server";
-// Set CONTACT_WEBHOOK_URL (e.g. a Formspree/Make/Slack-compatible endpoint) to deliver messages.
-// Without it this returns 503 and the form falls back to the visitor's email app.
+
+export const runtime = "nodejs";
+
 export async function POST(req: Request) {
-  let b: { name?: string; email?: string; message?: string; website?: string };
-  try { b = await req.json(); } catch { return NextResponse.json({ error: "Invalid request" }, { status: 400 }); }
-  if (b.website) return NextResponse.json({ ok: true }); // honeypot
-  const name = (b.name ?? "").trim(), email = (b.email ?? "").trim(), message = (b.message ?? "").trim();
-  if (!name || name.length > 100 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || message.length < 5 || message.length > 3000)
-    return NextResponse.json({ error: "Please check your name, email and message." }, { status: 422 });
-  const url = process.env.CONTACT_WEBHOOK_URL;
-  if (!url) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ name, email, message }) });
-  return r.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Delivery failed" }, { status: 502 });
+  let body: { name?: string; email?: string; subject?: string; message?: string; website?: string };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  if (body.website) return NextResponse.json({ ok: true });
+
+  const name = (body.name ?? "").trim();
+  const email = (body.email ?? "").trim();
+  const subject = (body.subject ?? "").trim();
+  const message = (body.message ?? "").trim();
+
+  const emailParts = email.split("@");
+  const emailValid = emailParts.length === 2 && Boolean(emailParts[0]) && Boolean(emailParts[1]) &&
+    emailParts[1].includes(".") && !/\s/.test(email);
+
+  if (
+    !name || name.length > 100 ||
+    !emailValid || email.length > 150 ||
+    !subject || subject.length > 150 ||
+    message.length < 5 || message.length > 2000
+  ) {
+    return NextResponse.json({ error: "Please check the name, email, subject and message fields." }, { status: 422 });
+  }
+
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+  if (!supabaseUrl || !publishableKey) {
+    return NextResponse.json({ error: "Contact storage is not configured yet." }, { status: 503 });
+  }
+
+  try {
+    const baseUrl = supabaseUrl.endsWith("/") ? supabaseUrl.slice(0, -1) : supabaseUrl;
+    const response = await fetch(`${baseUrl}/rest/v1/contact_messages`, {
+      method: "POST",
+      headers: {
+        apikey: publishableKey,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({ name, email, subject, message }),
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      console.error("Supabase contact insert failed:", response.status);
+      return NextResponse.json({ error: "The message could not be saved. Please try again later." }, { status: 502 });
+    }
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: "Could not reach the message database. Please try again." }, { status: 502 });
+  }
 }

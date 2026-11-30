@@ -12,7 +12,7 @@ export default function Loader() {
   useEffect(() => {
     const timer = window.setTimeout(
       () => setVisible(false),
-      reduceMotion ? 950 : 2450,
+      reduceMotion ? 850 : 4200,
     );
     return () => window.clearTimeout(timer);
   }, [reduceMotion]);
@@ -24,8 +24,8 @@ export default function Loader() {
       y: 0,
       filter: "blur(0px)",
       transition: {
-        delay: reduceMotion ? 0 : 0.28 + index * 0.34,
-        duration: reduceMotion ? 0.15 : 0.58,
+        delay: reduceMotion ? 0 : 0.2 + index * 0.9,
+        duration: reduceMotion ? 0.15 : 0.48,
         ease: [0.22, 1, 0.36, 1] as const,
       },
     }),
@@ -104,7 +104,7 @@ export default function Loader() {
                 animate={{ scaleX: 1 }}
                 transition={{
                   delay: reduceMotion ? 0 : 0.35,
-                  duration: reduceMotion ? 0.3 : 1.75,
+                  duration: reduceMotion ? 0.2 : 3.45,
                   ease: "easeInOut",
                 }}
                 className="h-full origin-left bg-gradient-to-r from-emerald-300 via-cyan to-violet"
@@ -114,7 +114,7 @@ export default function Loader() {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: reduceMotion ? 0 : 1.25, duration: 0.35 }}
+              transition={{ delay: reduceMotion ? 0 : 3.55, duration: 0.35 }}
               className="mt-4 text-[9px] font-medium tracking-[0.3em] text-mist/45"
             >
               CURIOSITY INTO CREATION
