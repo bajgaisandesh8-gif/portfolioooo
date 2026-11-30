@@ -34,10 +34,13 @@ export default function Hero() {
         <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.78}} className="mt-5 max-w-xl text-sm leading-7 text-mist sm:text-base">
           I’m a Computer Science student from Itahari, Nepal, focused on cybersecurity, networking and software development. I learn by building, testing ideas in controlled labs, and documenting what actually works.
         </motion.p>
-        <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.95}} className="mt-8 flex flex-wrap gap-3">
+        <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.88}} className="mt-8 max-w-xl">
+          <CommandPalette/>
+          <p className="mt-2 pl-1 text-[10px] tracking-wide text-mist/65">Search projects, skills and sections · or press Ctrl K</p>
+        </motion.div>
+        <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:1}} className="mt-5 flex flex-wrap gap-3">
           <Magnetic><a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-volt to-violet px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_35px_-18px_#3b82ff]">Explore projects <ArrowDown size={16}/></a></Magnetic>
           <Magnetic><a href="#topology" className="glass inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold hover:border-cyan/50"><Compass size={16}/> Explore my map</a></Magnetic>
-          <CommandPalette/>
         </motion.div>
         <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.1}} className="mt-12 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="hero-metric"><span>BASED IN</span><strong>Itahari, Nepal</strong></div>
