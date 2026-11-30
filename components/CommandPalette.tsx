@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Command, Search, X } from "lucide-react";
 
-const commands = [
+type PortfolioCommand = { label: string; detail: string; keywords: string; section?: string; href?: string };
+
+const commands: PortfolioCommand[] = [
   { label: "Home", detail: "Back to the introduction", section: "top", keywords: "hero introduction" },
   { label: "Technical map", detail: "Explore the capability map", section: "topology", keywords: "network skills map" },
   { label: "About", detail: "Read about my direction", section: "about", keywords: "profile story" },
@@ -23,6 +25,7 @@ export default function CommandPalette() {
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -56,7 +59,7 @@ export default function CommandPalette() {
     setActive(0);
   }, [query]);
 
-  function runCommand(item: (typeof commands)[number]) {
+  function runCommand(item: PortfolioCommand) {
     setOpen(false);
     if (item.href) {
       window.open(item.href, "_blank", "noopener,noreferrer");
@@ -64,6 +67,23 @@ export default function CommandPalette() {
     }
     if (item.section) {
       window.location.hash = item.section;
+    }
+  }
+
+  function handleDialogKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.key !== "Tab") return;
+    const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusable?.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   }
 
@@ -106,6 +126,8 @@ export default function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="command-title"
+            ref={panelRef}
+            onKeyDown={handleDialogKeyDown}
             className="command-panel glass w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl"
           >
             <div className="flex items-center gap-3 border-b border-white/10 px-4">
