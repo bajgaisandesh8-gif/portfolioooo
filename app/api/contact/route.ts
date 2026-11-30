@@ -37,7 +37,8 @@ export async function POST(req: Request) {
   }
 
   try {
-    const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/contact_messages`, {
+    const baseUrl = supabaseUrl.endsWith("/") ? supabaseUrl.slice(0, -1) : supabaseUrl;
+    const response = await fetch(`${baseUrl}/rest/v1/contact_messages`, {
       method: "POST",
       headers: {
         apikey: publishableKey,
