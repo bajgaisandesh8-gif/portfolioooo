@@ -581,3 +581,76 @@ body::after {
     font-size: 12px;
   }
 }
+
+
+/* Cinematic portfolio intro — restrained motion, real load readiness */
+.portfolio-intro {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(34,211,238,.11), transparent 34%),
+    radial-gradient(ellipse at 12% 82%, rgba(139,92,246,.12), transparent 38%),
+    #05080b;
+}
+.portfolio-intro-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .32;
+  background-image:
+    linear-gradient(rgba(131,214,174,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(131,214,174,.055) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+.portfolio-intro-orbit {
+  position: absolute;
+  width: min(75vw, 760px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(131,214,174,.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.portfolio-intro-orbit-one {
+  transform: translate(36%, -28%) scaleY(.42) rotate(-28deg);
+}
+.portfolio-intro-orbit-two {
+  width: min(100vw, 1080px);
+  border-color: rgba(34,211,238,.09);
+  transform: translate(-34%, 38%) scaleY(.32) rotate(24deg);
+}
+.portfolio-intro-content {
+  text-shadow: 0 12px 70px rgba(0,0,0,.28);
+}
+.portfolio-intro-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(131,214,174,.9), rgba(34,211,238,.55), rgba(139,92,246,.18), transparent);
+}
+.portfolio-intro-pulse {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #83d6ae;
+  box-shadow: 0 0 14px rgba(131,214,174,.8);
+}
+.portfolio-intro-pulse::after {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(131,214,174,.45);
+  border-radius: inherit;
+  content: "";
+  animation: intro-pulse 1.8s ease-out infinite;
+}
+@keyframes intro-pulse {
+  0% { transform: scale(.55); opacity: .9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@media (max-width: 480px) {
+  .portfolio-intro-content { width: min(88vw, 720px); }
+  .portfolio-intro-content > div:first-child { margin-bottom: 2rem; }
+  .portfolio-intro-content > div:last-of-type { letter-spacing: .12em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-intro-pulse::after { animation: none; }
+}
