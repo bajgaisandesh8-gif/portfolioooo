@@ -29,7 +29,7 @@ export function Topology() {
         <div className="topology-grid">
           <div className="topology-lines" aria-hidden="true"><svg viewBox="0 0 600 420" preserveAspectRatio="none"><path d="M300 210L105 75M300 210L300 55M300 210L495 75M300 210L105 345M300 210L300 365M300 210L495 345"/></svg></div>
           <div className="topology-center"><span>SB</span><strong>SANDESH</strong><small>TECH EXPLORER</small></div>
-          {capabilityNodes.map((node,index)=><button key={node.id} type="button" onClick={()=>setActive(node.id)} aria-pressed={active===node.id} className={`topology-node topology-node-${index} ${active===node.id?"is-active":""}`} style={{"--node-color":node.color} as React.CSSProperties}><span className="topology-node-dot"/><strong>{node.label}</strong><small>{node.sub}</small></button>)}
+          {capabilityNodes.map((node,index)=><button key={node.id} type="button" onClick={()=>setActive(node.id)} aria-pressed={active===node.id} className={`topology-node topology-node-${index} ${active===node.id?"is-active":""}`} style={{color:node.color}}><span className="topology-node-dot"/><strong>{node.label}</strong><small>{node.sub}</small></button>)}
         </div>
         <motion.div key={selected.id} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} className="topology-detail" aria-live="polite">
           <div><span className="text-[10px] font-bold tracking-[.18em]" style={{color:selected.color}}>CAPABILITY NODE / {String(capabilityNodes.findIndex((n)=>n.id===selected.id)+1).padStart(2,"0")}</span><h3 className="mt-2 font-display text-2xl font-bold">{selected.label}</h3><p className="mt-2 max-w-2xl text-sm leading-7 text-mist">{selected.detail}</p></div>
