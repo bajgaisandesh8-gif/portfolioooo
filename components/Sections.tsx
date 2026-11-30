@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Github, Linkedin, Instagram, Twitter, ExternalLink, ChevronDown, Trophy, Send, Mail, Check } from "lucide-react";
-import { story, skills, projects, achievements, journey, profile, type Project } from "@/lib/data";
+import { story, skills, projects, achievements, journey, capabilityNodes, profile, type Project } from "@/lib/data";
 import Magnetic from "./Magnetic";
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.6 } };
@@ -19,10 +19,32 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
   );
 }
 
+export function Topology() {
+  const [active,setActive]=useState("networking");
+  const selected=capabilityNodes.find((node)=>node.id===active) ?? capabilityNodes[0];
+  return (
+    <Section id="topology" title="Explore my technical map" intro="A connected view of what I’m learning, building and exploring. Select a node to see how each area fits into the bigger picture.">
+      <div className="topology-panel glass rounded-[1.75rem] p-5 sm:p-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-[10px] font-semibold tracking-[.18em] text-mist"><span className="inline-flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-emerald-300"/> PERSONAL CAPABILITY MAP</span><span>SELECT A NODE TO INSPECT</span></div>
+        <div className="topology-grid">
+          <div className="topology-lines" aria-hidden="true"><svg viewBox="0 0 600 420" preserveAspectRatio="none"><path d="M300 210L105 75M300 210L300 55M300 210L495 75M300 210L105 345M300 210L300 365M300 210L495 345"/></svg></div>
+          <div className="topology-center"><span>SB</span><strong>SANDESH</strong><small>TECH EXPLORER</small></div>
+          {capabilityNodes.map((node,index)=><button key={node.id} type="button" onClick={()=>setActive(node.id)} aria-pressed={active===node.id} className={`topology-node topology-node-${index} ${active===node.id?"is-active":""}`} style={{"--node-color":node.color} as React.CSSProperties}><span className="topology-node-dot"/><strong>{node.label}</strong><small>{node.sub}</small></button>)}
+        </div>
+        <motion.div key={selected.id} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} className="topology-detail" aria-live="polite">
+          <div><span className="text-[10px] font-bold tracking-[.18em]" style={{color:selected.color}}>CAPABILITY NODE / {String(capabilityNodes.findIndex((n)=>n.id===selected.id)+1).padStart(2,"0")}</span><h3 className="mt-2 font-display text-2xl font-bold">{selected.label}</h3><p className="mt-2 max-w-2xl text-sm leading-7 text-mist">{selected.detail}</p></div>
+          <a href={selected.id==="projects"?"#projects":selected.id==="learning"?"#journey":"#skills"} className="shrink-0 text-xs font-bold tracking-wider text-cyan hover:text-white">EXPLORE ↗</a>
+        </motion.div>
+        <p className="mt-5 text-xs leading-6 text-mist/70">This is a personal learning map, not a proficiency score or a claim of professional certification.</p>
+      </div>
+    </Section>
+  );
+}
+
 export function About() {
   const [i, setI] = useState(0);
   return (
-    <Section id="about" title="A personal story" intro="Technology enthusiast from Itahari, Nepal. Currently studying Grade 12 Science with Computer Science, aiming for a career in cybersecurity and software engineering. Pick a thread to follow.">
+    <Section id="about" title="Curiosity, with a direction" intro="I’m a Computer Science student in Itahari, Nepal. My current direction is cybersecurity, supported by networking fundamentals and the habit of building software to understand how systems work.">
       <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]">
         <ul className="space-y-2" role="tablist" aria-label="Interests">
           {story.map((s, n) => (
@@ -43,7 +65,7 @@ export function Skills() {
   const cur = skills[g], n = cur.items.length;
   const [hot, setHot] = useState<string | null>(null);
   return (
-    <Section id="skills" title="Tech ecosystem" intro="Everything here is student and project experience gained by learning and building, not professional expertise.">
+    <Section id="skills" title="Tools I’m learning with" intro="These are current study and project areas, not proficiency ratings. I care more about being clear on what I can demonstrate than attaching arbitrary percentages to skills.">
       <div className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
         <div className="flex gap-2 md:flex-col" role="tablist" aria-label="Skill categories">
           {skills.map((s, k) => <button key={s.group} role="tab" aria-selected={g === k} onClick={() => { setG(k); setHot(null); }} className={`rounded-full px-5 py-2.5 text-left font-display ${g === k ? "bg-gradient-to-r from-volt to-violet" : "glass text-mist hover:text-white"}`}>{s.group}</button>)}
@@ -90,7 +112,7 @@ function ProjectCard({ p }: { p: Project }) {
       <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className="glass h-full overflow-hidden rounded-2xl transition-transform duration-200 ease-out">
         <div className="h-32 border-b border-white/10 p-4" style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
         <div className="p-6">
-          <p className="text-xs" style={{ color: p.accent }}>{p.kind}</p>
+          <div className="flex items-center justify-between gap-2"><p className="text-xs" style={{ color: p.accent }}>{p.kind}</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-mist">{p.stage}</span></div>
           <h3 className="mt-1 font-display text-2xl font-bold">{p.title}</h3>
           <p className="mt-3 text-sm leading-relaxed text-mist">{p.desc}</p>
           <ul className="mt-4 flex flex-wrap gap-2">{p.tech.map((t) => <li key={t} className="rounded-md bg-white/5 px-2.5 py-1 text-xs">{t}</li>)}</ul>
@@ -108,7 +130,7 @@ function ProjectCard({ p }: { p: Project }) {
 }
 export function Projects() {
   return (
-    <Section id="projects" title="Selected projects" intro="Each project has its own colour and preview. Open one for more detail.">
+    <Section id="projects" title="Selected work" intro="A snapshot of projects at different stages. I label what is in development rather than presenting every idea as a finished product.">
       <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">{projects.map((p) => <ProjectCard key={p.title} p={p} />)}</div>
     </Section>
   );
@@ -184,7 +206,7 @@ export function Contact() {
   const field = "w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 outline-none transition placeholder:text-white/30 focus:border-cyan/70";
   const active = socials.filter(([k]) => profile.links[k]);
   return (
-    <Section id="contact" title="Have an idea? Let's build something meaningful." intro="Send a message about a project, collaboration or cybersecurity and code.">
+    <Section id="contact" title="Have an idea? Let's build something meaningful." intro="For project conversations, thoughtful collaborations or questions about what I’m building and learning.">
       <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
         <motion.form {...reveal} onSubmit={submit} className="glass space-y-4 rounded-2xl p-6">
           <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
