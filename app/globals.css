@@ -78,3 +78,26 @@ body::before {
   .hero-float-card { animation:none; }
   .topology-node { transition:none; }
 }
+
+
+/* Field notes: restrained, editorial cards */
+.field-note-card {
+  min-width: 0;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.field-note-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(131,214,174,.28);
+  background: linear-gradient(145deg,rgba(131,214,174,.055),rgba(255,255,255,.012));
+}
+@media (max-width:640px) {
+  .field-note-card { padding: 1.15rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .field-note-card { transition:none; }
+  .field-note-card:hover { transform:none; }
+}
