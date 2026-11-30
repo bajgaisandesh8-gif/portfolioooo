@@ -581,3 +581,35 @@ body::after {
     font-size: 12px;
   }
 }
+
+
+/* Cinematic welcome loader atmosphere */
+.loader-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, black 12%, transparent 76%);
+  opacity: .42;
+}
+.loader-glow {
+  width: min(58vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(100px);
+  pointer-events: none;
+  opacity: .13;
+}
+.loader-glow-one {
+  top: 8%;
+  left: -18%;
+  background: #34d399;
+}
+.loader-glow-two {
+  right: -20%;
+  bottom: 2%;
+  background: #6366f1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-grid { opacity: .2; }
+}
