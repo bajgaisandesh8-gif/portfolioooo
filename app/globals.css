@@ -491,3 +491,36 @@ body::after {
   .hero-float-label { animation: none; }
   .signal-track { transform: none; }
 }
+
+
+/* Skill buttons use a tactile keycap treatment inspired by interactive keyboard portfolios. */
+.skill-key {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,.095), rgba(255,255,255,.035));
+  box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 8px 18px rgba(0,0,0,.16);
+  transform: translateY(0);
+}
+
+.skill-key:hover,
+.skill-key:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(34,211,238,.55);
+  box-shadow: 0 7px 0 rgba(0,0,0,.42), 0 12px 24px rgba(34,211,238,.08);
+}
+
+.skill-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0,0,0,.55);
+}
+
+.skill-key.is-selected {
+  background: linear-gradient(180deg, rgba(34,211,238,.16), rgba(34,211,238,.055));
+  box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 0 22px rgba(34,211,238,.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-key { transition: none; }
+  .skill-key:hover,
+  .skill-key:focus-visible,
+  .skill-key:active { transform: none; }
+}
