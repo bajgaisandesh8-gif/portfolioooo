@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import Magnetic from "./Magnetic";
 import CommandPalette from "./CommandPalette";
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
+const PORTRAIT_SRC = "https://bajgaisandesh8-gif.github.io/sandesh/ASSETS/IMAGES/myphoto.jpg";
 
 export default function Hero() {
   const [webgl, setWebgl] = useState(false);
@@ -28,10 +29,10 @@ export default function Hero() {
           <motion.span initial={{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:.75,delay:.38}} className="grad block">BAJGAI<span className="text-cyan">.</span></motion.span>
         </h1>
         <motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.6}} className="mt-8 max-w-2xl font-display text-xl leading-snug text-white/90 sm:text-2xl">
-          Building networks. Engineering software. Exploring cybersecurity.
+          Curious about what happens beneath the screen — from networks and systems to the security that keeps them working.
         </motion.p>
         <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.78}} className="mt-5 max-w-xl text-sm leading-7 text-mist sm:text-base">
-          I’m a Computer Science student from Itahari, Nepal, learning how technology works beneath the surface — then turning that curiosity into practical projects.
+          I’m a Computer Science student from Itahari, Nepal, focused on cybersecurity, networking and software development. I learn by building, testing ideas in controlled labs, and documenting what actually works.
         </motion.p>
         <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.95}} className="mt-8 flex flex-wrap gap-3">
           <Magnetic><a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-volt to-violet px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_35px_-18px_#3b82ff]">Explore projects <ArrowDown size={16}/></a></Magnetic>
@@ -46,7 +47,7 @@ export default function Hero() {
       </div>
       <div className="relative mx-auto h-[390px] w-full max-w-[520px] sm:h-[540px] lg:h-[660px]">
         <div className="hero-photo-glow absolute inset-[8%] rounded-[2rem] blur-3xl"/>
-        {!webgl && <div className="absolute inset-0 grid place-items-center"><div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-[1.6rem] border border-white/20 shadow-2xl"><Image src="/sandesh.jpg" alt="Portrait of Sandesh Bajgai" fill priority sizes="(min-width:1024px) 480px, 80vw" className="object-cover"/></div></div>}
+        {!webgl && <div className="absolute inset-0 grid place-items-center"><div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-[1.6rem] border border-white/20 shadow-2xl"><Image src={PORTRAIT_SRC} alt="Portrait of Sandesh Bajgai" fill priority sizes="(min-width:1024px) 480px, 80vw" className="object-cover"/></div></div>}
         {webgl && <><Scene/><span className="sr-only">Interactive 3D portrait scene of Sandesh Bajgai</span></>}
         <div className="hero-float-label hero-float-label-one" aria-hidden="true">CYBERSECURITY <span>01</span></div>
         <div className="hero-float-label hero-float-label-two" aria-hidden="true">NETWORKING <span>02</span></div>
