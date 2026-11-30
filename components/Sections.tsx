@@ -200,7 +200,7 @@ function Art({ k, c }: { k: Project["art"]; c: string }) {
     {k === "audit" && <><path d="M100 8l40 14v26c0 18-16 30-40 38-24-8-40-20-40-38V22z" {...s} /><path d="M82 46l14 14 26-28" {...s} /></>}
   </svg>);
 }
-function ProjectCard({ p }: { p: Project }) {
+function ProjectCard({ p, index }: { p: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const move = (e: React.MouseEvent) => {
@@ -209,9 +209,9 @@ function ProjectCard({ p }: { p: Project }) {
     el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
   };
   return (
-    <motion.div {...reveal} className="[perspective:900px]">
+    <motion.div {...reveal} className={`[perspective:900px] ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
       <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className="glass h-full overflow-hidden rounded-2xl transition-transform duration-200 ease-out">
-        <div className="h-32 border-b border-white/10 p-4" style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
+        <div className={`${index < 2 ? "h-40 sm:h-48" : "h-32"} border-b border-white/10 p-4` style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
         <div className="p-6">
           <div className="flex items-center justify-between gap-2"><p className="text-xs" style={{ color: p.accent }}>{p.kind}</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-mist">{p.stage}</span></div>
           <h3 className="mt-1 font-display text-2xl font-bold">{p.title}</h3>
@@ -232,7 +232,7 @@ function ProjectCard({ p }: { p: Project }) {
 export function Projects() {
   return (
     <Section id="projects" title="Selected work" intro="A snapshot of projects at different stages. I label what is in development rather than presenting every idea as a finished product.">
-      <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">{projects.map((p) => <ProjectCard key={p.title} p={p} />)}</div>
+      <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-6">{projects.map((p, index) => <ProjectCard key={p.title} p={p} index={index} />)}</div>
     </Section>
   );
 }
