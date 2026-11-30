@@ -145,25 +145,23 @@ export default function Hero() {
 
       <div className="relative mx-auto h-[390px] w-full max-w-[520px] sm:h-[540px] lg:h-[660px]">
         <div className="hero-photo-glow absolute inset-[8%] rounded-[2rem] blur-3xl" />
-        {!webgl && (
-          <div className="absolute inset-0 grid place-items-center">
-            <div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-[1.6rem] border border-white/20 shadow-2xl">
-              <Image
-                src={PORTRAIT_SRC}
-                alt="Portrait of Sandesh Bajgai"
-                fill
-                priority
-                sizes="(min-width:1024px) 480px, 80vw"
-                className="object-cover"
-              />
-            </div>
+        <div className="absolute inset-0 grid place-items-center">
+          <div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-[1.6rem] border border-white/20 shadow-2xl">
+            <Image
+              src={PORTRAIT_SRC}
+              alt="Portrait of Sandesh Bajgai"
+              fill
+              priority
+              sizes="(min-width:1024px) 480px, 80vw"
+              className="object-cover"
+            />
           </div>
-        )}
+        </div>
         {webgl && (
-          <>
+          <div className="absolute inset-0">
             <Scene />
             <span className="sr-only">Interactive 3D portrait scene of Sandesh Bajgai</span>
-          </>
+          </div>
         )}
         <div className="hero-float-label hero-float-label-one" aria-hidden="true">
           CYBERSECURITY <span>01</span>
