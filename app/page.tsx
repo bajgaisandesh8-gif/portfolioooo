@@ -8,13 +8,40 @@ import { Topology, About, Skills, Projects, Achievements, Journey, Contact, Foot
 import { profile } from "@/lib/data";
 
 export default function Page() {
-  const ld = { "@context":"https://schema.org","@type":"Person",name:profile.name,address:{"@type":"PostalAddress",addressLocality:"Itahari",addressCountry:"NP"},alumniOf:profile.college,knowsAbout:["Cybersecurity","Networking","Software Development","Linux"] };
-  return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/>
-    <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-black focus:p-3">Skip to content</a>
-    <Loader/>
-    <Nav/>
-    <main><Hero/><SignalTicker/><Topology/><About/><Skills/><FieldNotes/><NetworkGallery/><Projects/><Journey/><Achievements/><Contact/></main>
-    <Footer/>
-  </>;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    address: { "@type": "PostalAddress", addressLocality: "Itahari", addressCountry: "NP" },
+    alumniOf: profile.college,
+    knowsAbout: ["Cybersecurity", "Networking", "Software Development", "Linux"],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <a
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-black focus:p-3"
+      >
+        Skip to content
+      </a>
+      <Loader />
+      <Nav />
+      <main>
+        <Hero />
+        <SignalTicker />
+        <Topology />
+        <About />
+        <Projects />
+        <Skills />
+        <FieldNotes />
+        <NetworkGallery />
+        <Achievements />
+        <Journey />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
 }

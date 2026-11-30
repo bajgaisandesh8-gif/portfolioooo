@@ -549,3 +549,35 @@ body::after {
 @media (max-width: 640px) {
   .portfolio-search-shell { min-height: 54px; }
 }
+
+
+/* Editorial hero identity and rotating role line */
+.hero-role {
+  color: var(--text);
+}
+.hero-role-mark {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 5px rgba(131,214,174,.09), 0 0 20px rgba(131,214,174,.55);
+}
+.hero-role > span:last-child {
+  min-width: 0;
+}
+.hero-role .grad {
+  font-weight: 800;
+}
+.hero-metric strong {
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 420px) {
+  .hero-role {
+    gap: 9px;
+    font-size: 12px;
+  }
+}
