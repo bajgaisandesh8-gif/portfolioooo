@@ -184,15 +184,15 @@ export function Skills() {
               </div>
               {activeTools.map((tool, index) => {
                 const angle = (index / activeTools.length) * Math.PI * 2 - Math.PI / 2;
-                const x = Math.cos(angle) * 142, y = Math.sin(angle) * 142;
+                const x = Math.cos(angle) * 124, y = Math.sin(angle) * 124;
                 const isSelected = selectedTool === tool.name;
                 return (
                   <motion.button key={tool.name} type="button" aria-label={"Show " + tool.name + " learning details"} aria-pressed={isSelected}
                     onClick={() => setSelectedTool((current) => current === tool.name ? null : tool.name)}
                     initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1, y: [0, -7, 0] }}
                     transition={{ opacity: { duration: 0.25 }, scale: { duration: 0.3 }, y: { duration: 3.2 + index * 0.25, repeat: Infinity, ease: "easeInOut", delay: index * 0.12 } }}
-                    style={{ left: "calc(50% + " + x + "px)", top: "calc(50% + " + y + "px)" }}
-                    className={"absolute z-20 grid h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl border bg-[#0b110e]/95 p-3 shadow-xl transition " + (isSelected ? "border-emerald-100/80 shadow-[0_0_28px_-8px_rgba(185,232,196,.65)]" : "border-white/10 hover:border-emerald-100/50")}>
+                    style={{ left: "calc(50% + " + x + "px - 34px)", top: "calc(50% + " + y + "px - 34px)" }}
+                    className={"absolute z-20 grid h-[68px] w-[68px] place-items-center rounded-2xl border bg-[#0b110e]/95 p-3 shadow-xl transition " + (isSelected ? "border-emerald-100/80 shadow-[0_0_28px_-8px_rgba(185,232,196,.65)]" : "border-white/10 hover:border-emerald-100/50")}>
                     <img src={"https://cdn.simpleicons.org/" + tool.slug + "/" + tool.color} alt={tool.name + " logo"} className="h-9 w-9 object-contain" loading="lazy" />
                     <span className="mt-1 max-w-full truncate text-[8px] font-semibold text-white/75">{tool.name}</span>
                   </motion.button>
