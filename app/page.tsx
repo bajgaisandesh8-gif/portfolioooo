@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Loader from "@/components/Loader";
+import Cursor from "@/components/Cursor";
 import Hero from "@/components/Hero";
 import FieldNotes from "@/components/FieldNotes";
 import NetworkGallery from "@/components/NetworkGallery";
@@ -27,6 +28,7 @@ export default function Page() {
         Skip to content
       </a>
       <Loader />
+      <Cursor />
       <Nav />
       <main>
         <Hero />
