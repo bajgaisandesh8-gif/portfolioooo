@@ -121,7 +121,7 @@ export function Skills() {
   return (
     <Section id="skills" title="Tools I’m learning with" intro="These are current study and project areas, not proficiency ratings. I care more about being clear on what I can demonstrate than attaching arbitrary percentages to skills.">
       <div className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
-        <div className="flex gap-2 md:flex-col" role="tablist" aria-label="Skill categories" aria-orientation="vertical">
+        <div className="flex flex-col gap-2" role="tablist" aria-label="Skill categories" aria-orientation="vertical">
           {skills.map((s, k) => (
             <button
               key={s.group}
