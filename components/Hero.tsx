@@ -1,13 +1,29 @@
 "use client";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Compass } from "lucide-react";
+import { useEffect, useState } from "react";
 import Magnetic from "./Magnetic";
 import CommandPalette from "./CommandPalette";
 import RotatingRole from "./RotatingRole";
 
+const Scene = dynamic(() => import("./Scene"), { ssr: false });
+const PORTRAIT_SRC = "https://bajgaisandesh8-gif.github.io/sandesh/ASSETS/IMAGES/myphoto.jpg";
 
 export default function Hero() {
+  const [webgl, setWebgl] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      const canvas = document.createElement("canvas");
+      setWebgl(!!(canvas.getContext("webgl2") || canvas.getContext("webgl")));
+    } catch {
+      setWebgl(false);
+    }
+  }, []);
+
   return (
     <section
       id="top"
@@ -129,11 +145,26 @@ export default function Hero() {
 
       <div className="relative mx-auto h-[390px] w-full max-w-[520px] sm:h-[540px] lg:h-[660px]">
         <div className="hero-photo-glow absolute inset-[8%] rounded-[2rem] blur-3xl" />
-        <div className="absolute inset-0 grid place-items-center">
-          <div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-[1.6rem] border border-emerald-100/25 bg-emerald-100/[.03] shadow-2xl">
-            <Image src="/sandesh.jpg" alt="Portrait of Sandesh Bajgai" fill priority sizes="(min-width:1024px) 480px, 80vw" className="object-cover" />
+        {!webgl && (
+          <div className="absolute inset-0 grid place-items-center">
+            <div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-[1.6rem] border border-white/20 shadow-2xl">
+              <Image
+                src={PORTRAIT_SRC}
+                alt="Portrait of Sandesh Bajgai"
+                fill
+                priority
+                sizes="(min-width:1024px) 480px, 80vw"
+                className="object-cover"
+              />
+            </div>
           </div>
-        </div>
+        )}
+        {webgl && (
+          <>
+            <Scene />
+            <span className="sr-only">Interactive 3D portrait scene of Sandesh Bajgai</span>
+          </>
+        )}
         <div className="hero-float-label hero-float-label-one" aria-hidden="true">
           CYBERSECURITY <span>01</span>
         </div>
