@@ -20,22 +20,51 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
 }
 
 export function Topology() {
-  const [active,setActive]=useState("networking");
-  const selected=capabilityNodes.find((node)=>node.id===active) ?? capabilityNodes[0];
+  const [active, setActive] = useState("networking");
+  const selected = capabilityNodes.find((node) => node.id === active) ?? capabilityNodes[0];
+  const nodePositions = [
+    { x: 400, y: 52 }, { x: 654, y: 165 }, { x: 654, y: 395 },
+    { x: 400, y: 508 }, { x: 146, y: 395 }, { x: 146, y: 165 },
+  ];
   return (
     <Section id="topology" title="Explore my technical map" intro="A connected view of what I’m learning, building and exploring. Select a node to see how each area fits into the bigger picture.">
       <div className="topology-panel glass rounded-[1.75rem] p-5 sm:p-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-[10px] font-semibold tracking-[.18em] text-mist"><span className="inline-flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-emerald-300"/> PERSONAL CAPABILITY MAP</span><span>SELECT A NODE TO INSPECT</span></div>
-        <div className="topology-grid">
-          <div className="topology-lines" aria-hidden="true"><svg viewBox="0 0 600 420" preserveAspectRatio="none"><path d="M300 210L105 75M300 210L300 55M300 210L495 75M300 210L105 345M300 210L300 365M300 210L495 345"/></svg></div>
-          <div className="topology-center"><span>SB</span><strong>SANDESH</strong><small>TECH EXPLORER</small></div>
-          {capabilityNodes.map((node,index)=><button key={node.id} type="button" onClick={()=>setActive(node.id)} aria-pressed={active===node.id} className={`topology-node topology-node-${index} ${active===node.id?"is-active":""}`} style={{color:node.color}}><span className="topology-node-dot"/><strong>{node.label}</strong><small>{node.sub}</small></button>)}
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-[10px] font-semibold tracking-[.18em] text-mist">
+          <span className="inline-flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-emerald-200" /> LIVE LEARNING NETWORK</span>
+          <span>CHOOSE A NODE TO EXPLORE</span>
         </div>
-        <motion.div key={selected.id} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} className="topology-detail" aria-live="polite">
-          <div><span className="text-[10px] font-bold tracking-[.18em]" style={{color:selected.color}}>CAPABILITY NODE / {String(capabilityNodes.findIndex((n)=>n.id===selected.id)+1).padStart(2,"0")}</span><h3 className="mt-2 font-display text-2xl font-bold">{selected.label}</h3><p className="mt-2 max-w-2xl text-sm leading-7 text-mist">{selected.detail}</p></div>
-          <a href={selected.id==="projects"?"#projects":selected.id==="learning"?"#journey":"#skills"} className="shrink-0 text-xs font-bold tracking-wider text-cyan hover:text-white">EXPLORE ↗</a>
+        <div className="topology-stage">
+          <svg className="topology-lines" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true">
+            {nodePositions.map((point, index) => {
+              const cx = 400, cy = 280;
+              const mx = (cx + point.x) / 2 + (point.x - cx) * 0.08;
+              const my = (cy + point.y) / 2 + (point.y - cy) * 0.08;
+              return <path key={capabilityNodes[index].id} d={`M ${cx} ${cy} Q ${mx} ${my} ${point.x} ${point.y}`} className={active === capabilityNodes[index].id ? "topology-edge is-active" : "topology-edge"} />;
+            })}
+            <circle className="topology-pulse" r="4">
+              <animateMotion dur="3.8s" repeatCount="indefinite" path="M 400 280 Q 410 160 400 52" />
+            </circle>
+          </svg>
+          <div className="topology-center"><span>SB</span><strong>SANDESH</strong><small>LEARNING NODE</small></div>
+          {capabilityNodes.map((node, index) => (
+            <button key={node.id} type="button" onClick={() => setActive(node.id)} aria-pressed={active === node.id}
+              className={`topology-node topology-node-${index} ${active === node.id ? "is-active" : ""}`}
+              style={{ "--node-color": node.color } as React.CSSProperties}>
+              <span className="topology-node-dot" />
+              <strong>{node.label}</strong>
+              <small>{node.sub}</small>
+            </button>
+          ))}
+        </div>
+        <motion.div key={selected.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="topology-detail" aria-live="polite">
+          <div>
+            <span className="text-[10px] font-bold tracking-[.18em]" style={{ color: selected.color }}>CONNECTED AREA / {String(capabilityNodes.findIndex((n) => n.id === selected.id) + 1).padStart(2, "0")}</span>
+            <h3 className="mt-2 font-display text-2xl font-bold">{selected.label}</h3>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-mist">{selected.detail}</p>
+          </div>
+          <a href={selected.id === "projects" ? "#projects" : selected.id === "learning" ? "#journey" : "#skills"} className="shrink-0 text-xs font-bold tracking-wider text-cyan hover:text-white">EXPLORE ↗</a>
         </motion.div>
-        <p className="mt-5 text-xs leading-6 text-mist/70">This is a personal learning map, not a proficiency score or a claim of professional certification.</p>
+        <p className="mt-5 text-xs leading-6 text-mist/70">A personal learning map, not a proficiency score or a claim of professional certification.</p>
       </div>
     </Section>
   );
@@ -313,11 +342,12 @@ export function Contact() {
           <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <label className="block text-sm">Name<input required name="name" maxLength={100} autoComplete="name" className={`${field} mt-1.5`} placeholder="Your name" /></label>
           <label className="block text-sm">Email<input required type="email" name="email" autoComplete="email" className={`${field} mt-1.5`} placeholder="you@example.com" /></label>
-          <label className="block text-sm">Message<textarea required minLength={5} maxLength={3000} name="message" rows={5} className={`${field} mt-1.5 resize-y`} placeholder="What's on your mind?" /></label>
+          <label className="block text-sm">Subject<input required name="subject" maxLength={150} className={`${field} mt-1.5`} placeholder="What is this about?" /></label>
+          <label className="block text-sm">Message<textarea required minLength={5} maxLength={2000} name="message" rows={5} className={`${field} mt-1.5 resize-y`} placeholder="What's on your mind?" /></label>
           <Magnetic><button disabled={state === "sending"} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-volt to-violet px-6 py-3 font-semibold transition hover:scale-[1.03] disabled:opacity-60">
             {state === "sending" ? "Sending…" : "Send message"} <Send size={16} /></button></Magnetic>
           <p role="status" className="min-h-5 text-sm">
-            {state === "sent" && <span className="flex items-center gap-2 text-cyan"><Check size={16} /> Message sent. Thank you!</span>}
+            {state === "sent" && <span className="flex items-center gap-2 text-cyan"><Check size={16} /> Message saved. Thank you!</span>}
             {state === "fallback" && <span className="text-cyan">Your email app should open with the message ready to send.</span>}
             {state === "error" && <span className="text-red-400">{msg}</span>}
           </p>
