@@ -3,6 +3,7 @@ import Loader from "@/components/Loader";
 import Hero from "@/components/Hero";
 import FieldNotes from "@/components/FieldNotes";
 import NetworkGallery from "@/components/NetworkGallery";
+import SignalTicker from "@/components/SignalTicker";
 import { Topology, About, Skills, Projects, Achievements, Journey, Contact, Footer } from "@/components/Sections";
 import { profile } from "@/lib/data";
 
@@ -13,7 +14,7 @@ export default function Page() {
     <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-black focus:p-3">Skip to content</a>
     <Loader/>
     <Nav/>
-    <main><Hero/><Topology/><About/><Skills/><FieldNotes/><NetworkGallery/><Projects/><Journey/><Achievements/><Contact/></main>
+    <main><Hero/><SignalTicker/><Topology/><About/><Skills/><FieldNotes/><NetworkGallery/><Projects/><Journey/><Achievements/><Contact/></main>
     <Footer/>
   </>;
 }
