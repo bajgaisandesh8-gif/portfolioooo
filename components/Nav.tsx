@@ -42,17 +42,19 @@ export default function Nav() {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const closeOnHashChange = () => setOpen(false);
     const closeOnDesktop = window.matchMedia("(min-width: 1280px)");
     const handleBreakpoint = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
 
     window.addEventListener("keydown", closeOnEscape);
-    window.addEventListener("hashchange", () => setOpen(false));
+    window.addEventListener("hashchange", closeOnHashChange);
     closeOnDesktop.addEventListener("change", handleBreakpoint);
 
     return () => {
       window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("hashchange", closeOnHashChange);
       closeOnDesktop.removeEventListener("change", handleBreakpoint);
     };
   }, []);
