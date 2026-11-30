@@ -375,3 +375,31 @@ export function Contact() {
 export function Footer() {
   return <footer className="border-t border-white/10 py-8 text-center text-sm text-mist">© {new Date().getFullYear()} Sandesh Bajgai · Itahari, Nepal</footer>;
 }
+
+const portfolioQuotes = [
+  { number: "01", theme: "INFRASTRUCTURE", quote: "The internet feels invisible when it works. Understanding what keeps it connected is where the real work begins." },
+  { number: "02", theme: "CYBERSECURITY", quote: "Security is not a tool you install at the end. It is a question you ask before every important decision." },
+  { number: "03", theme: "ENGINEERING", quote: "Build with curiosity. Test with discipline. Document with honesty." },
+  { number: "04", theme: "MINDSET", quote: "I would rather understand one system deeply than collect a hundred tools I cannot explain." },
+];
+
+export function Quotes() {
+  return (
+    <section id="field-words" className="mx-auto max-w-6xl px-5 py-20">
+      <motion.div {...reveal} className="mb-10 max-w-2xl">
+        <p className="mb-3 text-[10px] font-bold tracking-[.22em] text-emerald-300">FIELD NOTES / PRINCIPLES</p>
+        <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Ideas I build by.</h2>
+        <p className="mt-4 text-sm leading-7 text-mist">A few principles behind how I approach technology, learning and the systems people rely on.</p>
+      </motion.div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {portfolioQuotes.map((item, index) => (
+          <motion.article key={item.number} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, delay: index * 0.06 }} className={`glass group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-2xl border border-white/[.08] p-6 transition hover:border-emerald-200/25 sm:p-8 ${index === 0 ? "md:col-span-2 md:min-h-64" : ""}`}>
+            <span className="pointer-events-none absolute -right-2 -top-12 font-display text-[9rem] font-black leading-none text-white/[.025] transition group-hover:text-emerald-100/[.06]">{item.number}</span>
+            <div className="relative flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.2em] text-emerald-200/80">{item.theme}</span><span className="text-2xl text-emerald-100/50">“</span></div>
+            <blockquote className={`relative mt-8 max-w-3xl font-display font-semibold leading-tight text-white ${index === 0 ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"}`}>{item.quote}</blockquote>
+          </motion.article>
+        ))}
+      </div>
+    </section>
+  );
+}

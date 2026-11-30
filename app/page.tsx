@@ -5,7 +5,7 @@ import Hero from "@/components/Hero";
 import FieldNotes from "@/components/FieldNotes";
 import NetworkGallery from "@/components/NetworkGallery";
 import SignalTicker from "@/components/SignalTicker";
-import { Topology, About, Skills, Projects, Achievements, Journey, Contact, Footer } from "@/components/Sections";
+import { Topology, About, Skills, Projects, Achievements, Journey, Contact, Footer, Quotes } from "@/components/Sections";
 import { profile } from "@/lib/data";
 
 export default function Page() {
@@ -39,6 +39,7 @@ export default function Page() {
         <Skills />
         <FieldNotes />
         <NetworkGallery />
+        <Quotes />
         <Achievements />
         <Journey />
         <Contact />
