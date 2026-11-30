@@ -1,21 +1,25 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+
 export default function Loader() {
-  const [n, setN] = useState(0), [done, setDone] = useState(false);
+  const [visible, setVisible] = useState(true);
   useEffect(() => {
-    const t = setInterval(() => setN((v) => Math.min(100, v + 7 + Math.random() * 9)), 90);
-    return () => clearInterval(t);
+    const timer = window.setTimeout(() => setVisible(false), 850);
+    return () => window.clearTimeout(timer);
   }, []);
-  useEffect(() => { if (n >= 100) { const t = setTimeout(() => setDone(true), 300); return () => clearTimeout(t); } }, [n]);
   return (
-    <AnimatePresence>{!done && (
-      <motion.div exit={{ clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }} className="fixed inset-0 z-[200] grid place-items-center bg-black" role="status" aria-label="Loading">
-        <div className="w-64 text-center">
-          <p className="font-display text-5xl font-extrabold">SB</p>
-          <div className="mt-6 h-px w-full bg-white/10"><div className="h-px bg-gradient-to-r from-cyan to-violet transition-[width] duration-100" style={{ width: `${n}%` }} /></div>
-          <p className="mt-3 text-sm text-mist">Initialising {Math.floor(n)}%</p>
-        </div>
-      </motion.div>)}</AnimatePresence>
+    <AnimatePresence>
+      {visible && (
+        <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0, y: -18, transition: { duration: 0.45, ease: "easeInOut" } }} className="fixed inset-0 z-[200] grid place-items-center bg-[#05080b]" role="status" aria-label="Loading Sandesh Bajgai portfolio">
+          <div className="w-[min(82vw,420px)] text-center">
+            <motion.p initial={{ opacity: 0, y: 12, letterSpacing: "0.08em" }} animate={{ opacity: 1, y: 0, letterSpacing: "0.18em" }} transition={{ duration: 0.55, ease: "easeOut" }} className="font-display text-2xl font-extrabold text-white sm:text-3xl">SANDESH BAJGAI<span className="text-emerald-300">.</span></motion.p>
+            <div className="mt-7 h-px overflow-hidden bg-white/10"><motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.72, ease: "easeInOut" }} className="h-full origin-left bg-gradient-to-r from-emerald-300 via-cyan to-violet" /></div>
+            <p className="mt-3 text-[10px] font-semibold tracking-[0.24em] text-mist/70">PORTFOLIO · 2026</p>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
