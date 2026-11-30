@@ -2,38 +2,57 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDown, Compass } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Compass } from "lucide-react";
 import { useEffect, useState } from "react";
 import Magnetic from "./Magnetic";
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
-const words = ["Curiosity Builds.", "Code Creates.", "Security Protects."];
+
 export default function Hero() {
   const [webgl, setWebgl] = useState(false);
   useEffect(() => {
-    const ok = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    try { const c = document.createElement("canvas"); setWebgl(ok && !!(c.getContext("webgl2") || c.getContext("webgl"))); } catch { setWebgl(false); }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      const canvas = document.createElement("canvas");
+      setWebgl(!!(canvas.getContext("webgl2") || canvas.getContext("webgl")));
+    } catch { setWebgl(false); }
   }, []);
   return (
-    <section id="top" className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-4 px-5 pb-20 pt-28 md:grid-cols-[1.05fr_1fr]">
-      <div className="relative z-10">
-        <h1 className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-          {["SANDESH", "BAJGAI"].map((w, i) => (
-            <span key={w} className="block overflow-hidden pb-1"><motion.span className={`block ${i ? "grad" : ""}`} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 2.2 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}>{w}</motion.span></span>))}
+    <section id="top" className="hero-shell relative mx-auto grid min-h-[94svh] max-w-7xl items-center gap-8 px-5 pb-16 pt-28 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
+      <div className="relative z-10 max-w-3xl">
+        <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.15}} className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[.06] px-4 py-2 text-[11px] font-semibold tracking-[.18em] text-emerald-200">
+          <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_14px_#6ee7b7]" /> LEARNING · BUILDING · EXPLORING
+        </motion.p>
+        <h1 className="font-display text-[clamp(3.8rem,9vw,7.6rem)] font-extrabold leading-[.82] tracking-[-.075em]">
+          <motion.span initial={{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:.75,delay:.25}} className="block">SANDESH</motion.span>
+          <motion.span initial={{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:.75,delay:.38}} className="grad block">BAJGAI<span className="text-cyan">.</span></motion.span>
         </h1>
-        <p className="mt-6 font-display text-xl leading-snug text-white/90 sm:text-2xl">
-          {words.map((w, i) => <motion.span key={w} className="block" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.8 + i * 0.25 }}>{w}</motion.span>)}
-        </p>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.6 }} className="mt-4 text-mist">Cybersecurity Enthusiast / Developer / Technology Explorer</motion.p>
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.8 }} className="mt-9 flex flex-wrap gap-4">
-          <Magnetic><a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-volt to-violet px-6 py-3 font-semibold text-white">Explore My Work <ArrowDown size={18} /></a></Magnetic>
-          <Magnetic><a href="#journey" className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold hover:border-cyan/60"><Compass size={18} /> Discover My Journey</a></Magnetic>
+        <motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.6}} className="mt-8 max-w-2xl font-display text-xl leading-snug text-white/90 sm:text-2xl">
+          Building networks. Engineering software. Exploring cybersecurity.
+        </motion.p>
+        <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.78}} className="mt-5 max-w-xl text-sm leading-7 text-mist sm:text-base">
+          I’m a Computer Science student from Itahari, Nepal, learning how technology works beneath the surface — then turning that curiosity into practical projects.
+        </motion.p>
+        <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.95}} className="mt-8 flex flex-wrap gap-3">
+          <Magnetic><a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-volt to-violet px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_35px_-18px_#3b82ff]">Explore projects <ArrowDown size={16}/></a></Magnetic>
+          <Magnetic><a href="#topology" className="glass inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold hover:border-cyan/50"><Compass size={16}/> Explore my map</a></Magnetic>
+        </motion.div>
+        <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.1}} className="mt-12 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="hero-metric"><span>BASED IN</span><strong>Itahari, Nepal</strong></div>
+          <div className="hero-metric"><span>STUDYING</span><strong>Computer Science</strong></div>
+          <div className="hero-metric col-span-2 sm:col-span-1"><span>MAIN INTEREST</span><strong>Cybersecurity</strong></div>
         </motion.div>
       </div>
-      <div className="relative h-[440px] w-full sm:h-[540px] md:h-[640px]">
-        {!webgl && <div className="absolute inset-0 grid place-items-center"><div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-2xl border border-white/20"><Image src="/sandesh.jpg" alt="Portrait of Sandesh Bajgai at night" fill priority sizes="(min-width:768px) 400px, 70vw" className="object-cover" /></div></div>}
-        {webgl && <><Scene /><span className="sr-only">Portrait of Sandesh Bajgai in an interactive 3D scene</span></>}
+      <div className="relative mx-auto h-[390px] w-full max-w-[520px] sm:h-[540px] lg:h-[660px]">
+        <div className="hero-photo-glow absolute inset-[8%] rounded-[2rem] blur-3xl"/>
+        {!webgl && <div className="absolute inset-0 grid place-items-center"><div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-[1.6rem] border border-white/20 shadow-2xl"><Image src="/sandesh.jpg" alt="Portrait of Sandesh Bajgai" fill priority sizes="(min-width:1024px) 480px, 80vw" className="object-cover"/></div></div>}
+        {webgl && <><Scene/><span className="sr-only">Interactive 3D portrait scene of Sandesh Bajgai</span></>}
+        <div className="hero-orbit hero-orbit-one" aria-hidden="true"/>
+        <div className="hero-orbit hero-orbit-two" aria-hidden="true"/>
+        <a href="https://github.com/bajgaisandesh8-gif" target="_blank" rel="noreferrer" className="hero-float-card glass absolute bottom-[8%] left-0 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm shadow-xl">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 font-display font-bold">GH</span><span><strong className="block text-white">Open source</strong><small className="text-mist">Explore my GitHub</small></span><ArrowUpRight size={15} className="text-cyan"/>
+        </a>
       </div>
-      <a href="#about" aria-label="Scroll to About" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-mist md:flex">Scroll<span className="relative h-10 w-px overflow-hidden bg-white/10"><i className="absolute inset-x-0 h-4 animate-[scan_1.6s_linear_infinite] bg-cyan" /></span></a>
+      <a href="#topology" aria-label="Scroll to capability map" className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-3 text-[10px] tracking-[.22em] text-mist md:flex">SCROLL TO EXPLORE <span className="h-px w-12 bg-gradient-to-r from-cyan to-transparent"/></a>
     </section>
   );
 }
