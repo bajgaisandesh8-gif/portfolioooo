@@ -152,6 +152,7 @@ export default function Hero() {
               alt="Portrait of Sandesh Bajgai"
               fill
               priority
+              unoptimized
               sizes="(min-width:1024px) 480px, 80vw"
               className="object-cover"
             />
