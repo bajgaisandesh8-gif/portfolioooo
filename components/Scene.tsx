@@ -156,7 +156,9 @@ function Particles({ count }: { count: number }) {
 export default function Scene() {
   const mobile = typeof window !== "undefined" && window.innerWidth < 768;
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 7.2], fov: 45 }} gl={{ antialias: true, powerPreference: "high-performance" }} aria-hidden>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 7.2], fov: 45 }} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+      onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
+      aria-hidden>
       <ambientLight intensity={0.72} />
       <directionalLight position={[4, 5, 5]} intensity={1.35} color="#e4f1ff" />
       <pointLight position={[2, 1.8, 1.5]} intensity={0.6} color="#67e8f9" distance={5} />
