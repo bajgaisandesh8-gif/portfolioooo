@@ -51,10 +51,10 @@ body::before {
 .topology-center strong { margin-top:2px; font-size:9px; letter-spacing:.16em; }
 .topology-center small { margin-top:3px; color:#8492a6; font-size:7px; letter-spacing:.12em; }
 .topology-node { position:relative; z-index:2; display:flex; width:min(100%,190px); min-height:76px; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:12px 8px; border:1px solid rgba(255,255,255,.1); border-radius:14px; background:rgba(7,12,17,.92); text-align:center; transition:transform .2s,border-color .2s,background .2s,box-shadow .2s; }
-.topology-node:hover,.topology-node.is-active { transform:translateY(-3px); border-color:var(--node-color); background:color-mix(in srgb,var(--node-color) 9%,#070c11); box-shadow:0 12px 32px -22px var(--node-color); }
-.topology-node strong { font-size:10px; letter-spacing:.09em; color:#e8ecf8; }
+.topology-node:hover,.topology-node.is-active { transform:translateY(-3px); color:var(--node-color, currentColor); border-color:currentColor; background:rgba(255,255,255,.055); box-shadow:0 12px 32px -22px currentColor; }
+.topology-node strong { font-size:10px; letter-spacing:.09em; color:inherit; }
 .topology-node small { font-size:9px; color:#8492a6; }
-.topology-node-dot { width:7px; height:7px; border-radius:50%; background:var(--node-color); box-shadow:0 0 12px var(--node-color); }
+.topology-node-dot { width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 12px currentColor; }
 .topology-node-0 { grid-column:1; grid-row:1; }
 .topology-node-1 { grid-column:2; grid-row:1; }
 .topology-node-2 { grid-column:3; grid-row:1; }
