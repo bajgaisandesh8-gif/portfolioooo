@@ -4,8 +4,10 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
+const PORTRAIT_SRC = "https://bajgaisandesh8-gif.github.io/sandesh/ASSETS/IMAGES/myphoto.jpg";
+
 function Portrait() {
-  const tex = useTexture("/sandesh.jpg");
+  const tex = useTexture(PORTRAIT_SRC);
   tex.colorSpace = THREE.SRGBColorSpace;
   const g = useRef<THREE.Group>(null);
   const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.PlaneGeometry(3.06, 4.06)), []);
