@@ -9,12 +9,12 @@
    -------------------------------------------------------------------------- */
 :root {
   color-scheme: dark;
-  --volt: #3b82ff;
-  --violet: #8b5cf6;
-  --cyan: #22d3ee;
-  --mint: #83d6ae;
+  --volt: #8fbf9b;
+  --violet: #5f9270;
+  --cyan: #c4e8ce;
+  --mint: #a8d8b3;
   --line: rgba(255,255,255,.1);
-  --page: #05080b;
+  --page: #070b09;
   --text: #e8ecf8;
   --muted: #8492a6;
 }
@@ -40,7 +40,7 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(55rem 38rem at 78% 2%, rgba(131,214,174,.10), transparent 62%),
-    radial-gradient(48rem 34rem at 4% 35%, rgba(59,130,246,.12), transparent 62%),
+    radial-gradient(48rem 34rem at 4% 35%, rgba(143,191,155,.12), transparent 62%),
     linear-gradient(rgba(131,214,174,.025) 1px, transparent 1px) 0 0 / 54px 54px,
     linear-gradient(90deg, rgba(131,214,174,.025) 1px, transparent 1px) 0 0 / 54px 54px;
 }
@@ -86,8 +86,21 @@ body::after {
   cursor: text;
 }
 
+.has-cursor select { cursor: pointer; }
+
+.cursor-dot {
+  background: var(--mint);
+  box-shadow: 0 0 12px rgba(168,216,179,.75);
+}
+
+.cursor-ring {
+  border-color: rgba(168,216,179,.72);
+  background: rgba(168,216,179,.045);
+  box-shadow: 0 0 24px rgba(168,216,179,.09);
+}
+
 ::selection {
-  background: rgba(139,92,246,.5);
+  background: rgba(95,146,112,.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -116,7 +129,7 @@ body::after {
   inset: 12% 0 8%;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 70% 45%, rgba(59,130,246,.08), transparent 55%);
+  background: radial-gradient(ellipse at 70% 45%, rgba(143,191,155,.08), transparent 55%);
 }
 
 .hero-eyebrow {
@@ -145,7 +158,7 @@ body::after {
 }
 
 .hero-photo-glow {
-  background: radial-gradient(circle, rgba(59,130,246,.24), rgba(131,214,174,.12) 38%, transparent 70%);
+  background: radial-gradient(circle, rgba(143,191,155,.24), rgba(131,214,174,.12) 38%, transparent 70%);
 }
 
 .hero-orbit {
@@ -159,7 +172,7 @@ body::after {
 
 .hero-orbit-two {
   inset: 13% -8%;
-  border-color: rgba(59,130,246,.22);
+  border-color: rgba(143,191,155,.22);
   transform: rotate(32deg);
 }
 
@@ -389,7 +402,7 @@ body::after {
   overflow: hidden;
   border-top: 1px solid rgba(255,255,255,.07);
   border-bottom: 1px solid rgba(255,255,255,.07);
-  background: linear-gradient(90deg, rgba(131,214,174,.035), rgba(59,130,246,.045), rgba(139,92,246,.035));
+  background: linear-gradient(90deg, rgba(131,214,174,.035), rgba(143,191,155,.045), rgba(95,146,112,.035));
   padding: 17px 0;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
@@ -504,8 +517,8 @@ body::after {
 .skill-key:hover,
 .skill-key:focus-visible {
   transform: translateY(-3px);
-  border-color: rgba(34,211,238,.55);
-  box-shadow: 0 7px 0 rgba(0,0,0,.42), 0 12px 24px rgba(34,211,238,.08);
+  border-color: rgba(196,232,206,.55);
+  box-shadow: 0 7px 0 rgba(0,0,0,.42), 0 12px 24px rgba(196,232,206,.08);
 }
 
 .skill-key:active {
@@ -514,8 +527,8 @@ body::after {
 }
 
 .skill-key.is-selected {
-  background: linear-gradient(180deg, rgba(34,211,238,.16), rgba(34,211,238,.055));
-  box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 0 22px rgba(34,211,238,.1);
+  background: linear-gradient(180deg, rgba(196,232,206,.16), rgba(196,232,206,.055));
+  box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 0 22px rgba(196,232,206,.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -537,9 +550,9 @@ body::after {
 }
 .portfolio-search-shell:hover,
 .portfolio-search-shell.is-focused {
-  border-color: rgba(34,211,238,.48);
+  border-color: rgba(196,232,206,.48);
   background: rgba(255,255,255,.075);
-  box-shadow: 0 0 0 3px rgba(34,211,238,.07), 0 18px 55px rgba(0,0,0,.24);
+  box-shadow: 0 0 0 3px rgba(196,232,206,.07), 0 18px 55px rgba(0,0,0,.24);
 }
 .portfolio-search-results {
   border-color: rgba(131,214,174,.2);
@@ -603,12 +616,12 @@ body::after {
 .loader-glow-one {
   top: 8%;
   left: -18%;
-  background: #34d399;
+  background: #a8d8b3;
 }
 .loader-glow-two {
   right: -20%;
   bottom: 2%;
-  background: #6366f1;
+  background: #5f9270;
 }
 @media (prefers-reduced-motion: reduce) {
   .loader-grid { opacity: .2; }
