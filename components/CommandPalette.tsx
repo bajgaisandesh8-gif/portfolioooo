@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Command, Search, X } from "lucide-react";
+import { createPortal } from "react-dom";
 
 type PortfolioCommand = { label: string; detail: string; keywords: string; section?: string; href?: string };
 
@@ -26,6 +27,7 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
+  const wasOpen = useRef(false);
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -47,10 +49,12 @@ export default function CommandPalette() {
 
   useEffect(() => {
     if (open) {
+      wasOpen.current = true;
       setQuery("");
       setActive(0);
       inputRef.current?.focus();
-    } else {
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
       triggerRef.current?.focus();
     }
   }, [open]);
@@ -112,10 +116,10 @@ export default function CommandPalette() {
       >
         <Command size={15} className="text-cyan" />
         Quick jump
-        <kbd className="ml-1 rounded-md border border-white/15 bg-white/[.06] px-1.5 py-0.5 text-[10px] text-mist">⌘ K</kbd>
+        <kbd className="ml-1 rounded-md border border-white/15 bg-white/[.06] px-1.5 py-0.5 text-[10px] text-mist">CTRL / ⌘ K</kbd>
       </button>
 
-      {open && (
+      {open && createPortal((
         <div
           className="command-backdrop fixed inset-0 z-[180] grid place-items-start px-4 pt-[16vh] sm:pt-[20vh]"
           onMouseDown={(event) => {
@@ -176,7 +180,7 @@ export default function CommandPalette() {
             </div>
           </section>
         </div>
-      )}
+      ), document.body)}
     </>
   );
 }
