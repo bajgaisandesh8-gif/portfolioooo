@@ -176,7 +176,7 @@ export function Skills() {
                   onMouseLeave={() => setHot(null)}
                   onFocus={() => setHot(skill)}
                   onBlur={() => setHot(null)}
-                  className={`rounded-full border px-4 py-1.5 text-sm transition ${hot === skill || selectedSkill === skill ? "border-cyan text-cyan" : "border-white/10 text-white/80"}`}
+                  className={`skill-key rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${hot === skill || selectedSkill === skill ? "is-selected border-cyan text-cyan" : "border-white/10 text-white/80"}`}
                 >
                   {skill}
                 </button>
