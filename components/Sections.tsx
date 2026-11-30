@@ -127,98 +127,95 @@ export function About() {
 
 export function Skills() {
   const [g, setG] = useState(0);
-  const cur = skills[g], n = cur.items.length;
-  const [hot, setHot] = useState<string | null>(null);
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [selectedTool, setSelectedTool] = useState<string | null>(null);
+  const cur = skills[g];
   const tabsId = useId().replace(/:/g, "");
-
-  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, current: number) {
-    let next = current;
-    if (event.key === "ArrowRight") next = (current + 1) % skills.length;
-    else if (event.key === "ArrowLeft") next = (current - 1 + skills.length) % skills.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = skills.length - 1;
-    else return;
-
-    event.preventDefault();
-    setG(next);
-    setHot(null);
-    setSelectedSkill(null);
-    document.getElementById(`${tabsId}-tab-${next}`)?.focus();
-  }
+  const toolsByGroup: Record<string, { name: string; slug: string; color: string; detail: string }[]> = {
+    Networking: [
+      { name: "Wireshark", slug: "wireshark", color: "1679A7", detail: "Learning to inspect network traffic and understand protocols through packet analysis." },
+      { name: "Cisco", slug: "cisco", color: "1BA0D7", detail: "Building networking fundamentals around devices, addressing, switching and routing concepts." },
+      { name: "VMware", slug: "vmware", color: "607078", detail: "Using virtual machines and virtual networks to build isolated practice environments." },
+      { name: "Linux", slug: "linux", color: "FCC624", detail: "Practising command-line workflows and understanding systems that support network services." },
+    ],
+    Cybersecurity: [
+      { name: "Kali Linux", slug: "kalilinux", color: "557C94", detail: "Using Kali in controlled labs to learn security tools and responsible testing fundamentals." },
+      { name: "Burp Suite", slug: "burpsuite", color: "FF6633", detail: "Learning how web requests and responses work during authorised web-security practice." },
+      { name: "OWASP", slug: "owasp", color: "FFFFFF", detail: "Studying common web application security risks and defensive development practices." },
+      { name: "Linux", slug: "linux", color: "FCC624", detail: "Strengthening Linux fundamentals for security work and lab environments." },
+    ],
+    Development: [
+      { name: "Python", slug: "python", color: "3776AB", detail: "Building programming fundamentals and small backend, scripting and automation projects." },
+      { name: "JavaScript", slug: "javascript", color: "F7DF1E", detail: "Learning interactive web development and application logic." },
+      { name: "HTML5", slug: "html5", color: "E34F26", detail: "Structuring accessible pages and interfaces." },
+      { name: "CSS3", slug: "css3", color: "1572B6", detail: "Styling responsive layouts and building polished user interfaces." },
+      { name: "React", slug: "react", color: "61DAFB", detail: "Building component-based interfaces with reusable UI and state." },
+      { name: "Next.js", slug: "nextdotjs", color: "FFFFFF", detail: "Developing full-stack web applications with routing, server features and deployment." },
+      { name: "Git", slug: "git", color: "F05032", detail: "Tracking code changes and managing project history." },
+    ],
+    "Tools & AI": [
+      { name: "Ollama", slug: "ollama", color: "FFFFFF", detail: "Running language models locally and exploring private, offline AI workflows." },
+      { name: "Docker", slug: "docker", color: "2496ED", detail: "Packaging services into containers for repeatable development environments." },
+      { name: "Supabase", slug: "supabase", color: "3FCF8E", detail: "Working with PostgreSQL-backed data, authentication and application services." },
+      { name: "Python", slug: "python", color: "3776AB", detail: "Using Python for experiments, scripts and AI-related workflows." },
+    ],
+  };
+  const activeTools = toolsByGroup[cur.group] ?? [];
+  const selected = activeTools.find((tool) => tool.name === selectedTool);
 
   return (
-    <Section id="skills" title="Tools I’m learning with" intro="These are current study and project areas, not proficiency ratings. I care more about being clear on what I can demonstrate than attaching arbitrary percentages to skills.">
-      <div className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
-        <div className="flex flex-col gap-2" role="tablist" aria-label="Skill categories" aria-orientation="vertical">
-          {skills.map((s, k) => (
-            <button
-              key={s.group}
-              id={`${tabsId}-tab-${k}`}
-              type="button"
-              role="tab"
-              aria-selected={g === k}
-              aria-controls={`${tabsId}-panel`}
-              tabIndex={g === k ? 0 : -1}
-              onClick={() => { setG(k); setHot(null); setSelectedSkill(null); }}
-              onKeyDown={(event) => handleTabKeyDown(event, k)}
-              className={`rounded-full px-5 py-2.5 text-left font-display ${g === k ? "bg-gradient-to-r from-volt to-violet" : "glass text-mist hover:text-white"}`}
-            >
+    <Section id="skills" title="Tools I’m learning with" intro="Choose an area, then select a logo to see what I’m learning with that tool.">
+      <div className="grid items-center gap-8 lg:grid-cols-[220px_1fr]">
+        <div className="flex flex-wrap gap-2 lg:flex-col" role="tablist" aria-label="Learning areas" aria-orientation="vertical">
+          {skills.map((s, index) => (
+            <button key={s.group} id={tabsId + "-tab-" + index} type="button" role="tab" aria-selected={g === index} aria-controls={tabsId + "-panel"} tabIndex={g === index ? 0 : -1}
+              onClick={() => { setG(index); setSelectedTool(null); }}
+              className={"rounded-full border px-4 py-3 text-left text-sm font-semibold transition " + (g === index ? "border-emerald-200/50 bg-emerald-200/10 text-emerald-100 shadow-[0_0_24px_-14px_rgba(185,232,196,.65)]" : "glass text-mist hover:border-white/25 hover:text-white")}>
               {s.group}
             </button>
           ))}
         </div>
-        <div
-          id={`${tabsId}-panel`}
-          role="tabpanel"
-          aria-labelledby={`${tabsId}-tab-${g}`}
-          tabIndex={0}
-          className="min-w-0"
-        >
-          <div className="glass mx-auto aspect-square w-full max-w-[460px] rounded-full p-2">
-            <svg viewBox="-200 -200 400 400" className="h-full w-full" aria-hidden="true" focusable="false">
-              <circle r="140" fill="none" stroke="rgba(255,255,255,.1)" strokeDasharray="2 6" />
-              <g className="[transform-origin:center] motion-safe:animate-[spin_60s_linear_infinite]" key={g}>
-                {cur.items.map((it, k) => {
-                  const a = (k / n) * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 140, y = Math.sin(a) * 140;
-                  const highlighted = hot === it || selectedSkill === it;
-                  return (
-                    <g key={it}>
-                      <line x1="0" y1="0" x2={x} y2={y} stroke={highlighted ? "#22d3ee" : "rgba(59,130,255,.25)"} />
-                      <circle cx={x} cy={y} r={highlighted ? 9 : 6} fill={highlighted ? "#22d3ee" : "#8b5cf6"} className="transition-all" />
-                    </g>
-                  );
-                })}
-              </g>
-              <text textAnchor="middle" y="-4" fill="#fff" fontSize="22" fontFamily="Syne Variable">{cur.group}</text>
-              <text textAnchor="middle" y="22" fill="#22d3ee" fontSize="15">{hot ?? selectedSkill ?? `${n} skills`}</text>
-            </svg>
+        <div id={tabsId + "-panel"} role="tabpanel" aria-labelledby={tabsId + "-tab-" + g} tabIndex={0} className="min-w-0">
+          <div className="grid items-center gap-6 md:grid-cols-[minmax(280px,390px)_1fr]">
+            <div className="relative mx-auto aspect-square w-full max-w-[390px]">
+              <div className="absolute inset-[12%] rounded-full border border-emerald-100/15 bg-emerald-100/[.025]" />
+              <div className="absolute inset-[25%] rounded-full border border-dashed border-emerald-100/15" />
+              <div className="absolute left-1/2 top-1/2 z-10 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-emerald-100/25 bg-[#0b110e] text-center shadow-[0_0_50px_-20px_rgba(185,232,196,.45)]">
+                <span><strong className="block font-display text-lg text-emerald-100">SB</strong><small className="text-[9px] tracking-[.16em] text-mist">{cur.group.toUpperCase()}</small></span>
+              </div>
+              {activeTools.map((tool, index) => {
+                const angle = (index / activeTools.length) * Math.PI * 2 - Math.PI / 2;
+                const x = Math.cos(angle) * 142, y = Math.sin(angle) * 142;
+                const isSelected = selectedTool === tool.name;
+                return (
+                  <motion.button key={tool.name} type="button" aria-label={"Show " + tool.name + " learning details"} aria-pressed={isSelected}
+                    onClick={() => setSelectedTool((current) => current === tool.name ? null : tool.name)}
+                    initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1, y: [0, -7, 0] }}
+                    transition={{ opacity: { duration: 0.25 }, scale: { duration: 0.3 }, y: { duration: 3.2 + index * 0.25, repeat: Infinity, ease: "easeInOut", delay: index * 0.12 } }}
+                    style={{ left: "calc(50% + " + x + "px)", top: "calc(50% + " + y + "px)" }}
+                    className={"absolute z-20 grid h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl border bg-[#0b110e]/95 p-3 shadow-xl transition " + (isSelected ? "border-emerald-100/80 shadow-[0_0_28px_-8px_rgba(185,232,196,.65)]" : "border-white/10 hover:border-emerald-100/50")}>
+                    <img src={"https://cdn.simpleicons.org/" + tool.slug + "/" + tool.color} alt={tool.name + " logo"} className="h-9 w-9 object-contain" loading="lazy" />
+                    <span className="mt-1 max-w-full truncate text-[8px] font-semibold text-white/75">{tool.name}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+            <motion.div key={selected ? selected.name : cur.group} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass min-h-52 rounded-2xl p-6 sm:p-7" aria-live="polite">
+              <span className="text-[10px] font-bold tracking-[.18em] text-emerald-200/80">CURRENT LEARNING AREA</span>
+              {selected ? <>
+                <div className="mt-4 flex items-center gap-3"><img src={"https://cdn.simpleicons.org/" + selected.slug + "/" + selected.color} alt="" className="h-10 w-10 object-contain" /><h3 className="font-display text-2xl font-bold">{selected.name}</h3></div>
+                <p className="mt-4 text-sm leading-7 text-mist">{selected.detail}</p>
+              </> : <>
+                <h3 className="mt-4 font-display text-2xl font-bold">{cur.group}</h3>
+                <p className="mt-3 text-sm leading-7 text-mist">Select one of the floating logos to see how I’m currently using or learning that tool. These represent learning areas, not professional certifications.</p>
+                <p className="mt-4 text-xs text-mist/65">{activeTools.length} tools in this area</p>
+              </>}
+            </motion.div>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-2" aria-label={`${cur.group} skills`}>
-            {cur.items.map((skill) => (
-              <li key={skill}>
-                <button
-                  type="button"
-                  aria-pressed={selectedSkill === skill}
-                  onClick={() => setSelectedSkill((current) => current === skill ? null : skill)}
-                  onMouseEnter={() => setHot(skill)}
-                  onMouseLeave={() => setHot(null)}
-                  onFocus={() => setHot(skill)}
-                  onBlur={() => setHot(null)}
-                  className={`skill-key rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${hot === skill || selectedSkill === skill ? "is-selected border-cyan text-cyan" : "border-white/10 text-white/80"}`}
-                >
-                  {skill}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <p className="sr-only" aria-live="polite">{selectedSkill ? `${selectedSkill} selected` : `${cur.group}: ${n} learning areas`}</p>
         </div>
       </div>
     </Section>
   );
 }
-
 function Art({ k, c }: { k: Project["art"]; c: string }) {
   const s = { stroke: c, fill: "none", strokeWidth: 1.5 } as const;
   return (<svg viewBox="0 0 200 90" className="h-full w-full" aria-hidden>
@@ -239,11 +236,11 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
   };
   return (
     <motion.div {...reveal} className={`[perspective:900px] ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
-      <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className="glass h-full overflow-hidden rounded-2xl transition-transform duration-200 ease-out">
+      <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className="glass h-full overflow-hidden rounded-3xl border border-white/[.08] transition-[border-color,box-shadow] duration-300 hover:border-emerald-100/25 hover:shadow-[0_18px_55px_-35px_rgba(185,232,196,.35)]">
         <div className={`${index < 2 ? "h-40 sm:h-48" : "h-32"} border-b border-white/10 p-4`} style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
-        <div className="p-6">
+        <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2"><p className="text-xs" style={{ color: p.accent }}>{p.kind}</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-mist">{p.stage}</span></div>
-          <h3 className="mt-1 font-display text-2xl font-bold">{p.title}</h3>
+          <h3 className="mt-2 font-display text-xl font-bold tracking-wide sm:text-2xl">{p.title}</h3>
           <p className="mt-3 text-sm leading-relaxed text-mist">{p.desc}</p>
           <ul className="mt-4 flex flex-wrap gap-2">{p.tech.map((t) => <li key={t} className="rounded-md bg-white/5 px-2.5 py-1 text-xs">{t}</li>)}</ul>
           <AnimatePresence initial={false}>{open && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden text-sm text-white/80">
@@ -287,32 +284,45 @@ export function Journey() {
   const [active, setActive] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: box, offset: ["start 70%", "end 60%"] });
-  const h = useSpring(scrollYProgress, { stiffness: 80, damping: 20 });
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+
   return (
-    <Section id="journey" title="My journey" intro="Select a step to read more.">
-      <div ref={box} className="relative grid gap-8 md:grid-cols-[1fr_1fr]">
-        <div className="relative">
-          <div className="absolute bottom-2 left-[11px] top-2 w-px bg-white/10" />
-          <motion.div style={{ scaleY: h, originY: 0 }} className="absolute bottom-2 left-[11px] top-2 w-px bg-gradient-to-b from-cyan to-violet" />
-          <ul className="space-y-2">
-            {journey.map((j, i) => (
-              <li key={j.title}><button onClick={() => setActive(i)} aria-pressed={active === i} className={`flex w-full items-center gap-5 rounded-xl p-2 text-left transition ${active === i ? "bg-white/5" : "hover:bg-white/[.03]"}`}>
-                <span className={`relative z-10 h-6 w-6 shrink-0 rounded-full border-2 transition ${active === i ? "border-cyan bg-cyan shadow-[0_0_16px_#22d3ee]" : "border-violet/60 bg-black"}`} />
-                <span className={active === i ? "font-semibold text-white" : "text-mist"}>{j.title}</span>
-              </button></li>))}
-          </ul>
+    <Section id="journey" title="My journey" intro="A timeline of the steps, projects and milestones shaping my path so far.">
+      <div ref={box} className="relative grid gap-7 md:grid-cols-[1fr_1.05fr]">
+        <div className="relative rounded-2xl border border-white/[.06] bg-white/[.015] p-3 sm:p-4">
+          <div className="absolute bottom-7 left-[27px] top-7 w-px bg-white/10" />
+          <motion.div style={{ scaleY: progress, originY: 0 }} className="absolute bottom-7 left-[27px] top-7 w-px bg-gradient-to-b from-emerald-200 to-emerald-500" />
+          <ol className="relative space-y-1">
+            {journey.map((item, index) => (
+              <li key={item.title}>
+                <button type="button" onClick={() => setActive(index)} aria-pressed={active === index}
+                  className={"group flex w-full items-center gap-4 rounded-xl px-2 py-3 text-left transition " + (active === index ? "bg-emerald-100/[.07]" : "hover:bg-white/[.035]")}>
+                  <span className={"relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[10px] font-bold transition " + (active === index ? "border-emerald-100 bg-emerald-100 text-[#101710] shadow-[0_0_18px_-4px_rgba(185,232,196,.8)]" : "border-white/20 bg-[#080d0a] text-mist group-hover:border-emerald-100/50")}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={"min-w-0 text-sm " + (active === index ? "font-semibold text-white" : "text-mist group-hover:text-white")}>{item.title}</span>
+                  <span className={"ml-auto text-xs " + (active === index ? "text-emerald-100" : "text-white/25")}>↗</span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </div>
         <div className="md:sticky md:top-28 md:self-start">
-          <motion.div key={active} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} className="glass rounded-2xl p-8" aria-live="polite">
-            <h3 className="font-display text-2xl font-bold grad">{journey[active].title}</h3>
-            <p className="mt-3 text-lg text-white/85">{journey[active].note}</p>
-          </motion.div>
+          <AnimatePresence mode="wait">
+            <motion.div key={active} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="glass relative overflow-hidden rounded-2xl p-7 sm:p-9" aria-live="polite">
+              <div className="absolute right-0 top-0 h-36 w-36 rounded-full bg-emerald-100/[.045] blur-3xl" />
+              <div className="relative">
+                <span className="text-[10px] font-bold tracking-[.2em] text-emerald-100/75">MILESTONE {String(active + 1).padStart(2, "0")} / {String(journey.length).padStart(2, "0")}</span>
+                <h3 className="mt-4 font-display text-2xl font-bold leading-tight sm:text-3xl">{journey[active].title}</h3>
+                <p className="mt-4 text-base leading-7 text-mist">{journey[active].note}</p>
+                <div className="mt-8 h-px w-full bg-white/10" />
+                <p className="mt-4 text-xs tracking-wide text-mist/65">SELECT ANOTHER MILESTONE TO EXPLORE THE TIMELINE</p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </Section>
   );
 }
-
 const socials = [["github", Github, "GitHub"], ["linkedin", Linkedin, "LinkedIn"], ["instagram", Instagram, "Instagram"], ["x", Twitter, "X"]] as const;
 
 export function Contact() {
