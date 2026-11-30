@@ -211,7 +211,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
   return (
     <motion.div {...reveal} className={`[perspective:900px] ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
       <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className="glass h-full overflow-hidden rounded-2xl transition-transform duration-200 ease-out">
-        <div className={`${index < 2 ? "h-40 sm:h-48" : "h-32"} border-b border-white/10 p-4` style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
+        <div className={`${index < 2 ? "h-40 sm:h-48" : "h-32"} border-b border-white/10 p-4`} style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
         <div className="p-6">
           <div className="flex items-center justify-between gap-2"><p className="text-xs" style={{ color: p.accent }}>{p.kind}</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-mist">{p.stage}</span></div>
           <h3 className="mt-1 font-display text-2xl font-bold">{p.title}</h3>
