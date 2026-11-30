@@ -327,7 +327,7 @@ export function Contact() {
       if (r.ok) { setState("sent"); (e.target as HTMLFormElement).reset(); return; }
       const j = await r.json().catch(() => ({}));
       if (r.status === 503 && profile.email) {
-        window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Portfolio message from " + d.name)}&body=${encodeURIComponent(d.message + "\n\n" + d.name + " <" + d.email + ">")}`;
+        window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(d.subject || "Portfolio message from " + d.name)}&body=${encodeURIComponent(d.message + "\n\n" + d.name + " <" + d.email + ">")}`;
         setState("fallback"); return;
       }
       setMsg(r.status === 503 ? "Messaging isn't set up yet. Please try again later." : j.error || "Something went wrong."); setState("error");
