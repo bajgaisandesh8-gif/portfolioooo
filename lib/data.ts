@@ -1,39 +1,61 @@
-// Single source of truth. Empty links/URLs are hidden. Add real values here.
+// Single source of truth for portfolio content. Keep claims factual and links verified.
 export const profile = {
-  name: "Sandesh Bajgai", location: "Itahari, Nepal",
-  email: "", links: { github: "", linkedin: "", instagram: "", x: "" } as Record<string, string>,
+  name: "Sandesh Bajgai",
+  location: "Itahari, Nepal",
+  email: "bajgaisandesh8@gmail.com",
+  links: {
+    github: "https://github.com/bajgaisandesh8-gif",
+    linkedin: "https://www.linkedin.com/in/sandesh-bajgai-4644523b2/",
+    instagram: "https://www.instagram.com/sanndeshheyy___/",
+    x: "",
+  } as Record<string, string>,
+  education: "Grade 12 · Science (Computer Science)",
+  college: "Kasturi College",
 };
 export const story = [
-  { k: "Exploring security", t: "Cybersecurity is the direction I keep coming back to. I like understanding how systems fail so I can learn how to protect them." },
-  { k: "How systems work", t: "I enjoy taking things apart, from networks to web apps, until I understand what is happening underneath." },
-  { k: "Building projects", t: "I learn best by building: a hospitality platform, a phishing-awareness simulation, a networking lab." },
-  { k: "Experimenting with AI", t: "I run local models with Ollama and try them in automation and development workflows." },
-  { k: "Networking and Linux", t: "Kali Linux labs, networking and Linux are my practice ground for security fundamentals." },
-  { k: "Ideas into products", t: "The goal is always the same: turn an idea into something that works." },
+  { k: "Security mindset", t: "Cybersecurity is the direction I keep returning to. I am learning how systems behave, where weaknesses come from, and how to think defensively." },
+  { k: "Networks first", t: "I enjoy understanding how devices, services and networks connect — from addressing and routing concepts to the infrastructure behind everyday connectivity." },
+  { k: "Build to understand", t: "I learn by making things: web applications, security-awareness simulations, networking labs and practical software projects." },
+  { k: "Linux and labs", t: "Kali Linux, VMware and isolated lab environments give me a place to practise technical concepts responsibly." },
+  { k: "Local AI experiments", t: "I experiment with Ollama and local models to understand how AI can support coding, research and automation." },
+  { k: "Keep shipping", t: "The goal is not to collect tools. It is to turn what I learn into useful, working projects and explain the decisions behind them." },
 ];
 export const skills = [
-  { group: "Cybersecurity", items: ["Ethical Hacking", "Kali Linux", "Networking", "Security Testing", "Phishing Awareness"] },
-  { group: "Development", items: ["Python", "JavaScript", "HTML", "CSS", "SQL", "Git"] },
-  { group: "Technologies", items: ["Linux", "VMware", "Next.js", "React", "Supabase", "Ollama", "AI Automation"] },
+  { group: "Networking", items: ["TCP/IP fundamentals", "IPv4 addressing", "Subnetting", "DNS", "DHCP", "Wireshark", "VMware networking"] },
+  { group: "Cybersecurity", items: ["Kali Linux", "Ethical hacking fundamentals", "Security testing", "Phishing awareness", "Linux fundamentals", "Lab-based practice"] },
+  { group: "Development", items: ["Python", "JavaScript", "HTML", "CSS", "SQL", "Git", "Next.js", "React"] },
+  { group: "Tools & AI", items: ["Linux", "VMware Workstation", "Supabase", "Ollama", "Open WebUI", "Docker", "AI automation"] },
 ];
-export type Project = { title: string; kind: string; desc: string; tech: string[]; accent: string; art: "hotel" | "phish" | "net" | "ai" | "audit"; details: string; contribution?: string; github?: string; live?: string };
+export type Project = {
+  title: string; kind: string; desc: string; tech: string[]; accent: string;
+  art: "hotel" | "phish" | "net" | "ai" | "audit";
+  details: string; stage: string; contribution?: string; github?: string; live?: string;
+};
 export const projects: Project[] = [
-  { title: "Sandesh Hospitality", kind: "Software", accent: "#f59e0b", art: "hotel", desc: "A hospitality management platform focused on structured operations and business workflows.", tech: ["Full-Stack", "SQL"], details: "Built around the day-to-day workflows of a hospitality business, with an emphasis on keeping operations structured." },
-  { title: "InstaAware / SocialShield", kind: "Security", accent: "#ec4899", art: "phish", desc: "An educational phishing-awareness simulation with a social-media-inspired interface.", tech: ["Web", "Security Awareness"], details: "A safe, educational simulation that shows how phishing looks on a social-media-style interface so people can learn to recognise it." },
-  { title: "NetLab", kind: "Security", accent: "#22d3ee", art: "net", desc: "A networking and cybersecurity learning environment.", tech: ["Networking", "Kali Linux", "VMware"], details: "A hands-on environment for practising networking and security concepts safely." },
-  { title: "Radix Audit", kind: "Security", accent: "#8b5cf6", art: "audit", desc: "A security-testing and auditing project.", tech: ["Security Testing", "Auditing"], details: "A project exploring how to test and audit systems for security weaknesses." },
-  { title: "Personal AI Experiments", kind: "AI", accent: "#3b82ff", art: "ai", desc: "Exploring local AI models, Ollama, automation and intelligent development workflows.", tech: ["Ollama", "Python", "AI Automation"], details: "Running models locally and testing how they can automate and speed up development work." },
+  { title: "SANDESH HOSPITALITY", kind: "Full-stack product", stage: "In development", accent: "#f4b860", art: "hotel", desc: "A hospitality operations platform designed around structured workflows, roles and financial controls.", tech: ["Next.js", "React", "Supabase", "PostgreSQL"], details: "A planning-led product with documented foundations for operations, permissions, financial approvals and folio workflows. The focus is on getting the data model and business rules right before expanding implementation.", contribution: "Product planning, system design and implementation." },
+  { title: "INSTAAWARE / SOCIALSHIELD", kind: "Security awareness", stage: "Educational demo", accent: "#f472b6", art: "phish", desc: "A social-media-inspired phishing-awareness simulation built to teach people how suspicious flows can look.", tech: ["Python", "Flask", "SQLite", "JavaScript"], details: "An educational simulation, not a real social network. It is designed around anonymous interaction events and does not collect or store real passwords.", contribution: "Project design and implementation." },
+  { title: "NETLAB", kind: "Networking education", stage: "Planning & development", accent: "#38d9e6", art: "net", desc: "A proposed hands-on networking and cybersecurity learning environment for students and teachers.", tech: ["Next.js", "Flask", "Supabase", "Networking"], details: "A learning platform concept for guided labs and practical networking exercises. The project is being shaped around safe, structured learning rather than unrestricted tooling." },
+  { title: "RADIX AUDIT", kind: "Security testing", stage: "Project work", accent: "#a78bfa", art: "audit", desc: "A security-audit project exploring structured checks, findings and clear technical reporting.", tech: ["Security testing", "Documentation", "Web"], details: "The emphasis is on methodical testing within an authorised scope, recording observations clearly and communicating findings responsibly." },
+  { title: "LOCAL AI EXPERIMENTS", kind: "AI & automation", stage: "Ongoing experiments", accent: "#60a5fa", art: "ai", desc: "Experiments with local language models, Ollama and automation workflows on personal hardware.", tech: ["Ollama", "Python", "Docker", "Open WebUI"], details: "Exploring local model capabilities and practical developer workflows while balancing model quality, hardware limits and privacy." },
 ];
 export const achievements = [
-  { when: "", title: "1st place, Skill Hunt", note: "Won first place at Skill Hunt." },
-  { when: "2026", title: "3rd place, first hackathon", note: "Placed third at the first hackathon I entered." },
+  { when: "", title: "1st place · Skill Hunt", note: "Won first place in the Skill Hunt competition." },
+  { when: "2026", title: "3rd place · First hackathon", note: "Placed third in my first hackathon." },
 ];
 export const journey = [
-  { title: "Computer Science at Kasturi College", note: "Studying Grade 12 Science with Computer Science." },
-  { title: "Into cybersecurity", note: "Learning ethical hacking and penetration testing." },
-  { title: "Kali Linux labs", note: "Building practical security labs to practise safely." },
-  { title: "Skill Hunt, 1st place", note: "My first competition win." },
-  { title: "First hackathon, 3rd place (2026)", note: "Built under time pressure and placed third." },
-  { title: "Local AI and real projects", note: "Running models with Ollama and building real software." },
-  { title: "Next: cybersecurity specialist", note: "Heading toward a career in security and software engineering." },
+  { title: "Computer Science at Kasturi College", note: "Studying Grade 12 Science with Computer Science in Itahari, Nepal." },
+  { title: "Learning the foundations", note: "Building understanding of programming, operating systems and computer networks." },
+  { title: "Hands-on Linux and networking labs", note: "Using Kali Linux and VMware to practise technical concepts in controlled environments." },
+  { title: "Skill Hunt · 1st place", note: "A first competition win and an early milestone in learning by doing." },
+  { title: "First hackathon · 3rd place", note: "A third-place finish in my first hackathon in 2026." },
+  { title: "Building real projects", note: "Working across hospitality software, security awareness, networking education and local AI." },
+  { title: "Next direction", note: "Keep strengthening cybersecurity, networking and software engineering fundamentals through practical work." },
+];
+export const capabilityNodes = [
+  { id: "networking", label: "NETWORKING", sub: "TCP/IP · Infrastructure", detail: "Understanding how devices and services communicate: addressing, DNS, DHCP, Wi-Fi and network troubleshooting.", color: "#38d9e6" },
+  { id: "security", label: "CYBERSECURITY", sub: "Linux · Security basics", detail: "Learning security fundamentals and responsible testing through controlled labs and awareness projects.", color: "#a78bfa" },
+  { id: "development", label: "DEVELOPMENT", sub: "Web · Backend · Data", detail: "Building interfaces and application logic with JavaScript, Python, React, Next.js and SQL.", color: "#60a5fa" },
+  { id: "projects", label: "PROJECTS", sub: "Build · Test · Document", detail: "Turning ideas into working software and documenting what is implemented, planned or still being learned.", color: "#f4b860" },
+  { id: "ai", label: "LOCAL AI", sub: "Ollama · Automation", detail: "Experimenting with local models and practical automation workflows while respecting hardware constraints.", color: "#f472b6" },
+  { id: "learning", label: "LEARNING", sub: "Grade 12 · Self-study", detail: "Combining formal Computer Science study with self-directed practice and project-based learning.", color: "#83d6ae" },
 ];
