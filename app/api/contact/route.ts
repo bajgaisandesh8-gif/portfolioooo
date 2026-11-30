@@ -17,9 +17,13 @@ export async function POST(req: Request) {
   const subject = (body.subject ?? "").trim();
   const message = (body.message ?? "").trim();
 
+  const emailParts = email.split("@");
+  const emailValid = emailParts.length === 2 && Boolean(emailParts[0]) && Boolean(emailParts[1]) &&
+    emailParts[1].includes(".") && !/\s/.test(email);
+
   if (
     !name || name.length > 100 ||
-    !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email) || email.length > 150 ||
+    !emailValid || email.length > 150 ||
     !subject || subject.length > 150 ||
     message.length < 5 || message.length > 2000
   ) {
