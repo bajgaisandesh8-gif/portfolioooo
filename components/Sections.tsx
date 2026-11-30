@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Github, Linkedin, Instagram, Twitter, ExternalLink, ChevronDown, Trophy, Send, Mail, Check } from "lucide-react";
 import { story, skills, projects, achievements, journey, capabilityNodes, profile, type Project } from "@/lib/data";
@@ -43,15 +43,51 @@ export function Topology() {
 
 export function About() {
   const [i, setI] = useState(0);
+  const tabsId = useId().replace(/:/g, "");
+
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, current: number) {
+    let next = current;
+    if (event.key === "ArrowDown") next = (current + 1) % story.length;
+    else if (event.key === "ArrowUp") next = (current - 1 + story.length) % story.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = story.length - 1;
+    else return;
+
+    event.preventDefault();
+    setI(next);
+    document.getElementById(`${tabsId}-tab-${next}`)?.focus();
+  }
+
   return (
     <Section id="about" title="Curiosity, with a direction" intro="I’m a Computer Science student in Itahari, Nepal. My current direction is cybersecurity, supported by networking fundamentals and the habit of building software to understand how systems work.">
       <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]">
-        <ul className="space-y-2" role="tablist" aria-label="Interests">
+        <ul className="space-y-2" role="tablist" aria-label="Interests" aria-orientation="vertical">
           {story.map((s, n) => (
-            <li key={s.k}><button role="tab" aria-selected={i === n} onClick={() => setI(n)} onMouseEnter={() => setI(n)} className={`relative w-full rounded-xl px-5 py-3.5 text-left font-display text-lg transition ${i === n ? "text-white" : "text-mist hover:text-white"}`}>
-              {i === n && <motion.span layoutId="story" className="absolute inset-0 -z-10 rounded-xl border border-white/10 bg-white/[.06]" />}{s.k}</button></li>))}
+            <li key={s.k}>
+              <button
+                id={`${tabsId}-tab-${n}`}
+                type="button"
+                role="tab"
+                aria-selected={i === n}
+                aria-controls={`${tabsId}-panel`}
+                tabIndex={i === n ? 0 : -1}
+                onClick={() => setI(n)}
+                onKeyDown={(event) => handleTabKeyDown(event, n)}
+                className={`relative w-full rounded-xl px-5 py-3.5 text-left font-display text-lg transition ${i === n ? "text-white" : "text-mist hover:text-white"}`}
+              >
+                {i === n && <motion.span layoutId="story" className="absolute inset-0 -z-10 rounded-xl border border-white/10 bg-white/[.06]" />}
+                {s.k}
+              </button>
+            </li>
+          ))}
         </ul>
-        <div className="glass relative min-h-56 overflow-hidden rounded-2xl p-8 md:p-10">
+        <div
+          id={`${tabsId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${tabsId}-tab-${i}`}
+          tabIndex={0}
+          className="glass relative min-h-56 overflow-hidden rounded-2xl p-8 md:p-10"
+        >
           <motion.p key={i} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="max-w-prose font-display text-2xl leading-snug sm:text-3xl" aria-live="polite">{story[i].t}</motion.p>
           <p className="absolute bottom-5 right-6 text-sm text-mist">{profile.location}</p>
         </div>
@@ -64,27 +100,92 @@ export function Skills() {
   const [g, setG] = useState(0);
   const cur = skills[g], n = cur.items.length;
   const [hot, setHot] = useState<string | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const tabsId = useId().replace(/:/g, "");
+
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, current: number) {
+    let next = current;
+    if (event.key === "ArrowRight") next = (current + 1) % skills.length;
+    else if (event.key === "ArrowLeft") next = (current - 1 + skills.length) % skills.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = skills.length - 1;
+    else return;
+
+    event.preventDefault();
+    setG(next);
+    setHot(null);
+    setSelectedSkill(null);
+    document.getElementById(`${tabsId}-tab-${next}`)?.focus();
+  }
+
   return (
     <Section id="skills" title="Tools I’m learning with" intro="These are current study and project areas, not proficiency ratings. I care more about being clear on what I can demonstrate than attaching arbitrary percentages to skills.">
       <div className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
-        <div className="flex gap-2 md:flex-col" role="tablist" aria-label="Skill categories">
-          {skills.map((s, k) => <button key={s.group} role="tab" aria-selected={g === k} onClick={() => { setG(k); setHot(null); }} className={`rounded-full px-5 py-2.5 text-left font-display ${g === k ? "bg-gradient-to-r from-volt to-violet" : "glass text-mist hover:text-white"}`}>{s.group}</button>)}
+        <div className="flex gap-2 md:flex-col" role="tablist" aria-label="Skill categories" aria-orientation="vertical">
+          {skills.map((s, k) => (
+            <button
+              key={s.group}
+              id={`${tabsId}-tab-${k}`}
+              type="button"
+              role="tab"
+              aria-selected={g === k}
+              aria-controls={`${tabsId}-panel`}
+              tabIndex={g === k ? 0 : -1}
+              onClick={() => { setG(k); setHot(null); setSelectedSkill(null); }}
+              onKeyDown={(event) => handleTabKeyDown(event, k)}
+              className={`rounded-full px-5 py-2.5 text-left font-display ${g === k ? "bg-gradient-to-r from-volt to-violet" : "glass text-mist hover:text-white"}`}
+            >
+              {s.group}
+            </button>
+          ))}
         </div>
-        <div className="glass mx-auto aspect-square w-full max-w-[460px] rounded-full p-2">
-          <svg viewBox="-200 -200 400 400" className="h-full w-full" role="img" aria-label={`${cur.group} skills: ${cur.items.join(", ")}`}>
-            <circle r="140" fill="none" stroke="rgba(255,255,255,.1)" strokeDasharray="2 6" />
-            <g className="[transform-origin:center] motion-safe:animate-[spin_60s_linear_infinite]" key={g}>
-              {cur.items.map((it, k) => { const a = (k / n) * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 140, y = Math.sin(a) * 140;
-                return (<g key={it} onMouseEnter={() => setHot(it)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(it)} onBlur={() => setHot(null)} tabIndex={0} data-hover>
-                  <line x1="0" y1="0" x2={x} y2={y} stroke={hot === it ? "#22d3ee" : "rgba(59,130,255,.25)"} />
-                  <circle cx={x} cy={y} r={hot === it ? 9 : 6} fill={hot === it ? "#22d3ee" : "#8b5cf6"} className="transition-all" /></g>); })}
-            </g>
-            <text textAnchor="middle" y="-4" fill="#fff" fontSize="22" fontFamily="Syne Variable">{cur.group}</text>
-            <text textAnchor="middle" y="22" fill="#22d3ee" fontSize="15">{hot ?? `${n} skills`}</text>
-          </svg>
+        <div
+          id={`${tabsId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${tabsId}-tab-${g}`}
+          tabIndex={0}
+          className="min-w-0"
+        >
+          <div className="glass mx-auto aspect-square w-full max-w-[460px] rounded-full p-2">
+            <svg viewBox="-200 -200 400 400" className="h-full w-full" aria-hidden="true" focusable="false">
+              <circle r="140" fill="none" stroke="rgba(255,255,255,.1)" strokeDasharray="2 6" />
+              <g className="[transform-origin:center] motion-safe:animate-[spin_60s_linear_infinite]" key={g}>
+                {cur.items.map((it, k) => {
+                  const a = (k / n) * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 140, y = Math.sin(a) * 140;
+                  const highlighted = hot === it || selectedSkill === it;
+                  return (
+                    <g key={it}>
+                      <line x1="0" y1="0" x2={x} y2={y} stroke={highlighted ? "#22d3ee" : "rgba(59,130,255,.25)"} />
+                      <circle cx={x} cy={y} r={highlighted ? 9 : 6} fill={highlighted ? "#22d3ee" : "#8b5cf6"} className="transition-all" />
+                    </g>
+                  );
+                })}
+              </g>
+              <text textAnchor="middle" y="-4" fill="#fff" fontSize="22" fontFamily="Syne Variable">{cur.group}</text>
+              <text textAnchor="middle" y="22" fill="#22d3ee" fontSize="15">{hot ?? selectedSkill ?? `${n} skills`}</text>
+            </svg>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-2" aria-label={`${cur.group} skills`}>
+            {cur.items.map((skill) => (
+              <li key={skill}>
+                <button
+                  type="button"
+                  aria-pressed={selectedSkill === skill}
+                  onClick={() => setSelectedSkill((current) => current === skill ? null : skill)}
+                  onMouseEnter={() => setHot(skill)}
+                  onMouseLeave={() => setHot(null)}
+                  onFocus={() => setHot(skill)}
+                  onBlur={() => setHot(null)}
+                  className={`rounded-full border px-4 py-1.5 text-sm transition ${hot === skill || selectedSkill === skill ? "border-cyan text-cyan" : "border-white/10 text-white/80"}`}
+                >
+                  {skill}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="sr-only" aria-live="polite">{selectedSkill ? `${selectedSkill} selected` : `${cur.group}: ${n} learning areas`}</p>
         </div>
       </div>
-      <ul className="mt-8 flex flex-wrap gap-2">{cur.items.map((s) => <li key={s} onMouseEnter={() => setHot(s)} onMouseLeave={() => setHot(null)} className={`rounded-full border px-4 py-1.5 text-sm transition ${hot === s ? "border-cyan text-cyan" : "border-white/10 text-white/80"}`}>{s}</li>)}</ul>
     </Section>
   );
 }
