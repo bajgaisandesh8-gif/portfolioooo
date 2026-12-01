@@ -30,7 +30,7 @@ export function Topology() {
     <Section id="topology" title="Explore my technical map" intro="A connected view of what I’m learning, building and exploring. Select a node to see how each area fits into the bigger picture.">
       <div className="topology-panel glass rounded-[1.75rem] p-5 sm:p-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-[10px] font-semibold tracking-[.18em] text-mist">
-          <span className="inline-flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-emerald-200" /> LIVE LEARNING NETWORK</span>
+          <span className="inline-flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-cyan-200" /> LIVE LEARNING NETWORK</span>
           <span>CHOOSE A NODE TO EXPLORE</span>
         </div>
         <div className="topology-stage">
@@ -169,7 +169,7 @@ export function Skills() {
           {skills.map((s, index) => (
             <button key={s.group} id={tabsId + "-tab-" + index} type="button" role="tab" aria-selected={g === index} aria-controls={tabsId + "-panel"} tabIndex={g === index ? 0 : -1}
               onClick={() => { setG(index); setSelectedTool(null); }}
-              className={"rounded-full border px-4 py-3 text-left text-sm font-semibold transition " + (g === index ? "border-emerald-200/50 bg-emerald-200/10 text-emerald-100 shadow-[0_0_24px_-14px_rgba(185,232,196,.65)]" : "glass text-mist hover:border-white/25 hover:text-white")}>
+              className={"rounded-full border px-4 py-3 text-left text-sm font-semibold transition " + (g === index ? "border-cyan-200/50 bg-cyan-200/10 text-cyan-100 shadow-[0_0_24px_-14px_rgba(103,232,249,.65)]" : "glass text-mist hover:border-white/25 hover:text-white")}>
               {s.group}
             </button>
           ))}
@@ -177,10 +177,10 @@ export function Skills() {
         <div id={tabsId + "-panel"} role="tabpanel" aria-labelledby={tabsId + "-tab-" + g} tabIndex={0} className="min-w-0">
           <div className="grid items-center gap-6 md:grid-cols-[minmax(280px,390px)_1fr]">
             <div className="relative mx-auto aspect-square w-full max-w-[390px]">
-              <div className="absolute inset-[12%] rounded-full border border-emerald-100/15 bg-emerald-100/[.025]" />
-              <div className="absolute inset-[25%] rounded-full border border-dashed border-emerald-100/15" />
-              <div className="absolute left-1/2 top-1/2 z-10 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-emerald-100/25 bg-[#0b110e] text-center shadow-[0_0_50px_-20px_rgba(185,232,196,.45)]">
-                <span><strong className="block font-display text-lg text-emerald-100">SB</strong><small className="text-[9px] tracking-[.16em] text-mist">{cur.group.toUpperCase()}</small></span>
+              <div className="absolute inset-[12%] rounded-full border border-cyan-100/15 bg-cyan-100/[.025]" />
+              <div className="absolute inset-[25%] rounded-full border border-dashed border-cyan-100/15" />
+              <div className="absolute left-1/2 top-1/2 z-10 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cyan-100/25 bg-[#0b0b18] text-center shadow-[0_0_50px_-20px_rgba(103,232,249,.45)]">
+                <span><strong className="block font-display text-lg text-cyan-100">SB</strong><small className="text-[9px] tracking-[.16em] text-mist">{cur.group.toUpperCase()}</small></span>
               </div>
               {activeTools.map((tool, index) => {
                 const angle = (index / activeTools.length) * Math.PI * 2 - Math.PI / 2;
@@ -192,7 +192,7 @@ export function Skills() {
                     initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1, y: [0, -7, 0] }}
                     transition={{ opacity: { duration: 0.25 }, scale: { duration: 0.3 }, y: { duration: 3.2 + index * 0.25, repeat: Infinity, ease: "easeInOut", delay: index * 0.12 } }}
                     style={{ left: "calc(50% + " + x + "px - 34px)", top: "calc(50% + " + y + "px - 34px)" }}
-                    className={"absolute z-20 grid h-[68px] w-[68px] place-items-center rounded-2xl border bg-[#0b110e]/95 p-3 shadow-xl transition " + (isSelected ? "border-emerald-100/80 shadow-[0_0_28px_-8px_rgba(185,232,196,.65)]" : "border-white/10 hover:border-emerald-100/50")}>
+                    className={"absolute z-20 grid h-[68px] w-[68px] place-items-center rounded-2xl border bg-[#0b0b18]/95 p-3 shadow-xl transition " + (isSelected ? "border-cyan-100/80 shadow-[0_0_28px_-8px_rgba(103,232,249,.65)]" : "border-white/10 hover:border-cyan-100/50")}>
                     <img src={"https://cdn.simpleicons.org/" + tool.slug + "/" + tool.color} alt={tool.name + " logo"} className="h-9 w-9 object-contain" loading="lazy" />
                     <span className="mt-1 max-w-full truncate text-[8px] font-semibold text-white/75">{tool.name}</span>
                   </motion.button>
@@ -200,7 +200,7 @@ export function Skills() {
               })}
             </div>
             <motion.div key={selected ? selected.name : cur.group} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass min-h-52 rounded-2xl p-6 sm:p-7" aria-live="polite">
-              <span className="text-[10px] font-bold tracking-[.18em] text-emerald-200/80">CURRENT LEARNING AREA</span>
+              <span className="text-[10px] font-bold tracking-[.18em] text-cyan-200/80">CURRENT LEARNING AREA</span>
               {selected ? <>
                 <div className="mt-4 flex items-center gap-3"><img src={"https://cdn.simpleicons.org/" + selected.slug + "/" + selected.color} alt="" className="h-10 w-10 object-contain" /><h3 className="font-display text-2xl font-bold">{selected.name}</h3></div>
                 <p className="mt-4 text-sm leading-7 text-mist">{selected.detail}</p>
@@ -226,7 +226,7 @@ function Art({ k, c }: { k: Project["art"]; c: string }) {
     {k === "audit" && <><path d="M100 8l40 14v26c0 18-16 30-40 38-24-8-40-20-40-38V22z" {...s} /><path d="M82 46l14 14 26-28" {...s} /></>}
   </svg>);
 }
-function ProjectCard({ p, index }: { p: Project; index: number }) {
+function ProjectCard({ p }: { p: Project }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const move = (e: React.MouseEvent) => {
@@ -236,7 +236,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
   };
   return (
     <motion.div {...reveal} className="[perspective:900px] lg:col-span-3">
-      <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className="glass h-full overflow-hidden rounded-3xl border border-white/[.08] transition-[border-color,box-shadow] duration-300 hover:border-emerald-100/25 hover:shadow-[0_18px_55px_-35px_rgba(185,232,196,.35)]">
+      <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className="glass h-full overflow-hidden rounded-3xl border border-white/[.08] transition-[border-color,box-shadow] duration-300 hover:border-cyan-100/25 hover:shadow-[0_18px_55px_-35px_rgba(103,232,249,.35)]">
         <div className="h-40 border-b border-white/10 p-4 sm:h-48" style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2"><p className="text-xs" style={{ color: p.accent }}>{p.kind}</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-mist">{p.stage}</span></div>
@@ -258,7 +258,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
 export function Projects() {
   return (
     <Section id="projects" title="Selected work" intro="A snapshot of projects at different stages. I label what is in development rather than presenting every idea as a finished product.">
-      <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-6">{projects.map((p, index) => <ProjectCard key={p.title} p={p} index={index} />)}</div>
+      <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-6">{projects.map((p) => <ProjectCard key={p.title} p={p} />)}</div>
     </Section>
   );
 }
@@ -291,15 +291,15 @@ export function Journey() {
       <div ref={box} className="relative grid gap-7 md:grid-cols-[1fr_1.05fr]">
         <div className="relative rounded-2xl border border-white/[.06] bg-white/[.015] p-3 sm:p-4">
           <div className="absolute bottom-7 left-[27px] top-7 w-px bg-white/10" />
-          <motion.div style={{ scaleY: progress, originY: 0 }} className="absolute bottom-7 left-[27px] top-7 w-px bg-gradient-to-b from-emerald-200 to-emerald-500" />
+          <motion.div style={{ scaleY: progress, originY: 0 }} className="absolute bottom-7 left-[27px] top-7 w-px bg-gradient-to-b from-cyan-200 to-cyan-500" />
           <ol className="relative space-y-1">
             {journey.map((item, index) => (
               <li key={item.title}>
                 <button type="button" onClick={() => setActive(index)} aria-pressed={active === index}
-                  className={"group flex w-full items-center gap-4 rounded-xl px-2 py-3 text-left transition " + (active === index ? "bg-emerald-100/[.07]" : "hover:bg-white/[.035]")}>
-                  <span className={"relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[10px] font-bold transition " + (active === index ? "border-emerald-100 bg-emerald-100 text-[#101710] shadow-[0_0_18px_-4px_rgba(185,232,196,.8)]" : "border-white/20 bg-[#080d0a] text-mist group-hover:border-emerald-100/50")}>{String(index + 1).padStart(2, "0")}</span>
+                  className={"group flex w-full items-center gap-4 rounded-xl px-2 py-3 text-left transition " + (active === index ? "bg-cyan-100/[.07]" : "hover:bg-white/[.035]")}>
+                  <span className={"relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[10px] font-bold transition " + (active === index ? "border-cyan-100 bg-cyan-100 text-[#101710] shadow-[0_0_18px_-4px_rgba(103,232,249,.8)]" : "border-white/20 bg-[#080811] text-mist group-hover:border-cyan-100/50")}>{String(index + 1).padStart(2, "0")}</span>
                   <span className={"min-w-0 text-sm " + (active === index ? "font-semibold text-white" : "text-mist group-hover:text-white")}>{item.title}</span>
-                  <span className={"ml-auto text-xs " + (active === index ? "text-emerald-100" : "text-white/25")}>↗</span>
+                  <span className={"ml-auto text-xs " + (active === index ? "text-cyan-100" : "text-white/25")}>↗</span>
                 </button>
               </li>
             ))}
@@ -308,9 +308,9 @@ export function Journey() {
         <div className="md:sticky md:top-28 md:self-start">
           <AnimatePresence mode="wait">
             <motion.div key={active} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="glass relative overflow-hidden rounded-2xl p-7 sm:p-9" aria-live="polite">
-              <div className="absolute right-0 top-0 h-36 w-36 rounded-full bg-emerald-100/[.045] blur-3xl" />
+              <div className="absolute right-0 top-0 h-36 w-36 rounded-full bg-cyan-100/[.045] blur-3xl" />
               <div className="relative">
-                <span className="text-[10px] font-bold tracking-[.2em] text-emerald-100/75">MILESTONE {String(active + 1).padStart(2, "0")} / {String(journey.length).padStart(2, "0")}</span>
+                <span className="text-[10px] font-bold tracking-[.2em] text-cyan-100/75">MILESTONE {String(active + 1).padStart(2, "0")} / {String(journey.length).padStart(2, "0")}</span>
                 <h3 className="mt-4 font-display text-2xl font-bold leading-tight sm:text-3xl">{journey[active].title}</h3>
                 <p className="mt-4 text-base leading-7 text-mist">{journey[active].note}</p>
                 <div className="mt-8 h-px w-full bg-white/10" />
@@ -387,15 +387,15 @@ export function Quotes() {
   return (
     <section id="field-words" className="mx-auto max-w-6xl px-5 py-20">
       <motion.div {...reveal} className="mb-10 max-w-2xl">
-        <p className="mb-3 text-[10px] font-bold tracking-[.22em] text-emerald-300">FIELD NOTES / PRINCIPLES</p>
+        <p className="mb-3 text-[10px] font-bold tracking-[.22em] text-cyan-300">FIELD NOTES / PRINCIPLES</p>
         <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Ideas I build by.</h2>
         <p className="mt-4 text-sm leading-7 text-mist">A few principles behind how I approach technology, learning and the systems people rely on.</p>
       </motion.div>
       <div className="grid gap-4 md:grid-cols-2">
         {portfolioQuotes.map((item, index) => (
-          <motion.article key={item.number} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, delay: index * 0.06 }} className={`glass group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-2xl border border-white/[.08] p-6 transition hover:border-emerald-200/25 sm:p-8 ${index === 0 ? "md:col-span-2 md:min-h-64" : ""}`}>
-            <span className="pointer-events-none absolute -right-2 -top-12 font-display text-[9rem] font-black leading-none text-white/[.025] transition group-hover:text-emerald-100/[.06]">{item.number}</span>
-            <div className="relative flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.2em] text-emerald-200/80">{item.theme}</span><span className="text-2xl text-emerald-100/50">“</span></div>
+          <motion.article key={item.number} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, delay: index * 0.06 }} className={`glass group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-2xl border border-white/[.08] p-6 transition hover:border-cyan-200/25 sm:p-8 ${index === 0 ? "md:col-span-2 md:min-h-64" : ""}`}>
+            <span className="pointer-events-none absolute -right-2 -top-12 font-display text-[9rem] font-black leading-none text-white/[.025] transition group-hover:text-cyan-100/[.06]">{item.number}</span>
+            <div className="relative flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.2em] text-cyan-200/80">{item.theme}</span><span className="text-2xl text-cyan-100/50">“</span></div>
             <blockquote className={`relative mt-8 max-w-3xl font-display font-semibold leading-tight text-white ${index === 0 ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"}`}>{item.quote}</blockquote>
           </motion.article>
         ))}
