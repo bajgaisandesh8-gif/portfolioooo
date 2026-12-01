@@ -32,6 +32,7 @@ export type Project = {
   details: string; stage: string; contribution?: string; github?: string; live?: string;
 };
 export const projects: Project[] = [
+  { title: "RADIX AI", kind: "Live AI project", stage: "Live", accent: "#67e8f9", art: "ai", desc: "A live AI project currently deployed and accessible on the web.", tech: [], details: "The live deployment is available to explore. A more specific feature description will be added after a project walkthrough.", live: "https://radix-ai.vercel.app/" },
   { title: "SANDESH HOSPITALITY", kind: "Full-stack product", stage: "In development", accent: "#f4b860", art: "hotel", desc: "A hospitality operations platform designed around structured workflows, roles and financial controls.", tech: ["Next.js", "React", "Supabase", "PostgreSQL"], details: "A planning-led product with documented foundations for operations, permissions, financial approvals and folio workflows. The focus is on getting the data model and business rules right before expanding implementation.", contribution: "Product planning, system design and implementation.", github: "https://github.com/bajgaisandesh8-gif/SANDESH-HOSPITALITY" },
   { title: "INSTAAWARE / SOCIALSHIELD", kind: "Security awareness", stage: "Educational demo", accent: "#f472b6", art: "phish", desc: "A social-media-inspired phishing-awareness simulation built to teach people how suspicious flows can look.", tech: ["Python", "Flask", "SQLite", "JavaScript"], details: "An educational simulation, not a real social network. It is designed around anonymous interaction events and does not collect or store real passwords.", contribution: "Project design and implementation." },
   { title: "NETLAB", kind: "Networking education", stage: "Planning & development", accent: "#38d9e6", art: "net", desc: "A proposed hands-on networking and cybersecurity learning environment for students and teachers.", tech: ["Next.js", "Flask", "Supabase", "Networking"], details: "A learning platform concept for guided labs and practical networking exercises. The project is being shaped around safe, structured learning rather than unrestricted tooling." },
@@ -39,8 +40,8 @@ export const projects: Project[] = [
   { title: "LOCAL AI EXPERIMENTS", kind: "AI & automation", stage: "Ongoing experiments", accent: "#60a5fa", art: "ai", desc: "Experiments with local language models, Ollama and automation workflows on personal hardware.", tech: ["Ollama", "Python", "Docker", "Open WebUI"], details: "Exploring local model capabilities and practical developer workflows while balancing model quality, hardware limits and privacy." },
 ];
 export const achievements = [
-  { when: "", title: "1st place · Skill Hunt", note: "Won first place in the Skill Hunt competition." },
   { when: "2026", title: "3rd place · First hackathon", note: "Placed third in my first hackathon." },
+  { when: "", title: "1st place · Skill Hunt", note: "Won first place in the Skill Hunt competition." },
 ];
 export const journey = [
   { title: "Computer Science at Kasturi College", note: "Studying Grade 12 Science with Computer Science in Itahari, Nepal." },
@@ -52,10 +53,10 @@ export const journey = [
   { title: "Next direction", note: "Keep strengthening cybersecurity, networking and software engineering fundamentals through practical work." },
 ];
 export const capabilityNodes = [
-  { id: "networking", label: "NETWORKING", sub: "TCP/IP · Infrastructure", detail: "Understanding how devices and services communicate: addressing, DNS, DHCP, Wi-Fi and network troubleshooting.", color: "#b9e8c4" },
-  { id: "security", label: "CYBERSECURITY", sub: "Linux · Security basics", detail: "Learning security fundamentals and responsible testing through controlled labs and awareness projects.", color: "#d5f3dc" },
-  { id: "development", label: "DEVELOPMENT", sub: "Web · Backend · Data", detail: "Building interfaces and application logic with JavaScript, Python, React, Next.js and SQL.", color: "#c9f2d2" },
-  { id: "projects", label: "PROJECTS", sub: "Build · Test · Document", detail: "Turning ideas into working software and documenting what is implemented, planned or still being learned.", color: "#aee5bc" },
-  { id: "ai", label: "LOCAL AI", sub: "Ollama · Automation", detail: "Experimenting with local models and practical automation workflows while respecting hardware constraints.", color: "#8fcea0" },
-  { id: "learning", label: "LEARNING", sub: "Grade 12 · Self-study", detail: "Combining formal Computer Science study with self-directed practice and project-based learning.", color: "#e0f8e5" },
+  { id: "networking", label: "NETWORKING", sub: "TCP/IP · Infrastructure", detail: "Understanding how devices and services communicate: addressing, DNS, DHCP, Wi-Fi and network troubleshooting.", color: "#67e8f9" },
+  { id: "security", label: "CYBERSECURITY", sub: "Linux · Security basics", detail: "Learning security fundamentals and responsible testing through controlled labs and awareness projects.", color: "#a78bfa" },
+  { id: "development", label: "DEVELOPMENT", sub: "Web · Backend · Data", detail: "Building interfaces and application logic with JavaScript, Python, React, Next.js and SQL.", color: "#8b5cf6" },
+  { id: "projects", label: "PROJECTS", sub: "Build · Test · Document", detail: "Turning ideas into working software and documenting what is implemented, planned or still being learned.", color: "#38bdf8" },
+  { id: "ai", label: "LOCAL AI", sub: "Ollama · Automation", detail: "Experimenting with local models and practical automation workflows while respecting hardware constraints.", color: "#67e8f9" },
+  { id: "learning", label: "LEARNING", sub: "Grade 12 · Self-study", detail: "Combining formal Computer Science study with self-directed practice and project-based learning.", color: "#c4b5fd" },
 ];
