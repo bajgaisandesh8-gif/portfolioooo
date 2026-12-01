@@ -4,7 +4,8 @@ import Cursor from "@/components/Cursor";
 import Hero from "@/components/Hero";
 import FieldNotes from "@/components/FieldNotes";
 import NetworkGallery from "@/components/NetworkGallery";
-import SignalTicker from "@/components/SignalTicker";\nimport GitHubPulse from "@/components/GitHubPulse";
+import SignalTicker from "@/components/SignalTicker";
+import GitHubPulse from "@/components/GitHubPulse";
 import { Topology, About, Skills, Projects, Achievements, Journey, Contact, Footer, Quotes } from "@/components/Sections";
 import { profile } from "@/lib/data";
 
@@ -35,7 +36,8 @@ export default function Page() {
         <SignalTicker />
         <Topology />
         <About />
-        <Projects />\n        <GitHubPulse />
+        <Projects />
+        <GitHubPulse />
         <Skills />
         <FieldNotes />
         <NetworkGallery />
