@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Sandesh Bajgai — Cybersecurity, Networking & Software",
+    title: "Sandesh Bajgai — Cybersecurity & Software Engineering",
     description:
       "Practical projects, security learning notes and software experiments by Sandesh Bajgai.",
     url: siteUrl,
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sandesh Bajgai — Cybersecurity, Networking & Software",
+    title: "Sandesh Bajgai — Cybersecurity & Software Engineering",
     description:
       "Practical learning notes, projects and experiments across cybersecurity, networking and software.",
     images: ["/sandesh.jpg"],
