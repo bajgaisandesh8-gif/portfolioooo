@@ -236,8 +236,8 @@ function ProjectCard({ p }: { p: Project }) {
   };
   return (
     <motion.div {...reveal} className="[perspective:900px] lg:col-span-3">
-      <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className="glass h-full overflow-hidden rounded-3xl border border-white/[.08] transition-[border-color,box-shadow] duration-300 hover:border-cyan-100/25 hover:shadow-[0_18px_55px_-35px_rgba(103,232,249,.35)]">
-        <div className="h-40 border-b border-white/10 p-4 sm:h-48" style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
+      <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className={`glass h-full overflow-hidden rounded-3xl border transition-[border-color,box-shadow] duration-300 hover:border-cyan-100/25 hover:shadow-[0_18px_55px_-35px_rgba(103,232,249,.35)] ${featured ? "border-cyan-100/25 shadow-[0_18px_70px_-45px_rgba(103,232,249,.32)]" : "border-white/[.08]"}`}>
+        <div className={`${featured ? "h-52 sm:h-60" : "h-40 sm:h-48"} border-b border-white/10 p-4`} style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2"><p className="text-xs" style={{ color: p.accent }}>{p.kind}</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-mist">{p.stage}</span></div>
           <h3 className="mt-2 font-display text-xl font-bold tracking-wide sm:text-2xl">{p.title}</h3>
