@@ -11,8 +11,8 @@
 - Framework: Next.js 14, React 18 and TypeScript.
 - Styling and motion: Tailwind CSS, Framer Motion and custom CSS.
 - 3D: React Three Fiber / Three.js.
-- The hero portrait already points to `ASSETS/IMAGES/myphoto.jpg` in the original `sandesh` GitHub Pages site.
-- The 3D portrait scene uses the same original image.
+- The original `ASSETS/IMAGES/myphoto.jpg` portrait is copied into `public/sandesh.jpg` so the live portfolio no longer depends on the old GitHub Pages host.
+- The hero and 3D portrait scene both use the local `/sandesh.jpg` asset.
 - The site already has sections for projects, skills, field notes, achievements, journey and contact.
 - Content is centralized in `lib/data.ts`.
 
@@ -26,12 +26,12 @@
 ## Remaining implementation phases
 
 ### 1. Visual system
-- [ ] Refine the dark palette and accent colors consistently across custom CSS and Tailwind classes.
+- [x] Refine the dark palette to midnight violet, lavender and cyan across custom CSS and Tailwind classes.
 - [ ] Keep contrast, focus states and reduced-motion support accessible.
 - [ ] Preserve the existing responsive layout and avoid adding decorative effects that slow the page.
 
 ### 2. Portrait and hero
-- [ ] Keep the original portrait as the single main profile image.
+- [x] Keep the original portrait as the single main profile image and copy it into `public/sandesh.jpg`.
 - [ ] Check the image crop and focal point on desktop and mobile.
 - [ ] Keep the 3D treatment optional and retain a clear static portrait fallback.
 
