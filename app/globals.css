@@ -526,3 +526,26 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .loader-grid { opacity: .2; }
 }
+
+
+/* Cybersecurity tools orbit: slow orbital rotation with upright, floating tool badges. */
+.tool-orbit-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: tool-orbit-spin 38s linear infinite;
+}
+.tool-orbit-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: tool-orbit-counter 38s linear infinite;
+}
+@keyframes tool-orbit-spin { to { transform: rotate(360deg); } }
+@keyframes tool-orbit-counter { to { transform: rotate(-360deg); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tool-orbit-spin:hover { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-orbit-spin, .tool-orbit-counter { animation: none; }
+}
