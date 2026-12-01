@@ -1,5 +1,4 @@
 name: Portfolio CI
-
 on:
   pull_request:
     branches: [main]
@@ -8,10 +7,8 @@ on:
       - main
       - "upgrade/**"
       - "feature/**"
-
 permissions:
   contents: read
-
 jobs:
   verify:
     runs-on: ubuntu-latest
