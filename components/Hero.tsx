@@ -83,7 +83,7 @@ export default function Hero() {
           transition={{ delay: 0.82 }}
           className="mt-5 max-w-xl text-sm leading-7 text-mist sm:text-base"
         >
-          I’m a Computer Science student from Itahari, Nepal, focused on both cybersecurity and software development, supported by strong networking fundamentals. I learn through practical projects, controlled labs and honest documentation of what I’ve actually built.
+          I’m a Computer Science student from Itahari, Nepal, focused on both cybersecurity and software development, supported by growing networking fundamentals. I learn through practical projects, controlled labs and honest documentation of what I’ve actually built.
         </motion.p>
 
         <motion.div
