@@ -182,22 +182,27 @@ export function Skills() {
               <div className="absolute left-1/2 top-1/2 z-10 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cyan-100/25 bg-[#0b0b18] text-center shadow-[0_0_50px_-20px_rgba(103,232,249,.45)]">
                 <span><strong className="block font-display text-lg text-cyan-100">SB</strong><small className="text-[9px] tracking-[.16em] text-mist">{cur.group.toUpperCase()}</small></span>
               </div>
-              {activeTools.map((tool, index) => {
-                const angle = (index / activeTools.length) * Math.PI * 2 - Math.PI / 2;
-                const x = Math.cos(angle) * 124, y = Math.sin(angle) * 124;
-                const isSelected = selectedTool === tool.name;
-                return (
-                  <motion.button key={tool.name} type="button" aria-label={"Show " + tool.name + " learning details"} aria-pressed={isSelected}
-                    onClick={() => setSelectedTool((current) => current === tool.name ? null : tool.name)}
-                    initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1, y: [0, -7, 0] }}
-                    transition={{ opacity: { duration: 0.25 }, scale: { duration: 0.3 }, y: { duration: 3.2 + index * 0.25, repeat: Infinity, ease: "easeInOut", delay: index * 0.12 } }}
-                    style={{ left: "calc(50% + " + x + "px - 34px)", top: "calc(50% + " + y + "px - 34px)" }}
-                    className={"absolute z-20 grid h-[68px] w-[68px] place-items-center rounded-2xl border bg-[#0b0b18]/95 p-3 shadow-xl transition " + (isSelected ? "border-cyan-100/80 shadow-[0_0_28px_-8px_rgba(103,232,249,.65)]" : "border-white/10 hover:border-cyan-100/50")}>
-                    <img src={"https://cdn.simpleicons.org/" + tool.slug + "/" + tool.color} alt={tool.name + " logo"} className="h-9 w-9 object-contain" loading="lazy" />
-                    <span className="mt-1 max-w-full truncate text-[8px] font-semibold text-white/75">{tool.name}</span>
-                  </motion.button>
-                );
-              })}
+              <div className={cur.group === "Cybersecurity" ? "tool-orbit-spin" : "contents"}>
+                {activeTools.map((tool, index) => {
+                  const angle = (index / activeTools.length) * Math.PI * 2 - Math.PI / 2;
+                  const radius = cur.group === "Cybersecurity" ? 126 : 124;
+                  const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius;
+                  const isSelected = selectedTool === tool.name;
+                  return (
+                    <motion.button key={tool.name} type="button" aria-label={"Show " + tool.name + " learning details"} aria-pressed={isSelected}
+                      onClick={() => setSelectedTool((current) => current === tool.name ? null : tool.name)}
+                      initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1, y: [0, -7, 0] }}
+                      transition={{ opacity: { duration: 0.25 }, scale: { duration: 0.3 }, y: { duration: 3.2 + index * 0.25, repeat: Infinity, ease: "easeInOut", delay: index * 0.12 } }}
+                      style={{ left: "calc(50% + " + x + "px - 34px)", top: "calc(50% + " + y + "px - 34px)" }}
+                      className={"absolute z-20 grid h-[68px] w-[68px] place-items-center rounded-2xl border bg-[#0b0b18]/95 p-3 shadow-xl transition " + (isSelected ? "border-cyan-100/80 shadow-[0_0_28px_-8px_rgba(103,232,249,.65)]" : "border-white/10 hover:border-cyan-100/50")}>
+                      <span className={cur.group === "Cybersecurity" ? "tool-orbit-counter" : "contents"}>
+                        <img src={"https://cdn.simpleicons.org/" + tool.slug + "/" + tool.color} alt={tool.name + " logo"} className="h-9 w-9 object-contain" loading="lazy" />
+                        <span className="mt-1 max-w-full truncate text-[8px] font-semibold text-white/75">{tool.name}</span>
+                      </span>
+                    </motion.button>
+                  );
+                })}
+              </div>
             </div>
             <motion.div key={selected ? selected.name : cur.group} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass min-h-52 rounded-2xl p-6 sm:p-7" aria-live="polite">
               <span className="text-[10px] font-bold tracking-[.18em] text-cyan-200/80">CURRENT LEARNING AREA</span>
