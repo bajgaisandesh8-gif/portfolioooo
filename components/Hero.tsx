@@ -129,12 +129,12 @@ export default function Hero() {
           className="mt-12 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-3"
         >
           <div className="hero-metric">
-            <span>COMPETITION</span>
-            <strong>Skill Hunt · 1st place</strong>
-          </div>
-          <div className="hero-metric">
             <span>HACKATHON</span>
             <strong>1st event · 3rd place</strong>
+          </div>
+          <div className="hero-metric">
+            <span>COMPETITION</span>
+            <strong>Skill Hunt · 1st place</strong>
           </div>
           <div className="hero-metric col-span-2 sm:col-span-1">
             <span>CURRENT FOCUS</span>
