@@ -9,7 +9,7 @@ import CommandPalette from "./CommandPalette";
 import RotatingRole from "./RotatingRole";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
-const PORTRAIT_SRC = "https://bajgaisandesh8-gif.github.io/sandesh/ASSETS/IMAGES/myphoto.jpg";
+const PORTRAIT_SRC = "/sandesh.jpg";
 
 export default function Hero() {
   const [webgl, setWebgl] = useState(false);
