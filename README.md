@@ -2,6 +2,26 @@
 
 A personal portfolio built with **Next.js 14, TypeScript, Tailwind CSS, React Three Fiber, Three.js and Framer Motion**.
 
+## Links
+
+| | URL |
+|---|---|
+| **Live site** (`main`) | https://portfolioooo-mauve.vercel.app |
+| **Preview** (`feature/krumo-fixes`, PR #28) | https://portfolioooo-git-feature-krumo-fixes-sandesh17.vercel.app |
+
+Every branch pushed to GitHub gets its own Vercel preview at `https://portfolioooo-git-<branch-name>-sandesh17.vercel.app`, and the Vercel bot posts the link on each pull request. Merging into `main` updates the live site.
+
+Previews are behind Vercel Deployment Protection, so they ask for a Vercel login. To share a preview with someone outside the Vercel account, turn protection off for previews (Vercel → Project → Settings → Deployment Protection) or create a shareable link from the deployment page.
+
+## Recent changes (PR #28)
+
+- Fixed phones showing the whole site zoomed out (the hero name was wider than the screen).
+- Name and hero text now visible on first paint; the intro is shorter (~2.3s), plays once per session and can be skipped.
+- Search results sit above the rest of the hero; capability-map details show beside the map on desktop and scroll into view on phones.
+- Hackathon photos on the RADIX AI card and the hackathon achievement (16:9, photo metadata removed).
+- GitHub feed shows real commit messages and pull request titles.
+- Favicon, social share image, Next.js security update (14.2.35), reduced-motion support, optimised gallery images.
+
 ## Run locally
 
 ```bash
