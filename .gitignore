@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# environment / secrets
+.env
+.env*.local
+
+# Vercel
+.vercel
+
+# OS / editor
+.DS_Store
+*.log

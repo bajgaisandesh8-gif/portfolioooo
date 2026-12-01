@@ -4,15 +4,16 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
+// Same order as the sections on the page, so the highlight moves left to right while scrolling.
 const links = [
   ["top", "Home"],
   ["topology", "Map"],
   ["about", "About"],
+  ["projects", "Projects"],
   ["skills", "Skills"],
   ["field-notes", "Field notes"],
-  ["projects", "Projects"],
-  ["journey", "Journey"],
   ["achievements", "Wins"],
+  ["journey", "Journey"],
   ["contact", "Contact"],
 ];
 

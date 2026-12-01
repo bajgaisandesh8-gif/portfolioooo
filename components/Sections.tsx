@@ -1,5 +1,6 @@
 "use client";
 import { useId, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Github, Linkedin, Instagram, Twitter, ExternalLink, ChevronDown, Trophy, Send, Mail, Check } from "lucide-react";
 import { story, skills, projects, achievements, journey, capabilityNodes, profile, type Project } from "@/lib/data";
@@ -21,11 +22,33 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
 
 export function Topology() {
   const [active, setActive] = useState("networking");
-  const selected = capabilityNodes.find((node) => node.id === active) ?? capabilityNodes[0];
+  const detailRef = useRef<HTMLDivElement>(null);
+  const activeIndex = Math.max(0, capabilityNodes.findIndex((node) => node.id === active));
+  const selected = capabilityNodes[activeIndex];
   const nodePositions = [
     { x: 400, y: 52 }, { x: 654, y: 165 }, { x: 654, y: 395 },
     { x: 400, y: 508 }, { x: 146, y: 395 }, { x: 146, y: 165 },
   ];
+  const edge = (point: { x: number; y: number }) => {
+    const cx = 400, cy = 280;
+    const mx = (cx + point.x) / 2 + (point.x - cx) * 0.08;
+    const my = (cy + point.y) / 2 + (point.y - cy) * 0.08;
+    return `M ${cx} ${cy} Q ${mx} ${my} ${point.x} ${point.y}`;
+  };
+
+  function select(id: string) {
+    setActive(id);
+    // Below lg the details sit under the map: bring them into view so the tap visibly does something.
+    if (window.matchMedia("(min-width: 1024px)").matches) return;
+    requestAnimationFrame(() => {
+      const box = detailRef.current?.getBoundingClientRect();
+      if (box && (box.bottom > window.innerHeight || box.top < 80)) {
+        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        detailRef.current?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "nearest" });
+      }
+    });
+  }
+
   return (
     <Section id="topology" title="Explore my technical map" intro="A connected view of what I’m learning, building and exploring. Select a node to see how each area fits into the bigger picture.">
       <div className="topology-panel glass rounded-[1.75rem] p-5 sm:p-8">
@@ -33,37 +56,38 @@ export function Topology() {
           <span className="inline-flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-cyan-200" /> LIVE LEARNING NETWORK</span>
           <span>CHOOSE A NODE TO EXPLORE</span>
         </div>
-        <div className="topology-stage">
-          <svg className="topology-lines" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true">
-            {nodePositions.map((point, index) => {
-              const cx = 400, cy = 280;
-              const mx = (cx + point.x) / 2 + (point.x - cx) * 0.08;
-              const my = (cy + point.y) / 2 + (point.y - cy) * 0.08;
-              return <path key={capabilityNodes[index].id} d={`M ${cx} ${cy} Q ${mx} ${my} ${point.x} ${point.y}`} className={active === capabilityNodes[index].id ? "topology-edge is-active" : "topology-edge"} />;
-            })}
-            <circle className="topology-pulse" r="4">
-              <animateMotion dur="3.8s" repeatCount="indefinite" path="M 400 280 Q 410 160 400 52" />
-            </circle>
-          </svg>
-          <div className="topology-center"><span>SB</span><strong>SANDESH</strong><small>LEARNING NODE</small></div>
-          {capabilityNodes.map((node, index) => (
-            <button key={node.id} type="button" onClick={() => setActive(node.id)} aria-pressed={active === node.id}
-              className={`topology-node topology-node-${index} ${active === node.id ? "is-active" : ""}`}
-              style={{ "--node-color": node.color } as React.CSSProperties}>
-              <span className="topology-node-dot" />
-              <strong>{node.label}</strong>
-              <small>{node.sub}</small>
-            </button>
-          ))}
-        </div>
-        <motion.div key={selected.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="topology-detail" aria-live="polite">
-          <div>
-            <span className="text-[10px] font-bold tracking-[.18em]" style={{ color: selected.color }}>CONNECTED AREA / {String(capabilityNodes.findIndex((n) => n.id === selected.id) + 1).padStart(2, "0")}</span>
-            <h3 className="mt-2 font-display text-2xl font-bold">{selected.label}</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-7 text-mist">{selected.detail}</p>
+        <div className="topology-layout">
+          <div className="topology-stage">
+            <svg className="topology-lines" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true">
+              {nodePositions.map((point, index) => (
+                <path key={capabilityNodes[index].id} d={edge(point)} className={index === activeIndex ? "topology-edge is-active" : "topology-edge"} />
+              ))}
+              {/* The pulse travels along whichever connection is selected. */}
+              <circle key={active} className="topology-pulse" r="4">
+                <animateMotion dur="2.4s" repeatCount="indefinite" path={edge(nodePositions[activeIndex])} />
+              </circle>
+            </svg>
+            <div className="topology-center"><span>SB</span><strong>SANDESH</strong><small>LEARNING NODE</small></div>
+            {capabilityNodes.map((node, index) => (
+              <button key={node.id} type="button" onClick={() => select(node.id)} aria-pressed={active === node.id} aria-controls="topology-detail"
+                className={`topology-node topology-node-${index} ${active === node.id ? "is-active" : ""}`}
+                style={{ "--node-color": node.color } as React.CSSProperties}>
+                <span className="topology-node-dot" />
+                <strong>{node.label}</strong>
+                <small>{node.sub}</small>
+              </button>
+            ))}
           </div>
-          <a href={selected.id === "projects" ? "#projects" : selected.id === "learning" ? "#journey" : "#skills"} className="shrink-0 text-xs font-bold tracking-wider text-cyan hover:text-white">EXPLORE ↗</a>
-        </motion.div>
+          <div ref={detailRef} id="topology-detail" className="topology-detail" aria-live="polite">
+            <motion.div key={selected.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+              <span className="text-[10px] font-bold tracking-[.18em]" style={{ color: selected.color }}>CONNECTED AREA / {String(activeIndex + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 font-display text-2xl font-bold">{selected.label}</h3>
+              <p className="mt-1 text-xs tracking-wide text-mist/80">{selected.sub}</p>
+              <p className="mt-4 text-sm leading-7 text-mist">{selected.detail}</p>
+              <a href={selected.id === "projects" ? "#projects" : selected.id === "learning" ? "#journey" : "#skills"} className="mt-5 inline-flex min-h-11 items-center text-xs font-bold tracking-wider text-cyan transition-colors duration-200 hover:text-white">EXPLORE ↗</a>
+            </motion.div>
+          </div>
+        </div>
         <p className="mt-5 text-xs leading-6 text-mist/70">A personal learning map, not a proficiency score or a claim of professional certification.</p>
       </div>
     </Section>
@@ -147,7 +171,7 @@ export function Skills() {
       { name: "Python", slug: "python", color: "3776AB", detail: "Building programming fundamentals and small backend, scripting and automation projects." },
       { name: "JavaScript", slug: "javascript", color: "F7DF1E", detail: "Learning interactive web development and application logic." },
       { name: "HTML5", slug: "html5", color: "E34F26", detail: "Structuring accessible pages and interfaces." },
-      { name: "CSS3", slug: "css3", color: "1572B6", detail: "Styling responsive layouts and building polished user interfaces." },
+      { name: "CSS3", slug: "css", color: "1572B6", detail: "Styling responsive layouts and building polished user interfaces." },
       { name: "React", slug: "react", color: "61DAFB", detail: "Building component-based interfaces with reusable UI and state." },
       { name: "Next.js", slug: "nextdotjs", color: "FFFFFF", detail: "Developing full-stack web applications with routing, server features and deployment." },
       { name: "Git", slug: "git", color: "F05032", detail: "Tracking code changes and managing project history." },
@@ -231,6 +255,38 @@ function Art({ k, c }: { k: Project["art"]; c: string }) {
     {k === "audit" && <><path d="M100 8l40 14v26c0 18-16 30-40 38-24-8-40-20-40-38V22z" {...s} /><path d="M82 46l14 14 26-28" {...s} /></>}
   </svg>);
 }
+/** Real photos for the featured project: one large 16:9 frame plus thumbnails to switch between them. */
+function PhotoPanel({ photos, accent }: { photos: NonNullable<Project["photos"]>; accent: string }) {
+  const [shown, setShown] = useState(0);
+  const photo = photos[shown];
+  return (
+    <figure className="relative border-b border-white/10 lg:border-b-0 lg:border-r">
+      <div className="relative aspect-video overflow-hidden bg-black lg:aspect-auto lg:h-full lg:min-h-[340px]">
+        <AnimatePresence initial={false}>
+          <motion.div key={photo.src} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width:1024px) 600px, (min-width:640px) 90vw, 100vw" className="object-cover" />
+          </motion.div>
+        </AnimatePresence>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+        <figcaption className="absolute bottom-4 left-4 right-44 text-xs font-semibold text-white/90 sm:bottom-5 sm:left-5">
+          <span className="block text-[10px] font-bold tracking-[.16em]" style={{ color: accent }}>SOS HACKATHON 2026</span>
+          <span className="mt-1 block">{photo.caption}</span>
+        </figcaption>
+        {photos.length > 1 && (
+          <div className="absolute bottom-3 right-3 flex gap-2 sm:bottom-4 sm:right-4">
+            {photos.map((item, index) => (
+              <button key={item.src} type="button" onClick={() => setShown(index)} aria-pressed={shown === index} aria-label={`Show photo ${index + 1}: ${item.caption}`}
+                className={`relative h-11 w-[4.5rem] cursor-pointer overflow-hidden rounded-lg border-2 transition-[border-color,opacity] duration-200 ${shown === index ? "border-cyan-100" : "border-white/25 opacity-70 hover:opacity-100"}`}>
+                <Image src={item.src} alt="" fill sizes="72px" className="object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </figure>
+  );
+}
+
 function ProjectCard({ p }: { p: Project }) {
   const featured = p.title === "RADIX AI";
   const ref = useRef<HTMLDivElement>(null);
@@ -240,11 +296,12 @@ function ProjectCard({ p }: { p: Project }) {
     const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
     el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
   };
+  const photos = featured ? p.photos ?? [] : [];
   return (
     <motion.div {...reveal} className={`[perspective:900px] ${featured ? "sm:col-span-2 lg:col-span-6" : "lg:col-span-3"}`}>
-      <div ref={ref} data-hover onMouseMove={move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className={`glass h-full overflow-hidden rounded-3xl border transition-[border-color,box-shadow] duration-300 hover:border-cyan-100/25 hover:shadow-[0_18px_55px_-35px_rgba(103,232,249,.35)] ${featured ? "border-cyan-100/25 shadow-[0_18px_70px_-45px_rgba(103,232,249,.32)]" : "border-white/[.08]"}`}>
-        <div className={`${featured ? "h-52 sm:h-60" : "h-40 sm:h-48"} border-b border-white/10 p-4`} style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>
-        <div className="p-5 sm:p-6">
+      <div ref={ref} data-hover onMouseMove={photos.length ? undefined : move} onMouseLeave={() => ref.current && (ref.current.style.transform = "")} className={`glass h-full overflow-hidden rounded-3xl border transition-[border-color,box-shadow] duration-300 hover:border-cyan-100/25 hover:shadow-[0_18px_55px_-35px_rgba(103,232,249,.35)] ${featured ? "border-cyan-100/25 shadow-[0_18px_70px_-45px_rgba(103,232,249,.32)]" : "border-white/[.08]"} ${photos.length ? "lg:grid lg:grid-cols-[1.15fr_1fr]" : ""}`}>
+        {photos.length ? <PhotoPanel photos={photos} accent={p.accent} /> : <div className={`${featured ? "h-52 sm:h-60" : "h-40 sm:h-48"} border-b border-white/10 p-4`} style={{ background: `radial-gradient(circle at 70% 20%, ${p.accent}33, transparent 70%)` }}><Art k={p.art} c={p.accent} /></div>}
+        <div className={`p-5 sm:p-6 ${photos.length ? "lg:flex lg:flex-col lg:justify-center lg:p-8" : ""}`}>
           {featured && <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-100/25 bg-cyan-100/[.06] px-3 py-1.5 text-[10px] font-bold tracking-[.14em] text-cyan-100"><Trophy size={12}/> FIRST HACKATHON · 3RD PLACE</div>}
           <div className="flex items-center justify-between gap-2"><p className="text-xs" style={{ color: p.accent }}>{p.kind}</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-mist">{p.stage}</span></div>
           <h3 className="mt-2 font-display text-xl font-bold tracking-wide sm:text-2xl">{p.title}</h3>
@@ -253,7 +310,7 @@ function ProjectCard({ p }: { p: Project }) {
           <AnimatePresence initial={false}>{open && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden text-sm text-white/80">
             <p className="pt-4">{p.details}</p>{p.contribution && <p className="mt-2"><b>My contribution:</b> {p.contribution}</p>}</motion.div>}</AnimatePresence>
           <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
-            <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-1 font-semibold" style={{ color: p.accent }}>{open ? "Hide details" : "Show details"}<ChevronDown size={16} className={`transition ${open ? "rotate-180" : ""}`} /></button>
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-1 font-semibold" style={{ color: p.accent }}>{open ? "Hide details" : "Show details"}<ChevronDown size={16} className={`transition ${open ? "rotate-180" : ""}`} /></button>
             {p.github && <a className="flex items-center gap-1.5 hover:text-cyan" href={p.github} target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>}
             {p.live && <a className="flex items-center gap-1.5 hover:text-cyan" href={p.live} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Open live project</a>}
           </div>
@@ -277,9 +334,16 @@ export function Achievements() {
         {achievements.map((a) => (
           <motion.li key={a.title} {...reveal} className="relative">
             <span className="absolute -left-[3.15rem] grid h-9 w-9 place-items-center rounded-full border border-cyan/50 bg-black text-cyan shadow-[0_0_20px_-2px_#22d3ee]"><Trophy size={16} /></span>
-            <div className="glass rounded-2xl p-5">
-              <h3 className="font-display text-xl font-bold">{a.title}{a.when && <span className="ml-3 text-sm font-normal text-mist">{a.when}</span>}</h3>
-              <p className="mt-1 text-mist">{a.note}</p>
+            <div className={`glass rounded-2xl p-5 ${a.photo ? "grid items-center gap-5 sm:grid-cols-[1fr_240px]" : ""}`}>
+              <div>
+                <h3 className="font-display text-xl font-bold">{a.title}{a.when && <span className="ml-3 text-sm font-normal text-mist">{a.when}</span>}</h3>
+                <p className="mt-1 text-mist">{a.note}</p>
+              </div>
+              {a.photo && (
+                <div className="relative aspect-video overflow-hidden rounded-xl border border-white/10">
+                  <Image src={a.photo.src} alt={a.photo.alt} fill sizes="(min-width:640px) 240px, 90vw" className="object-cover" />
+                </div>
+              )}
             </div>
           </motion.li>))}
       </ol>

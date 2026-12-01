@@ -22,11 +22,15 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  /* Safety net: nothing decorative may widen the page on phones (clip, unlike hidden, keeps sticky working). */
+  overflow-x: clip;
 }
+
+.intro-seen [data-intro-loader] { display: none !important; }
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--page);
   color: var(--text);
   font-family: "Manrope Variable", system-ui, sans-serif;
@@ -216,7 +220,13 @@ body::after {
 .topology-node-3 { left:50%; top:91%; }
 .topology-node-4 { left:18%; top:71%; }
 .topology-node-5 { left:18%; top:29%; }
-.topology-detail { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:12px; padding:22px; border:1px solid rgba(139,92,246,.2); border-radius:16px; background:rgba(0,0,0,.24); }
+/* Map + details: side by side from lg so the selected node's details are always on screen. */
+.topology-layout { display:grid; gap:16px; }
+@media (min-width: 1024px) {
+  .topology-layout { grid-template-columns:minmax(0,1fr) 300px; align-items:center; gap:28px; }
+  .topology-stage { min-height:520px; }
+}
+.topology-detail { min-height:220px; padding:24px; border:1px solid rgba(139,92,246,.2); border-radius:16px; background:rgba(0,0,0,.24); scroll-margin-bottom:24px; }
 /* --------------------------------------------------------------------------
    Field notes
    -------------------------------------------------------------------------- */
@@ -266,12 +276,7 @@ body::after {
   .topology-center strong { font-size: 7px; }
   .topology-center small { font-size: 6px; }
 
-  .topology-detail {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-    padding: 17px;
-  }
+  .topology-detail { min-height: 0; padding: 18px; }
 
   .hero-float-card { left: -4px; bottom: 3%; }
   .field-note-card { padding: 1.15rem; }
@@ -548,4 +553,38 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .tool-orbit-spin, .tool-orbit-counter { animation: none; }
+}
+
+
+/* --------------------------------------------------------------------------
+   First-paint animations
+   Pure CSS (not Framer Motion) so the name and hero copy are visible as soon as
+   the HTML paints, instead of sitting at opacity 0 until JavaScript hydrates.
+   -------------------------------------------------------------------------- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in { animation: rise-in .7s cubic-bezier(.22,1,.36,1) var(--d, 0s) both; }
+
+/* Welcome intro (components/Loader.tsx). The delayed intro-out is a safety net:
+   the overlay hides itself even if JavaScript never loads. */
+.intro { animation: intro-out .5s ease-in-out 3.4s forwards; }
+.intro.is-leaving { animation: intro-out .45s ease-in-out forwards; }
+@keyframes intro-out {
+  to { opacity: 0; transform: translateY(-24px); visibility: hidden; }
+}
+.intro-reveal { animation: intro-reveal .5s cubic-bezier(.22,1,.36,1) var(--d, 0s) both; }
+@keyframes intro-reveal {
+  from { opacity: 0; transform: translateY(18px); filter: blur(7px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.intro-bar { transform-origin: left; animation: intro-bar 1.8s ease-in-out .2s both; }
+@keyframes intro-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .intro-reveal, .intro-bar { animation: none !important; }
 }
