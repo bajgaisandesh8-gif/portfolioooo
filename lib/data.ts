@@ -32,6 +32,7 @@ export type Project = {
   details: string; stage: string; contribution?: string; github?: string; live?: string;
 };
 export const projects: Project[] = [
+  { title: "RADIX AI", kind: "Live AI project", stage: "Live", accent: "#67e8f9", art: "ai", desc: "A live AI project currently deployed and accessible on the web.", tech: [], details: "The live deployment is available to explore. A more specific feature description will be added after a project walkthrough.", live: "https://radix-ai.vercel.app/" },
   { title: "SANDESH HOSPITALITY", kind: "Full-stack product", stage: "In development", accent: "#f4b860", art: "hotel", desc: "A hospitality operations platform designed around structured workflows, roles and financial controls.", tech: ["Next.js", "React", "Supabase", "PostgreSQL"], details: "A planning-led product with documented foundations for operations, permissions, financial approvals and folio workflows. The focus is on getting the data model and business rules right before expanding implementation.", contribution: "Product planning, system design and implementation.", github: "https://github.com/bajgaisandesh8-gif/SANDESH-HOSPITALITY" },
   { title: "INSTAAWARE / SOCIALSHIELD", kind: "Security awareness", stage: "Educational demo", accent: "#f472b6", art: "phish", desc: "A social-media-inspired phishing-awareness simulation built to teach people how suspicious flows can look.", tech: ["Python", "Flask", "SQLite", "JavaScript"], details: "An educational simulation, not a real social network. It is designed around anonymous interaction events and does not collect or store real passwords.", contribution: "Project design and implementation." },
   { title: "NETLAB", kind: "Networking education", stage: "Planning & development", accent: "#38d9e6", art: "net", desc: "A proposed hands-on networking and cybersecurity learning environment for students and teachers.", tech: ["Next.js", "Flask", "Supabase", "Networking"], details: "A learning platform concept for guided labs and practical networking exercises. The project is being shaped around safe, structured learning rather than unrestricted tooling." },
@@ -39,8 +40,8 @@ export const projects: Project[] = [
   { title: "LOCAL AI EXPERIMENTS", kind: "AI & automation", stage: "Ongoing experiments", accent: "#60a5fa", art: "ai", desc: "Experiments with local language models, Ollama and automation workflows on personal hardware.", tech: ["Ollama", "Python", "Docker", "Open WebUI"], details: "Exploring local model capabilities and practical developer workflows while balancing model quality, hardware limits and privacy." },
 ];
 export const achievements = [
-  { when: "", title: "1st place · Skill Hunt", note: "Won first place in the Skill Hunt competition." },
   { when: "2026", title: "3rd place · First hackathon", note: "Placed third in my first hackathon." },
+  { when: "", title: "1st place · Skill Hunt", note: "Won first place in the Skill Hunt competition." },
 ];
 export const journey = [
   { title: "Computer Science at Kasturi College", note: "Studying Grade 12 Science with Computer Science in Itahari, Nepal." },
