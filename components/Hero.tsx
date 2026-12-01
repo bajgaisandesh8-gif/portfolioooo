@@ -83,7 +83,7 @@ export default function Hero() {
           transition={{ delay: 0.82 }}
           className="mt-5 max-w-xl text-sm leading-7 text-mist sm:text-base"
         >
-          I’m a Computer Science student from Itahari, Nepal, focused on cybersecurity, networking and software development. I learn through practical projects, controlled labs and honest documentation of what I’ve actually built.
+          I’m a Computer Science student from Itahari, Nepal, focused on both cybersecurity and software development, supported by strong networking fundamentals. I learn through practical projects, controlled labs and honest documentation of what I’ve actually built.
         </motion.p>
 
         <motion.div
@@ -138,7 +138,7 @@ export default function Hero() {
           </div>
           <div className="hero-metric col-span-2 sm:col-span-1">
             <span>CURRENT FOCUS</span>
-            <strong>Cybersecurity</strong>
+            <strong>Cybersecurity + software</strong>
           </div>
         </motion.div>
       </div>
