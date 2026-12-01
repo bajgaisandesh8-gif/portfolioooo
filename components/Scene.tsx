@@ -4,7 +4,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
-const PORTRAIT_SRC = "https://bajgaisandesh8-gif.github.io/sandesh/ASSETS/IMAGES/myphoto.jpg";
+const PORTRAIT_SRC = "/sandesh.jpg";
 
 function Portrait() {
   const tex = useTexture(PORTRAIT_SRC);
