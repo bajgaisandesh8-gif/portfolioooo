@@ -32,7 +32,7 @@ export type Project = {
   details: string; stage: string; contribution?: string; github?: string; live?: string;
 };
 export const projects: Project[] = [
-  { title: "RADIX AI", kind: "Live AI project", stage: "Live", accent: "#67e8f9", art: "ai", desc: "A live AI project currently deployed and accessible on the web.", tech: [], details: "The live deployment is available to explore. A more specific feature description will be added after a project walkthrough.", live: "https://radix-ai.vercel.app/" },
+  { title: "RADIX AI", kind: "AI-powered hospital management system", stage: "Hackathon project · Live", accent: "#67e8f9", art: "ai", desc: "A hospital management system featuring an integrated AI-powered X-ray and medical report workflow. The project was presented at my first hackathon, where our team secured 3rd place.", tech: [], details: "RADIX AI brings hospital management together with an AI-integrated X-ray and report system. It was the project our team used for our first hackathon. The live deployment is available to explore; implementation details and the exact AI workflow should be documented after a project walkthrough.", live: "https://radix-ai.vercel.app/" },
   { title: "SANDESH HOSPITALITY", kind: "Full-stack product", stage: "In development", accent: "#f4b860", art: "hotel", desc: "A hospitality operations platform designed around structured workflows, roles and financial controls.", tech: ["Next.js", "React", "Supabase", "PostgreSQL"], details: "A planning-led product with documented foundations for operations, permissions, financial approvals and folio workflows. The focus is on getting the data model and business rules right before expanding implementation.", contribution: "Product planning, system design and implementation.", github: "https://github.com/bajgaisandesh8-gif/SANDESH-HOSPITALITY" },
   { title: "INSTAAWARE / SOCIALSHIELD", kind: "Security awareness", stage: "Educational demo", accent: "#f472b6", art: "phish", desc: "A social-media-inspired phishing-awareness simulation built to teach people how suspicious flows can look.", tech: ["Python", "Flask", "SQLite", "JavaScript"], details: "An educational simulation, not a real social network. It is designed around anonymous interaction events and does not collect or store real passwords.", contribution: "Project design and implementation." },
   { title: "NETLAB", kind: "Networking education", stage: "Planning & development", accent: "#38d9e6", art: "net", desc: "A proposed hands-on networking and cybersecurity learning environment for students and teachers.", tech: ["Next.js", "Flask", "Supabase", "Networking"], details: "A learning platform concept for guided labs and practical networking exercises. The project is being shaped around safe, structured learning rather than unrestricted tooling." },
@@ -40,7 +40,7 @@ export const projects: Project[] = [
   { title: "LOCAL AI EXPERIMENTS", kind: "AI & automation", stage: "Ongoing experiments", accent: "#60a5fa", art: "ai", desc: "Experiments with local language models, Ollama and automation workflows on personal hardware.", tech: ["Ollama", "Python", "Docker", "Open WebUI"], details: "Exploring local model capabilities and practical developer workflows while balancing model quality, hardware limits and privacy." },
 ];
 export const achievements = [
-  { when: "2026", title: "3rd place · First hackathon", note: "Placed third in my first hackathon." },
+  { when: "2026", title: "3rd place · First hackathon", note: "Placed third in my first hackathon, presenting RADIX AI — a hospital management system with an integrated AI-powered X-ray and report system." },
   { when: "", title: "1st place · Skill Hunt", note: "Won first place in the Skill Hunt competition." },
 ];
 export const journey = [
@@ -48,7 +48,7 @@ export const journey = [
   { title: "Learning the foundations", note: "Building understanding of programming, operating systems and computer networks." },
   { title: "Hands-on Linux and networking labs", note: "Using Kali Linux and VMware to practise technical concepts in controlled environments." },
   { title: "Skill Hunt · 1st place", note: "A first competition win and an early milestone in learning by doing." },
-  { title: "First hackathon · 3rd place", note: "A third-place finish in my first hackathon in 2026." },
+  { title: "First hackathon · 3rd place", note: "Presented RADIX AI, a hospital management system with an integrated AI-powered X-ray and report system, and placed third in my first hackathon in 2026." },
   { title: "Building real projects", note: "Working across hospitality software, security awareness, networking education and local AI." },
   { title: "Next direction", note: "Keep strengthening cybersecurity, networking and software engineering fundamentals through practical work." },
 ];
