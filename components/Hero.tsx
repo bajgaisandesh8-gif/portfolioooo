@@ -9,7 +9,7 @@ import CommandPalette from "./CommandPalette";
 import RotatingRole from "./RotatingRole";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
-const PORTRAIT_SRC = "https://bajgaisandesh8-gif.github.io/sandesh/ASSETS/IMAGES/myphoto.jpg";
+const PORTRAIT_SRC = "/sandesh.jpg";
 
 export default function Hero() {
   const [webgl, setWebgl] = useState(false);
@@ -34,9 +34,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[.06] px-4 py-2 text-[11px] font-semibold tracking-[.18em] text-emerald-200"
+          className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-400/[.07] px-4 py-2 text-[11px] font-semibold tracking-[.18em] text-violet-200"
         >
-          <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_14px_#6ee7b7]" />
+          <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_14px_#8b5cf6]" />
           ITAHARI, NEPAL <span className="text-white/30">/</span> LEARNING IN PUBLIC
         </motion.p>
 
