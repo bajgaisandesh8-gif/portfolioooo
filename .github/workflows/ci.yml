@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - main
-      - "upgrade/**"
+      - "upgrade/**"\n      - "feature/**"
 
 permissions:
   contents: read
