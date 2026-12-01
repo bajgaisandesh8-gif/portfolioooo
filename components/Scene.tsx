@@ -1,13 +1,17 @@
 "use client";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 const PORTRAIT_SRC = "/sandesh.jpg";
+// Closer camera so the 3D portrait fills roughly the same frame as the static fallback image.
+const CAMERA_Z = 6.3;
 
-function Portrait() {
+function Portrait({ onReady }: { onReady?: () => void }) {
   const tex = useTexture(PORTRAIT_SRC);
+  // Runs once the texture has loaded, so the static <Image> fallback can fade out without a gap.
+  useEffect(() => { onReady?.(); }, [onReady]);
   tex.colorSpace = THREE.SRGBColorSpace;
   const g = useRef<THREE.Group>(null);
   const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.PlaneGeometry(3.06, 4.06)), []);
@@ -96,7 +100,7 @@ function Moon() {
   });
 
   return (
-    <group position={[2.05, 1.9, 0.15]}>
+    <group position={[2.05, 1.72, 0.15]}>
       <mesh scale={1.22} position={[0, 0, -0.08]}>
         <sphereGeometry args={[0.58, 32, 24]} />
         <meshBasicMaterial color="#8bdcff" transparent opacity={0.055} depthWrite={false} />
@@ -126,7 +130,7 @@ function Moon() {
 function CamRig() {
   useFrame((s) => {
     const t = Math.min(window.scrollY / window.innerHeight, 1.5);
-    s.camera.position.z = THREE.MathUtils.lerp(s.camera.position.z, 7.2 + t * 3, 0.08);
+    s.camera.position.z = THREE.MathUtils.lerp(s.camera.position.z, CAMERA_Z + t * 3, 0.08);
     s.camera.position.y = THREE.MathUtils.lerp(s.camera.position.y, -t * 0.8, 0.08);
   });
   return null;
@@ -153,10 +157,10 @@ function Particles({ count }: { count: number }) {
     <pointsMaterial size={0.03} color="#7dd3fc" transparent opacity={0.8} sizeAttenuation depthWrite={false} /></points>);
 }
 
-export default function Scene() {
+export default function Scene({ onReady }: { onReady?: () => void }) {
   const mobile = typeof window !== "undefined" && window.innerWidth < 768;
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 7.2], fov: 45 }} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, CAMERA_Z], fov: 45 }} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
       aria-hidden>
       <ambientLight intensity={0.72} />
@@ -166,7 +170,7 @@ export default function Scene() {
       <Rings />
       <Moon />
       <Particles count={mobile ? 180 : 520} />
-      <Portrait />
+      <Portrait onReady={onReady} />
     </Canvas>
   );
 }

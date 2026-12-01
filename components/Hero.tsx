@@ -1,21 +1,26 @@
 "use client";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Compass } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Magnetic from "./Magnetic";
 import CommandPalette from "./CommandPalette";
 import RotatingRole from "./RotatingRole";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
 const PORTRAIT_SRC = "/sandesh.jpg";
+// Entrance delay for the CSS `rise-in` animation (see globals.css).
+const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
 
 export default function Hero() {
   const [webgl, setWebgl] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const handleSceneReady = useCallback(() => setSceneReady(true), []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // The 3D portrait reacts to the mouse, so skip the WebGL bundle on touch devices and small screens.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches) return;
     try {
       const canvas = document.createElement("canvas");
       setWebgl(!!(canvas.getContext("webgl2") || canvas.getContext("webgl")));
@@ -27,82 +32,67 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="hero-shell relative mx-auto grid min-h-[94svh] max-w-7xl items-center gap-8 px-5 pb-16 pt-28 lg:grid-cols-[1.08fr_.92fr] lg:px-8"
+      className="hero-shell relative z-10 mx-auto grid min-h-[94svh] max-w-7xl items-center gap-8 overflow-x-clip px-5 pb-16 pt-28 lg:grid-cols-[1.08fr_.92fr] lg:px-8"
     >
       <div className="relative z-10 max-w-3xl">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-400/[.07] px-4 py-2 text-[11px] font-semibold tracking-[.18em] text-violet-200"
+        <p
+          className="rise-in hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-400/[.07] px-4 py-2 text-[11px] font-semibold tracking-[.18em] text-violet-200"
+          style={delay(0.15)}
         >
           <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_14px_#8b5cf6]" />
           ITAHARI, NEPAL <span className="text-white/30">/</span> LEARNING IN PUBLIC
-        </motion.p>
+        </p>
 
-        <h1 className="font-display text-[clamp(3.8rem,9vw,7.6rem)] font-extrabold leading-[.82] tracking-[-.075em]">
-          <motion.span
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.25 }}
-            className="block"
+        <h1 className="font-display text-[clamp(2.2rem,11vw,6rem)] font-extrabold leading-[.82] tracking-[-.075em] lg:text-[clamp(3rem,6.2vw,5rem)]">
+          <span
+            className="rise-in block"
+            style={delay(0.25)}
           >
             SANDESH
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.38 }}
-            className="grad block"
+          </span>
+          <span
+            className="rise-in grad block"
+            style={delay(0.38)}
           >
             BAJGAI<span className="text-cyan">.</span>
-          </motion.span>
+          </span>
         </h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.58 }}
-          className="mt-7"
+        <div
+          className="rise-in mt-7"
+          style={delay(0.58)}
         >
           <RotatingRole />
-        </motion.div>
+        </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.68 }}
-          className="mt-6 max-w-2xl font-display text-xl leading-snug text-white/90 sm:text-2xl"
+        <p
+          className="rise-in mt-6 max-w-2xl font-display text-xl leading-snug text-white/90 sm:text-2xl"
+          style={delay(0.68)}
         >
           I explore how digital systems work — then build things to understand them better.
-        </motion.p>
+        </p>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.82 }}
-          className="mt-5 max-w-xl text-sm leading-7 text-mist sm:text-base"
+        <p
+          className="rise-in mt-5 max-w-xl text-sm leading-7 text-mist sm:text-base"
+          style={delay(0.82)}
         >
           I’m a Computer Science student from Itahari, Nepal, focused on both cybersecurity and software development, supported by growing networking fundamentals. I learn through practical projects, controlled labs and honest documentation of what I’ve actually built.
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.92 }}
-          className="mt-8 max-w-xl"
+        <div
+          className="rise-in relative z-30 mt-8 max-w-xl"
+          style={delay(0.92)}
         >
           <CommandPalette />
           <p className="mt-2 pl-1 text-[10px] tracking-wide text-mist/65">
-            Explore the portfolio by topic <span className="text-white/30">·</span> Ctrl K
+            Explore the portfolio by topic
+            <span className="hidden [@media(hover:hover)]:inline"> <span className="text-white/30">·</span> Ctrl K</span>
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1 }}
-          className="mt-5 flex flex-wrap gap-3"
+        <div
+          className="rise-in mt-5 flex flex-wrap gap-3"
+          style={delay(1)}
         >
           <Magnetic>
             <a
@@ -120,13 +110,11 @@ export default function Hero() {
               My story <Compass size={16} />
             </a>
           </Magnetic>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.1 }}
-          className="mt-12 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-3"
+        <div
+          className="rise-in mt-12 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-3"
+          style={delay(1.1)}
         >
           <div className="hero-metric">
             <span>HACKATHON</span>
@@ -140,19 +128,22 @@ export default function Hero() {
             <span>CURRENT FOCUS</span>
             <strong>Cybersecurity + software</strong>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <div className="relative mx-auto h-[390px] w-full max-w-[520px] sm:h-[540px] lg:h-[660px]">
         <div className="hero-photo-glow absolute inset-[8%] rounded-[2rem] blur-3xl" />
         <div className="absolute inset-0 grid place-items-center">
-          <div className="relative aspect-[3/4] h-[88%] overflow-hidden rounded-[1.6rem] border border-white/20 shadow-2xl">
+          <div
+            className={`relative aspect-[3/4] h-[88%] max-w-full overflow-hidden rounded-[1.6rem] border border-white/20 shadow-2xl transition-opacity duration-500 ${
+              sceneReady ? "opacity-0" : "opacity-100"
+            }`}
+          >
             <Image
               src={PORTRAIT_SRC}
               alt="Portrait of Sandesh Bajgai"
               fill
               priority
-              unoptimized
               sizes="(min-width:1024px) 480px, 80vw"
               className="object-cover"
             />
@@ -160,7 +151,7 @@ export default function Hero() {
         </div>
         {webgl && (
           <div className="absolute inset-0">
-            <Scene />
+            <Scene onReady={handleSceneReady} />
             <span className="sr-only">Interactive 3D portrait scene of Sandesh Bajgai</span>
           </div>
         )}

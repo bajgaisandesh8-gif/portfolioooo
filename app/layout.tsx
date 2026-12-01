@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { siteUrl } from "@/lib/site";
+import { INTRO_SEEN_KEY, siteUrl } from "@/lib/site";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -41,7 +42,6 @@ export const metadata: Metadata = {
       "Practical projects, security learning notes and software experiments by Sandesh Bajgai.",
     url: siteUrl,
     siteName: "Sandesh Bajgai Portfolio",
-    images: [{ url: "/sandesh.jpg", alt: "Sandesh Bajgai" }],
     type: "website",
     locale: "en_NP",
   },
@@ -50,7 +50,6 @@ export const metadata: Metadata = {
     title: "Sandesh Bajgai — Cybersecurity & Software Engineering",
     description:
       "Practical learning notes, projects and experiments across cybersecurity, networking and software.",
-    images: ["/sandesh.jpg"],
   },
 };
 
@@ -62,8 +61,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Hide the welcome intro before first paint when it already played this session. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("${INTRO_SEEN_KEY}")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}`,
+          }}
+        />
+      </head>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

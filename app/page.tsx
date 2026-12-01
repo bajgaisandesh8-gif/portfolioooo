@@ -8,12 +8,17 @@ import SignalTicker from "@/components/SignalTicker";
 import GitHubPulse from "@/components/GitHubPulse";
 import { Topology, About, Skills, Projects, Achievements, Journey, Contact, Footer, Quotes } from "@/components/Sections";
 import { profile } from "@/lib/data";
+import { siteUrl } from "@/lib/site";
 
 export default function Page() {
   const ld = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
+    url: siteUrl,
+    image: `${siteUrl}/sandesh.jpg`,
+    description: "Computer Science student from Itahari, Nepal, working across cybersecurity, networking and software development.",
+    sameAs: Object.values(profile.links).filter(Boolean),
     address: { "@type": "PostalAddress", addressLocality: "Itahari", addressCountry: "NP" },
     alumniOf: profile.college,
     knowsAbout: ["Cybersecurity", "Networking", "Software Development", "Linux"],
