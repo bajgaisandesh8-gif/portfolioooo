@@ -5,11 +5,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sandesh Bajgai — Cybersecurity, Networking & Software",
+    default: "Sandesh Bajgai — Cybersecurity & Software Engineering",
     template: "%s | Sandesh Bajgai",
   },
   description:
-    "The portfolio of Sandesh Bajgai, a Computer Science student from Itahari, Nepal, documenting practical work across cybersecurity, networking and software development.",
+    "The portfolio of Sandesh Bajgai, a Computer Science student from Itahari, Nepal, documenting practical work across cybersecurity, networking and software engineering.",
   applicationName: "Sandesh Bajgai Portfolio",
   authors: [{ name: "Sandesh Bajgai", url: "https://github.com/bajgaisandesh8-gif" }],
   creator: "Sandesh Bajgai",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sandesh Bajgai — Cybersecurity, Networking & Software",
     description:
-      "Practical learning notes, projects and experiments across cybersecurity, networking and software.",
+      "Practical projects, security learning notes and software experiments by Sandesh Bajgai.",
     url: siteUrl,
     siteName: "Sandesh Bajgai Portfolio",
     images: [{ url: "/sandesh.jpg", alt: "Sandesh Bajgai" }],
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070b09",
+  themeColor: "#070711",
   width: "device-width",
   initialScale: 1,
 };
