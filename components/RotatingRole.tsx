@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 
 const roles = [
   "Cybersecurity learner",
+  "Software developer in training",
   "Computer Science student",
   "Networking enthusiast",
-  "Software builder",
 ];
 
 export default function RotatingRole() {
@@ -25,7 +25,7 @@ export default function RotatingRole() {
   return (
     <p
       className="hero-role flex min-h-10 items-center gap-3 text-sm font-semibold tracking-wide sm:text-base"
-      aria-label="Cybersecurity learner, Computer Science student, networking enthusiast, software builder"
+      aria-label="Cybersecurity learner, software developer in training, Computer Science student, networking enthusiast"
     >
       <span className="hero-role-mark" aria-hidden="true" />
       <span className="text-mist" aria-hidden="true">I AM A</span>
