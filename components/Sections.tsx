@@ -248,7 +248,7 @@ function ProjectCard({ p }: { p: Project }) {
           <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
             <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-1 font-semibold" style={{ color: p.accent }}>{open ? "Hide details" : "Show details"}<ChevronDown size={16} className={`transition ${open ? "rotate-180" : ""}`} /></button>
             {p.github && <a className="flex items-center gap-1.5 hover:text-cyan" href={p.github} target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>}
-            {p.live && <a className="flex items-center gap-1.5 hover:text-cyan" href={p.live} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Live demo</a>}
+            {p.live && <a className="flex items-center gap-1.5 hover:text-cyan" href={p.live} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Open live project</a>}
           </div>
         </div>
       </div>
