@@ -53,10 +53,10 @@ export const journey = [
   { title: "Next direction", note: "Keep strengthening cybersecurity, networking and software engineering fundamentals through practical work." },
 ];
 export const capabilityNodes = [
-  { id: "networking", label: "NETWORKING", sub: "TCP/IP · Infrastructure", detail: "Understanding how devices and services communicate: addressing, DNS, DHCP, Wi-Fi and network troubleshooting.", color: "#b9e8c4" },
-  { id: "security", label: "CYBERSECURITY", sub: "Linux · Security basics", detail: "Learning security fundamentals and responsible testing through controlled labs and awareness projects.", color: "#d5f3dc" },
-  { id: "development", label: "DEVELOPMENT", sub: "Web · Backend · Data", detail: "Building interfaces and application logic with JavaScript, Python, React, Next.js and SQL.", color: "#c9f2d2" },
-  { id: "projects", label: "PROJECTS", sub: "Build · Test · Document", detail: "Turning ideas into working software and documenting what is implemented, planned or still being learned.", color: "#aee5bc" },
-  { id: "ai", label: "LOCAL AI", sub: "Ollama · Automation", detail: "Experimenting with local models and practical automation workflows while respecting hardware constraints.", color: "#8fcea0" },
-  { id: "learning", label: "LEARNING", sub: "Grade 12 · Self-study", detail: "Combining formal Computer Science study with self-directed practice and project-based learning.", color: "#e0f8e5" },
+  { id: "networking", label: "NETWORKING", sub: "TCP/IP · Infrastructure", detail: "Understanding how devices and services communicate: addressing, DNS, DHCP, Wi-Fi and network troubleshooting.", color: "#67e8f9" },
+  { id: "security", label: "CYBERSECURITY", sub: "Linux · Security basics", detail: "Learning security fundamentals and responsible testing through controlled labs and awareness projects.", color: "#a78bfa" },
+  { id: "development", label: "DEVELOPMENT", sub: "Web · Backend · Data", detail: "Building interfaces and application logic with JavaScript, Python, React, Next.js and SQL.", color: "#8b5cf6" },
+  { id: "projects", label: "PROJECTS", sub: "Build · Test · Document", detail: "Turning ideas into working software and documenting what is implemented, planned or still being learned.", color: "#38bdf8" },
+  { id: "ai", label: "LOCAL AI", sub: "Ollama · Automation", detail: "Experimenting with local models and practical automation workflows while respecting hardware constraints.", color: "#67e8f9" },
+  { id: "learning", label: "LEARNING", sub: "Grade 12 · Self-study", detail: "Combining formal Computer Science study with self-directed practice and project-based learning.", color: "#c4b5fd" },
 ];
