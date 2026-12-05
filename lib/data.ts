@@ -230,19 +230,16 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     id: "soaltee",
-    org: "Soaltee",
-    kind: "Internship",
-    duration: "Six months",
-    // Leave undefined until confirmed. Never fill these in from assumptions.
-    role: undefined,
-    department: undefined,
+    org: "Soaltee Westend, Itahari",
+    kind: "IT Internship",
+    duration: "6 months",
+    role: "IT Intern",
+    department: "Information Technology",
     dates: undefined,
     responsibilities: [],
     skills: [],
     photos: [],
     pending: [
-      "Position / designation",
-      "Department or working area",
       "Start and end dates",
       "Responsibilities and daily tasks",
       "Skills and practical experience gained",
@@ -275,7 +272,7 @@ export const journey: { title: string; note: string; when?: string }[] = [
   { title: "Hands-on Linux and networking labs", note: "Kali Linux and VMware host-only networks for practising in isolated, controlled environments." },
   { title: "1st place · KITC Skill Hunt", note: "My first competition win, in website development at Kasturi College." },
   { title: "3rd place · SOS Hackathon 2026", note: "My first hackathon. Our team built and presented RADIX AI, an AI-assisted hospital management system.", when: "2026" },
-  { title: "Six-month internship at Soaltee", note: "Six months of practical experience at Soaltee." },
+  { title: "6-month IT internship · Soaltee Westend, Itahari", note: "Worked as an IT Intern for six months at Soaltee Westend, Itahari." },
   { title: "Building real projects", note: "NET-LAB, SocialShield, SANDESH HOSPITALITY planning and local AI experiments." },
   { title: "Next", note: "Going deeper into security and networking, and writing better software along the way." },
 ];
