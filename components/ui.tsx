@@ -1,5 +1,5 @@
 // Shared building blocks. No "use client": usable from server and client components alike.
-import { credit, showPending } from "@/lib/site";
+import { showPending } from "@/lib/site";
 
 export const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
 
@@ -50,18 +50,7 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-page flex-col gap-4 px-5 py-8 text-sm text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>© {new Date().getFullYear()} Sandesh Bajgai · Itahari, Nepal</p>
-        <div className="flex items-center gap-6">
-          <a href="#top" className="link inline-flex min-h-11 items-center">Back to top ↑</a>
-          {/* Studio credit: deliberately quiet. */}
-          <a
-            href={credit.url}
-            target="_blank"
-            rel="noopener"
-            className="group label inline-flex min-h-11 items-center gap-1.5 text-faint transition-colors duration-200 hover:text-mist"
-          >
-            Powered by <span className="text-mist transition-colors duration-200 group-hover:text-accent-ink">{credit.label}</span>
-          </a>
-        </div>
+        <a href="#top" className="link inline-flex min-h-11 items-center">Back to top ↑</a>
       </div>
     </footer>
   );
