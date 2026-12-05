@@ -1,16 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { INTRO_SEEN_KEY, siteUrl } from "@/lib/site";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
+
+// Self-hosted at build time by next/font: no request to Google from the visitor's browser.
+const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
+
+const description =
+  "Portfolio of Sandesh Bajgai, a Computer Science student from Itahari, Nepal, heading into cybersecurity. Projects, competition results, internship and lab notes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sandesh Bajgai — Cybersecurity & Software Engineering",
+    default: "Sandesh Bajgai | Cybersecurity, Networking & Software",
     template: "%s | Sandesh Bajgai",
   },
-  description:
-    "The portfolio of Sandesh Bajgai, a Computer Science student from Itahari, Nepal, documenting practical work across cybersecurity, networking and software engineering.",
+  description,
   applicationName: "Sandesh Bajgai Portfolio",
   authors: [{ name: "Sandesh Bajgai", url: "https://github.com/bajgaisandesh8-gif" }],
   creator: "Sandesh Bajgai",
@@ -19,27 +27,18 @@ export const metadata: Metadata = {
     "cybersecurity student Nepal",
     "networking",
     "software development",
-    "Kali Linux",
+    "Itahari",
     "portfolio",
   ],
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   openGraph: {
-    title: "Sandesh Bajgai — Cybersecurity & Software Engineering",
-    description:
-      "Practical projects, security learning notes and software experiments by Sandesh Bajgai.",
+    title: "Sandesh Bajgai | Cybersecurity, Networking & Software",
+    description,
     url: siteUrl,
     siteName: "Sandesh Bajgai Portfolio",
     type: "website",
@@ -47,29 +46,20 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sandesh Bajgai — Cybersecurity & Software Engineering",
-    description:
-      "Practical learning notes, projects and experiments across cybersecurity, networking and software.",
+    title: "Sandesh Bajgai | Cybersecurity, Networking & Software",
+    description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070711",
+  themeColor: "#08090B",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* Hide the welcome intro before first paint when it already played this session. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("${INTRO_SEEN_KEY}")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}`,
-          }}
-        />
-      </head>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <MotionProvider>{children}</MotionProvider>
       </body>

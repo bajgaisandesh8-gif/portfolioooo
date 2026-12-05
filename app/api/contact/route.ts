@@ -3,14 +3,17 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  let body: { name?: string; email?: string; subject?: string; message?: string; website?: string };
+  let body: { name?: string; email?: string; subject?: string; message?: string; website?: string; elapsedMs?: unknown };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  if (body.website) return NextResponse.json({ ok: true });
+  // Spam traps: the hidden "website" field (people never fill it) and forms submitted faster than a
+  // person can type (or posted directly without the page). Bots get a fake success and nothing is stored.
+  const elapsed = typeof body.elapsedMs === "number" ? body.elapsedMs : 0;
+  if (body.website || elapsed < 2500) return NextResponse.json({ ok: true });
 
   const name = (body.name ?? "").trim();
   const email = (body.email ?? "").trim();

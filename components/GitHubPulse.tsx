@@ -1,3 +1,5 @@
+import { SectionHeader } from "./ui";
+
 type GitHubEvent = {
   id: string;
   type: string;
@@ -141,47 +143,46 @@ async function getPublicActivity(): Promise<ActivityItem[]> {
 
 export default async function GitHubPulse() {
   const items = await getPublicActivity();
+  const profileUrl = `https://github.com/${username}`;
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="github-pulse-title">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="mb-3 text-[10px] font-bold tracking-[.22em] text-cyan-200">LIVE FROM GITHUB / PUBLIC ACTIVITY</p>
-          <h2 id="github-pulse-title" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">What I’m shipping.</h2>
-          <p className="mt-3 max-w-xl text-sm leading-7 text-mist">Recent public development activity, fetched automatically from GitHub and refreshed every 30 minutes.</p>
-        </div>
-        <a href={`https://github.com/${username}`} target="_blank" rel="noreferrer" className="text-sm font-semibold text-cyan-200 transition hover:text-white">View GitHub profile ↗</a>
-      </div>
+    <section id="activity" className="mx-auto max-w-page px-5 py-20 sm:px-8 sm:py-24">
+      <SectionHeader index="08" label="Activity" title="What I'm shipping"
+        intro="Recent public commits and pull requests, fetched from GitHub and refreshed every 30 minutes."
+        aside={<a href={profileUrl} target="_blank" rel="noreferrer" className="label inline-flex min-h-11 items-center gap-1 text-accent-ink transition-colors duration-200 hover:text-ink">GitHub profile ↗</a>} />
 
-      {items.length > 0 ? (
-        <ol className="grid gap-3 md:grid-cols-2">
-          {items.map((item) => {
-            const date = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(new Date(item.date));
-            return (
-              <li key={item.id}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="glass group flex h-full flex-col rounded-2xl border border-white/[.07] p-5 transition duration-200 hover:border-cyan-100/25"
-                >
-                  <span className="flex items-center justify-between gap-3">
-                    <span className="text-[10px] font-bold tracking-[.15em] text-cyan-200">{item.label}</span>
-                    <time className="text-xs text-mist" dateTime={item.date}>{date}</time>
-                  </span>
-                  <span className="mt-3 line-clamp-2 text-sm leading-6 text-white">{item.text}</span>
-                  <span className="mt-auto inline-flex pt-4 text-xs text-mist transition group-hover:text-cyan-100">{item.repo.split("/")[1]} ↗</span>
-                </a>
-              </li>
-            );
-          })}
-        </ol>
-      ) : (
-        <div className="glass rounded-2xl border border-white/[.07] p-6">
-          <p className="text-sm text-mist">No recent public repository events are available right now. The activity feed will populate automatically when GitHub reports new public activity.</p>
+      <div data-reveal className="card overflow-hidden">
+        <div className="label flex items-center justify-between gap-4 border-b border-line px-5 py-3 text-faint">
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="pulse-dot chip-dot shrink-0 text-accent" aria-hidden="true" />
+            <span className="truncate">github.com/{username}</span>
+          </span>
+          <span className="hidden sm:inline">Public events only</span>
         </div>
-      )}
-      <p className="mt-4 text-xs text-mist/60">Public GitHub events only. Private repository activity is never requested or displayed.</p>
+        {items.length > 0 ? (
+          <ol className="divide-y divide-line">
+            {items.map((item) => {
+              const date = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(new Date(item.date));
+              return (
+                <li key={item.id}>
+                  <a href={item.href} target="_blank" rel="noreferrer"
+                    className="group grid gap-1 px-5 py-4 transition-colors duration-200 hover:bg-raised sm:grid-cols-[104px_120px_minmax(0,1fr)_auto] sm:items-center sm:gap-4">
+                    <time className="label text-faint" dateTime={item.date}>{date}</time>
+                    <span className="label text-accent-ink">{item.label}</span>
+                    <span className="truncate text-sm text-ink">{item.text}</span>
+                    <span className="label text-faint transition-colors duration-200 group-hover:text-mist">{item.repo.split("/")[1]} ↗</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <p className="px-5 py-8 text-sm text-mist">
+            Nothing to show right now. GitHub may be rate-limiting requests, so check the{" "}
+            <a href={profileUrl} target="_blank" rel="noreferrer" className="link text-accent-ink">GitHub profile</a> instead.
+          </p>
+        )}
+      </div>
     </section>
   );
 }

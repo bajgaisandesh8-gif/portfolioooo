@@ -1,590 +1,291 @@
-@import "@fontsource-variable/syne";
-@import "@fontsource-variable/manrope";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* --------------------------------------------------------------------------
-   Design tokens and global foundation
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   Foundation
+   Neutral near-black, one teal accent, amber reserved for awards.
+   Motion rules: short (150–700ms), small distances (≤14px), no infinite loops
+   except the hero caret and the map's selected edge. All off under
+   prefers-reduced-motion.
+   ========================================================================== */
 :root {
   color-scheme: dark;
-  --volt: #8b5cf6;
-  --violet: #a78bfa;
-  --cyan: #67e8f9;
-  --mint: #38bdf8;
-  --line: rgba(255,255,255,.1);
-  --page: #070711;
-  --text: #e8ecf8;
-  --muted: #8492a6;
+  --bg: #08090B;
+  --surface: #0E1013;
+  --raised: #14171B;
+  --line: rgba(255,255,255,.08);
+  --line-strong: rgba(255,255,255,.16);
+  --ink: #E8EAED;
+  --mist: #A1A8B3;
+  --faint: #7D8590;
+  --accent: #2DD4BF;
+  --accent-ink: #5EEAD4;
+  --award: #F5C451;
+  --ease: cubic-bezier(.22,1,.36,1);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  /* Safety net: nothing decorative may widen the page on phones (clip, unlike hidden, keeps sticky working). */
+  scroll-padding-top: 5.5rem;
+  /* Nothing decorative may widen the page on phones (clip, unlike hidden, keeps sticky working). */
   overflow-x: clip;
 }
-
-.intro-seen [data-intro-loader] { display: none !important; }
 
 body {
+  position: relative;
   min-height: 100vh;
   overflow-x: clip;
-  background: var(--page);
-  color: var(--text);
-  font-family: "Manrope Variable", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+/* One quiet light source at the top of the page, nothing else in the background. */
 body::before {
   content: "";
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 900px;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(55rem 38rem at 78% 2%, rgba(103,232,249,.10), transparent 62%),
-    radial-gradient(48rem 34rem at 4% 35%, rgba(139,92,246,.12), transparent 62%),
-    linear-gradient(rgba(103,232,249,.025) 1px, transparent 1px) 0 0 / 54px 54px,
-    linear-gradient(90deg, rgba(103,232,249,.025) 1px, transparent 1px) 0 0 / 54px 54px;
+    radial-gradient(48rem 26rem at 78% -6%, rgba(45,212,191,.09), transparent 70%),
+    radial-gradient(36rem 22rem at 8% 0%, rgba(255,255,255,.035), transparent 70%);
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  pointer-events: none;
-  opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.glass {
-  border: 1px solid rgba(255,255,255,.09);
-  background: rgba(255,255,255,.04);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
-.grad {
-  background: linear-gradient(100deg, var(--cyan), var(--volt) 45%, var(--violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+::selection { background: rgba(45,212,191,.28); color: #fff; }
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-.has-cursor,
-.has-cursor a,
-.has-cursor button {
-  cursor: none;
+a, button, [role="button"], summary, label[for] { cursor: pointer; }
+
+/* Mono label used for eyebrows, meta and chips. */
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
-.has-cursor input,
-.has-cursor textarea {
-  cursor: text;
+/* Cards: flat surface, hairline border, border brightens on hover. */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: border-color .2s ease, background-color .2s ease;
 }
+.card-hover:hover { border-color: var(--line-strong); background: #101317; }
 
-.has-cursor select { cursor: pointer; }
-
-.cursor-dot {
-  background: var(--mint);
-  box-shadow: 0 0 12px rgba(103,232,249,.75);
+/* Links with an underline that grows from the left. */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .2s ease, color .2s ease;
 }
+.link:hover { background-size: 100% 1px; }
 
-.cursor-ring {
-  border-color: rgba(103,232,249,.72);
-  background: rgba(103,232,249,.045);
-  box-shadow: 0 0 24px rgba(103,232,249,.09);
-}
-
-::selection {
-  background: rgba(139,92,246,.5);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-@keyframes scan {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
-}
-
-/* --------------------------------------------------------------------------
-   Hero
-   -------------------------------------------------------------------------- */
-.hero-shell { isolation: isolate; }
-
-.hero-shell::before {
-  content: "";
-  position: absolute;
-  inset: 12% 0 8%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 70% 45%, rgba(139,92,246,.08), transparent 55%);
-}
-
-.hero-eyebrow {
-  box-shadow: inset 0 0 20px rgba(103,232,249,.04);
-}
-
-.hero-metric {
-  min-width: 0;
-  border-left: 1px solid rgba(103,232,249,.35);
-  padding: 3px 0 3px 12px;
-}
-
-.hero-metric span {
-  display: block;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .18em;
-}
-
-.hero-metric strong {
-  display: block;
-  margin-top: 5px;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.hero-photo-glow {
-  background: radial-gradient(circle, rgba(139,92,246,.24), rgba(103,232,249,.12) 38%, transparent 70%);
-}
-
-.hero-orbit {
-  position: absolute;
-  inset: 5% -2%;
-  border: 1px solid rgba(103,232,249,.18);
-  border-radius: 48%;
-  transform: rotate(-23deg);
-  pointer-events: none;
-}
-
-.hero-orbit-two {
-  inset: 13% -8%;
-  border-color: rgba(139,92,246,.22);
-  transform: rotate(32deg);
-}
-
-.hero-float-card {
-  z-index: 3;
-  animation: float-card 6s ease-in-out infinite;
-}
-
-@keyframes float-card {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-/* --------------------------------------------------------------------------
-   Interactive capability map
-   -------------------------------------------------------------------------- */
-.topology-panel {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-}
-
-.topology-stage { position:relative; width:100%; max-width:920px; min-height:560px; margin:0 auto; isolation:isolate; }
-.topology-lines { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
-.topology-edge { fill:none; stroke:rgba(139,92,246,.28); stroke-width:1.8; stroke-dasharray:5 9; transition:stroke .25s ease,stroke-width .25s ease; animation:topology-flow 22s linear infinite; }
-.topology-edge.is-active { stroke:rgba(103,232,249,.95); stroke-width:3; stroke-dasharray:8 8; filter:drop-shadow(0 0 6px rgba(139,92,246,.65)); }
-.topology-pulse { fill:#a78bfa; filter:drop-shadow(0 0 7px #8b5cf6); }
-@keyframes topology-flow { to { stroke-dashoffset:-140; } }
-.topology-center { position:absolute; left:50%; top:50%; z-index:1; display:flex; width:126px; height:126px; flex-direction:column; align-items:center; justify-content:center; transform:translate(-50%,-50%); border:1px solid rgba(139,92,246,.6); border-radius:50%; background:radial-gradient(circle,rgba(139,92,246,.2),#070711 70%); box-shadow:0 0 0 12px rgba(139,92,246,.035),0 0 54px rgba(139,92,246,.14); }
-.topology-center span { color:var(--mint); font:800 30px "Syne Variable",sans-serif; }
-.topology-center strong { margin-top:2px; font-size:9px; letter-spacing:.16em; }
-.topology-center small { margin-top:3px; color:var(--muted); font-size:7px; letter-spacing:.12em; }
-.topology-node { position:absolute; z-index:2; display:flex; width:clamp(145px,22%,190px); min-height:82px; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px 9px; transform:translate(-50%,-50%); border:1px solid rgba(139,92,246,.2); border-radius:16px; background:rgba(7,7,17,.94); color:var(--node-color,var(--mint)); text-align:center; transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease; }
-.topology-node:hover,.topology-node:focus-visible,.topology-node.is-active { transform:translate(-50%,-54%); border-color:var(--node-color,var(--mint)); background:rgba(139,92,246,.09); box-shadow:0 14px 38px -24px var(--node-color,var(--mint)),0 0 22px rgba(139,92,246,.08); }
-.topology-node strong { color:inherit; font-size:10px; letter-spacing:.09em; }
-.topology-node small { color:var(--muted); font-size:9px; }
-.topology-node-dot { width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 12px currentColor; }
-.topology-node-0 { left:50%; top:9%; }
-.topology-node-1 { left:82%; top:29%; }
-.topology-node-2 { left:82%; top:71%; }
-.topology-node-3 { left:50%; top:91%; }
-.topology-node-4 { left:18%; top:71%; }
-.topology-node-5 { left:18%; top:29%; }
-/* Map + details: side by side from lg so the selected node's details are always on screen. */
-.topology-layout { display:grid; gap:16px; }
-@media (min-width: 1024px) {
-  .topology-layout { grid-template-columns:minmax(0,1fr) 300px; align-items:center; gap:28px; }
-  .topology-stage { min-height:520px; }
-}
-.topology-detail { min-height:220px; padding:24px; border:1px solid rgba(139,92,246,.2); border-radius:16px; background:rgba(0,0,0,.24); scroll-margin-bottom:24px; }
-/* --------------------------------------------------------------------------
-   Field notes
-   -------------------------------------------------------------------------- */
-.field-note-card {
-  min-width: 0;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 1.25rem;
-  padding: 1.5rem;
-  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
-  transition: border-color .2s ease, transform .2s ease, background .2s ease;
-}
-
-.field-note-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(103,232,249,.28);
-  background: linear-gradient(145deg, rgba(103,232,249,.055), rgba(255,255,255,.012));
-}
-
-/* --------------------------------------------------------------------------
-   Responsive and motion preferences
-   -------------------------------------------------------------------------- */
-@media (max-width: 640px) {
-  .topology-stage { min-height:470px; }
-  .topology-node { width:clamp(112px,30%,142px); min-height:72px; padding:8px 5px; border-radius:12px; }
-  .topology-node strong { font-size:8px; }
-  .topology-node small { font-size:7px; }
-  .topology-center { width:88px; height:88px; }
-  .topology-center span { font-size:22px; }
-  .topology-center strong { font-size:7px; }
-  .topology-center small { font-size:6px; }
-
-  .topology-node {
-    min-height: 68px;
-    padding: 8px 4px;
-    border-radius: 11px;
-  }
-
-  .topology-node strong { font-size: 8px; }
-  .topology-node small { font-size: 7px; }
-
-  .topology-center {
-    width: 84px;
-    height: 84px;
-  }
-
-  .topology-center span { font-size: 21px; }
-  .topology-center strong { font-size: 7px; }
-  .topology-center small { font-size: 6px; }
-
-  .topology-detail { min-height: 0; padding: 18px; }
-
-  .hero-float-card { left: -4px; bottom: 3%; }
-  .field-note-card { padding: 1.15rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-float-card,
-  .topology-node,
-  .topology-edge,
-  .field-note-card {
-    animation: none;
-    transition: none;
-  }
-
-  .topology-node:hover,
-  .topology-node.is-active,
-  .field-note-card:hover {
-    transform: none;
-  }
-}
-
-
-/* --------------------------------------------------------------------------
-   Editorial signal strip, floating labels and command palette
-   -------------------------------------------------------------------------- */
-.signal-strip {
-  position: relative;
-  overflow: hidden;
-  border-top: 1px solid rgba(255,255,255,.07);
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  background: linear-gradient(90deg, rgba(103,232,249,.035), rgba(139,92,246,.045), rgba(139,92,246,.035));
-  padding: 17px 0;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.signal-track {
-  display: flex;
-  width: max-content;
-  animation: signal-marquee 34s linear infinite;
-}
-
-.signal-group {
-  display: flex;
-  flex: none;
+/* Buttons */
+.btn {
+  display: inline-flex;
+  min-height: 44px;
   align-items: center;
-  gap: clamp(28px, 5vw, 72px);
-  padding-right: clamp(28px, 5vw, 72px);
+  gap: .5rem;
+  border-radius: 10px;
+  padding: 0 1.1rem;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s var(--ease);
 }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: #04211D; }
+.btn-primary:hover { background: var(--accent-ink); }
+.btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); }
+.btn-ghost:hover { border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.03); }
 
-.signal-item {
+/* Status chips */
+.chip {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: rgba(232,236,248,.62);
-  font: 700 10px "Manrope Variable", sans-serif;
-  letter-spacing: .2em;
+  gap: .4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: .3rem .65rem;
+  color: var(--mist);
   white-space: nowrap;
 }
+.chip-award { border-color: rgba(245,196,81,.35); background: rgba(245,196,81,.08); color: var(--award); }
+.chip-live, .chip-active { border-color: rgba(45,212,191,.35); background: rgba(45,212,191,.08); color: var(--accent-ink); }
+.chip-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-.signal-item i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 12px rgba(103,232,249,.65);
-}
-
-@keyframes signal-marquee {
-  to { transform: translateX(-50%); }
-}
-
-.hero-float-label {
-  position: absolute;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 999px;
-  padding: 9px 12px;
-  background: rgba(5,8,11,.76);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  color: rgba(232,236,248,.82);
-  font: 700 9px "Manrope Variable", sans-serif;
-  letter-spacing: .14em;
-  box-shadow: 0 12px 35px rgba(0,0,0,.2);
-  animation: label-drift 7s ease-in-out infinite;
-  pointer-events: none;
+/* Tech tags */
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .2rem .5rem;
+  color: var(--mist);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
 }
 
-.hero-float-label span {
-  color: var(--mint);
-  font-size: 8px;
+/* "Pending confirmation" boxes — local dev and Vercel previews only. */
+.pending {
+  border: 1px dashed rgba(245,196,81,.45);
+  border-radius: 12px;
+  background: rgba(245,196,81,.05);
+  padding: .85rem 1rem;
+  color: #E9D9A8;
+  font-size: 13px;
 }
 
-.hero-float-label-one { top: 16%; left: -2%; }
-.hero-float-label-two { top: 49%; right: -4%; animation-delay: -2.2s; }
-.hero-float-label-three { bottom: 13%; right: 8%; animation-delay: -4.1s; }
+/* ==========================================================================
+   Motion
+   ========================================================================== */
 
-@keyframes label-drift {
-  0%, 100% { transform: translate3d(0,0,0); }
-  50% { transform: translate3d(0,-7px,0); }
-}
-
-.command-trigger { min-height: 46px; }
-.command-backdrop {
-  background: rgba(1,4,8,.78);
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
-}
-.command-panel {
-  border-color: rgba(103,232,249,.2);
-  background: rgba(7,12,17,.96);
-  box-shadow: 0 28px 100px rgba(0,0,0,.55);
-}
-
-@media (max-width: 640px) {
-  .signal-strip { padding: 14px 0; }
-  .signal-track { animation-duration: 42s; }
-  .hero-float-label { padding: 7px 9px; font-size: 7px; }
-  .hero-float-label-one { top: 12%; left: -1%; }
-  .hero-float-label-two { right: -1%; }
-  .hero-float-label-three { bottom: 10%; right: 3%; }
-  .command-trigger { padding: 10px 12px; font-size: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .signal-track,
-  .hero-float-label { animation: none; }
-  .signal-track { transform: none; }
-}
-
-
-/* Skill buttons use a tactile keycap treatment inspired by interactive keyboard portfolios. */
-.skill-key {
-  position: relative;
-  background: linear-gradient(180deg, rgba(255,255,255,.095), rgba(255,255,255,.035));
-  box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 8px 18px rgba(0,0,0,.16);
-  transform: translateY(0);
-}
-
-.skill-key:hover,
-.skill-key:focus-visible {
-  transform: translateY(-3px);
-  border-color: rgba(103,232,249,.55);
-  box-shadow: 0 7px 0 rgba(0,0,0,.42), 0 12px 24px rgba(103,232,249,.08);
-}
-
-.skill-key:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 rgba(0,0,0,.55);
-}
-
-.skill-key.is-selected {
-  background: linear-gradient(180deg, rgba(103,232,249,.16), rgba(103,232,249,.055));
-  box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 0 22px rgba(103,232,249,.1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skill-key { transition: none; }
-  .skill-key:hover,
-  .skill-key:focus-visible,
-  .skill-key:active { transform: none; }
-}
-
-
-/* Persistent hero search and live result suggestions */
-.portfolio-search-shell {
-  min-height: 58px;
-  border-color: rgba(255,255,255,.13);
-  background: rgba(255,255,255,.055);
-  box-shadow: 0 14px 45px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.035);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-.portfolio-search-shell:hover,
-.portfolio-search-shell.is-focused {
-  border-color: rgba(103,232,249,.48);
-  background: rgba(255,255,255,.075);
-  box-shadow: 0 0 0 3px rgba(103,232,249,.07), 0 18px 55px rgba(0,0,0,.24);
-}
-.portfolio-search-results {
-  border-color: rgba(103,232,249,.2);
-  background: rgba(7,12,17,.97);
-  box-shadow: 0 24px 80px rgba(0,0,0,.52);
-}
-@media (max-width: 640px) {
-  .portfolio-search-shell { min-height: 54px; }
-}
-
-
-/* Editorial hero identity and rotating role line */
-.hero-role {
-  color: var(--text);
-}
-.hero-role-mark {
-  position: relative;
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 0 5px rgba(103,232,249,.09), 0 0 20px rgba(103,232,249,.55);
-}
-.hero-role > span:last-child {
-  min-width: 0;
-}
-.hero-role .grad {
-  font-weight: 800;
-}
-.hero-metric strong {
-  font-size: 11px;
-  line-height: 1.5;
-}
-@media (max-width: 420px) {
-  .hero-role {
-    gap: 9px;
-    font-size: 12px;
-  }
-}
-
-
-/* Cinematic welcome loader atmosphere */
-.loader-grid {
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 58px 58px;
-  mask-image: radial-gradient(ellipse at center, black 12%, transparent 76%);
-  opacity: .42;
-}
-.loader-glow {
-  width: min(58vw, 560px);
-  aspect-ratio: 1;
-  border-radius: 9999px;
-  filter: blur(100px);
-  pointer-events: none;
-  opacity: .13;
-}
-.loader-glow-one {
-  top: 8%;
-  left: -18%;
-  background: #a8d8b3;
-}
-.loader-glow-two {
-  right: -20%;
-  bottom: 2%;
-  background: #a78bfa;
-}
-@media (prefers-reduced-motion: reduce) {
-  .loader-grid { opacity: .2; }
-}
-
-
-/* Cybersecurity tools orbit: slow orbital rotation with upright, floating tool badges. */
-.tool-orbit-spin {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  animation: tool-orbit-spin 38s linear infinite;
-}
-.tool-orbit-counter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: tool-orbit-counter 38s linear infinite;
-}
-@keyframes tool-orbit-spin { to { transform: rotate(360deg); } }
-@keyframes tool-orbit-counter { to { transform: rotate(-360deg); } }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tool-orbit-spin:hover { animation-play-state: paused; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tool-orbit-spin, .tool-orbit-counter { animation: none; }
-}
-
-
-/* --------------------------------------------------------------------------
-   First-paint animations
-   Pure CSS (not Framer Motion) so the name and hero copy are visible as soon as
-   the HTML paints, instead of sitting at opacity 0 until JavaScript hydrates.
-   -------------------------------------------------------------------------- */
+/* First paint (hero): CSS, so text is visible without waiting for JavaScript. */
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
-.rise-in { animation: rise-in .7s cubic-bezier(.22,1,.36,1) var(--d, 0s) both; }
+.rise-in { animation: rise-in .7s var(--ease) var(--d, 0s) both; }
 
-/* Welcome intro (components/Loader.tsx). The delayed intro-out is a safety net:
-   the overlay hides itself even if JavaScript never loads. */
-.intro { animation: intro-out .5s ease-in-out 3.4s forwards; }
-.intro.is-leaving { animation: intro-out .45s ease-in-out forwards; }
-@keyframes intro-out {
-  to { opacity: 0; transform: translateY(-24px); visibility: hidden; }
+/* Hero prompt: types "whoami", then a blinking caret. */
+.type-cmd {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: type-cmd .55s steps(6, end) .35s forwards;
 }
-.intro-reveal { animation: intro-reveal .5s cubic-bezier(.22,1,.36,1) var(--d, 0s) both; }
-@keyframes intro-reveal {
-  from { opacity: 0; transform: translateY(18px); filter: blur(7px); }
-  to { opacity: 1; transform: none; filter: none; }
+@keyframes type-cmd { to { width: 6ch; } }
+.caret {
+  display: inline-block;
+  width: .55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: blink 1.1s steps(1, end) infinite;
 }
-.intro-bar { transform-origin: left; animation: intro-bar 1.8s ease-in-out .2s both; }
-@keyframes intro-bar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Scroll reveal. Content is visible by default; components/RevealObserver.tsx adds
+   .js-reveal to <html> and only then are not-yet-seen blocks hidden. */
+[data-reveal] { transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0s); }
+.js-reveal [data-reveal]:not([data-shown]) { opacity: 0; transform: translateY(14px); }
+
+/* Live status dot */
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+@keyframes pulse-ring {
+  from { transform: scale(.6); opacity: .8; }
+  to { transform: scale(1.8); opacity: 0; }
 }
 
+/* ==========================================================================
+   Hero portrait frame
+   ========================================================================== */
+.portrait-frame { position: relative; }
+.portrait-frame::before,
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--accent);
+  pointer-events: none;
+  z-index: 2;
+}
+.portrait-frame::before { top: -7px; left: -7px; border-top: 2px solid; border-left: 2px solid; }
+.portrait-frame::after { right: -7px; bottom: -7px; border-right: 2px solid; border-bottom: 2px solid; }
+
+/* ==========================================================================
+   Capability map
+   ========================================================================== */
+.topology-stage { position: relative; width: 100%; max-width: 920px; min-height: 560px; margin: 0 auto; isolation: isolate; }
+.topology-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.topology-edge { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1.5; stroke-dasharray: 4 8; transition: stroke .2s ease; }
+.topology-edge.is-active { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 6; animation: edge-flow 1.6s linear infinite; }
+@keyframes edge-flow { to { stroke-dashoffset: -24; } }
+.topology-pulse { fill: var(--accent-ink); }
+.topology-center {
+  position: absolute; left: 50%; top: 50%; z-index: 1;
+  display: flex; width: 116px; height: 116px; flex-direction: column; align-items: center; justify-content: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: var(--raised);
+  box-shadow: 0 0 0 10px rgba(255,255,255,.02);
+}
+.topology-center span { color: var(--accent-ink); font: 600 26px var(--font-display), sans-serif; letter-spacing: -.02em; }
+.topology-center strong { margin-top: 2px; font: 500 9px var(--font-mono), monospace; letter-spacing: .12em; }
+.topology-center small { margin-top: 2px; color: var(--faint); font: 500 8px var(--font-mono), monospace; letter-spacing: .1em; }
+.topology-node {
+  position: absolute; z-index: 2;
+  display: flex; width: clamp(140px, 22%, 184px); min-height: 76px; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  padding: 10px 8px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink); text-align: center;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.topology-node:hover { border-color: var(--line-strong); }
+.topology-node.is-active { border-color: var(--accent); background: #0F1A19; color: var(--accent-ink); }
+.topology-node strong { font: 500 10.5px var(--font-mono), monospace; letter-spacing: .08em; }
+.topology-node small { color: var(--faint); font-size: 11px; }
+.topology-node-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+.topology-node-0 { left: 50%; top: 9%; }
+.topology-node-1 { left: 82%; top: 29%; }
+.topology-node-2 { left: 82%; top: 71%; }
+.topology-node-3 { left: 50%; top: 91%; }
+.topology-node-4 { left: 18%; top: 71%; }
+.topology-node-5 { left: 18%; top: 29%; }
+.topology-layout { display: grid; gap: 16px; }
+@media (min-width: 1024px) {
+  .topology-layout { grid-template-columns: minmax(0,1fr) 300px; align-items: center; gap: 28px; }
+  .topology-stage { min-height: 520px; }
+}
+.topology-detail { min-height: 220px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); scroll-margin-bottom: 24px; }
+
+@media (max-width: 640px) {
+  .topology-stage { min-height: 460px; }
+  .topology-node { width: clamp(108px, 30%, 140px); min-height: 66px; padding: 8px 4px; border-radius: 10px; }
+  .topology-node strong { font-size: 8.5px; }
+  .topology-node small { font-size: 9px; }
+  .topology-center { width: 84px; height: 84px; }
+  .topology-center span { font-size: 20px; }
+  .topology-center strong { font-size: 7px; }
+  .topology-center small { font-size: 6.5px; }
+  .topology-detail { min-height: 0; padding: 18px; }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .rise-in, .intro-reveal, .intro-bar { animation: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rise-in, .pulse-dot::after, .topology-edge.is-active { animation: none !important; }
+  .type-cmd { animation: none !important; width: 6ch; }
+  .caret { animation: none !important; }
+  .js-reveal [data-reveal]:not([data-shown]) { opacity: 1; transform: none; }
 }
