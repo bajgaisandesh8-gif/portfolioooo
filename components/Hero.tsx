@@ -7,7 +7,7 @@ import { delay } from "./ui";
 const facts = [
   { k: "1st place", v: "KITC Skill Hunt", href: "#project-skill-hunt", award: true },
   { k: "3rd place", v: "SOS Hackathon 2026", href: "#project-radix-ai", award: true },
-  { k: "6 months", v: "Internship · Soaltee", href: "#experience", award: false },
+  { k: "6 months", v: "IT Intern · Soaltee Westend, Itahari", href: "#experience", award: false },
 ];
 
 export default function Hero() {
