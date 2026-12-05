@@ -1,12 +1,11 @@
 import Nav from "@/components/Nav";
-import Loader from "@/components/Loader";
-import Cursor from "@/components/Cursor";
 import Hero from "@/components/Hero";
+import RevealObserver from "@/components/RevealObserver";
 import FieldNotes from "@/components/FieldNotes";
 import NetworkGallery from "@/components/NetworkGallery";
-import SignalTicker from "@/components/SignalTicker";
 import GitHubPulse from "@/components/GitHubPulse";
-import { Topology, About, Skills, Projects, Achievements, Journey, Contact, Footer, Quotes } from "@/components/Sections";
+import { About, Contact, Experience, Journey, Principles, Projects, Skills, Topology } from "@/components/Sections";
+import { Footer } from "@/components/ui";
 import { profile } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 
@@ -17,38 +16,34 @@ export default function Page() {
     name: profile.name,
     url: siteUrl,
     image: `${siteUrl}/sandesh.jpg`,
-    description: "Computer Science student from Itahari, Nepal, working across cybersecurity, networking and software development.",
+    description: profile.headline,
     sameAs: Object.values(profile.links).filter(Boolean),
     address: { "@type": "PostalAddress", addressLocality: "Itahari", addressCountry: "NP" },
-    alumniOf: profile.college,
-    knowsAbout: ["Cybersecurity", "Networking", "Software Development", "Linux"],
+    alumniOf: { "@type": "EducationalOrganization", name: profile.college },
+    knowsAbout: ["Cybersecurity", "Computer networking", "Software development", "Linux"],
+    award: ["1st place, KITC Skill Hunt (website development)", "3rd place, SOS Hackathon 2026"],
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-black focus:p-3"
-      >
+      <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-raised focus:px-4 focus:py-3">
         Skip to content
       </a>
-      <Loader />
-      <Cursor />
+      <RevealObserver />
       <Nav />
       <main>
         <Hero />
-        <SignalTicker />
-        <Topology />
-        <About />
         <Projects />
-        <GitHubPulse />
+        <Experience />
+        <About />
         <Skills />
+        <Topology />
         <FieldNotes />
         <NetworkGallery />
-        <Quotes />
-        <Achievements />
+        <GitHubPulse />
         <Journey />
+        <Principles />
         <Contact />
       </main>
       <Footer />

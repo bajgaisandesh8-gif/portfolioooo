@@ -1,149 +1,159 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Search } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, CornerDownLeft, Search } from "lucide-react";
 
-type PortfolioCommand = { label: string; detail: string; keywords: string; section?: string; href?: string };
+type Command = { label: string; detail: string; keywords: string; section?: string; href?: string };
 
-const commands: PortfolioCommand[] = [
-  { label: "Home", detail: "Back to my introduction", section: "top", keywords: "hero introduction sandesh profile" },
-  { label: "About me", detail: "My background and direction", section: "about", keywords: "about story student itahari" },
-  { label: "Cybersecurity", detail: "Security interests and learning", section: "skills", keywords: "ethical hacking kali linux security" },
-  { label: "Networking", detail: "Networks, infrastructure and labs", section: "topology", keywords: "tcp ip dns dhcp subnetting wireshark" },
-  { label: "Skills & tools", detail: "Technologies I am learning and using", section: "skills", keywords: "python javascript react nextjs sql docker ollama" },
-  { label: "Projects", detail: "Explore what I am building", section: "projects", keywords: "socialshield netlab hospitality radix ai" },
-  { label: "SocialShield", detail: "Phishing-awareness educational demo", section: "projects", keywords: "instaaware flask phishing awareness" },
-  { label: "SANDESH HOSPITALITY", detail: "Hospitality operations platform", section: "projects", keywords: "hotel hospitality full stack" },
-  { label: "NETLAB", detail: "Networking education project", section: "projects", keywords: "network lab education" },
-  { label: "Field notes", detail: "Practical learning notes", section: "field-notes", keywords: "labs practice learning" },
-  { label: "Achievements", detail: "Skill Hunt and hackathon results", section: "achievements", keywords: "awards first place third place hackathon" },
-  { label: "My journey", detail: "A timeline of learning and building", section: "journey", keywords: "timeline education college" },
-  { label: "Contact", detail: "Ways to get in touch", section: "contact", keywords: "email message contact" },
-  { label: "GitHub", detail: "Browse my public repositories", href: "https://github.com/bajgaisandesh8-gif", keywords: "source code repos github" },
+const commands: Command[] = [
+  { label: "Selected work", detail: "All projects", section: "projects", keywords: "projects portfolio work" },
+  { label: "RADIX AI", detail: "AI-assisted hospital management · 3rd place", section: "project-radix-ai", keywords: "hackathon xray x-ray hospital ai doctor" },
+  { label: "Skill Hunt", detail: "Website development competition · 1st place", section: "project-skill-hunt", keywords: "kitc kasturi competition website award" },
+  { label: "NET-LAB", detail: "Interactive networking lab", section: "project-netlab", keywords: "networking networkhub topology packet subnetting" },
+  { label: "SocialShield", detail: "Phishing-awareness simulation", section: "project-socialshield", keywords: "instaaware phishing flask security awareness" },
+  { label: "SANDESH HOSPITALITY", detail: "Hotel management platform (planning)", section: "project-hospitality", keywords: "hotel hospitality saas nextjs supabase" },
+  { label: "Experience", detail: "Six-month internship at Soaltee", section: "experience", keywords: "internship soaltee work job" },
+  { label: "Achievements", detail: "Competition results", section: "achievements", keywords: "awards first third place wins" },
+  { label: "About", detail: "Background and direction", section: "about", keywords: "story student itahari kasturi" },
+  { label: "Skills", detail: "What I work with, and how", section: "skills", keywords: "python javascript react linux kali wireshark docker" },
+  { label: "Capability map", detail: "How the areas connect", section: "topology", keywords: "map network areas" },
+  { label: "Lab notes", detail: "Practical learning notes", section: "field-notes", keywords: "labs vmware kali wireshark notes" },
+  { label: "Field photos", detail: "Network infrastructure", section: "field-gallery", keywords: "photos access point switch fibre rack" },
+  { label: "GitHub activity", detail: "Recent public commits and PRs", section: "activity", keywords: "commits github shipping" },
+  { label: "Journey", detail: "Milestones so far", section: "journey", keywords: "timeline history" },
+  { label: "Contact", detail: "Send a message", section: "contact", keywords: "email message hire" },
+  { label: "GitHub profile", detail: "github.com/bajgaisandesh8-gif", href: "https://github.com/bajgaisandesh8-gif", keywords: "source code repos" },
 ];
 
-export default function CommandPalette() {
+export default function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const [focused, setFocused] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
 
-  const filtered = useMemo(() => {
+  const results = useMemo(() => {
     const term = query.trim().toLowerCase();
-    const matches = term
-      ? commands.filter((item) => `${item.label} ${item.detail} ${item.keywords}`.toLowerCase().includes(term))
-      : commands;
-    return matches.slice(0, 7);
+    return term ? commands.filter((c) => `${c.label} ${c.detail} ${c.keywords}`.toLowerCase().includes(term)) : commands;
   }, [query]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        inputRef.current?.focus();
-      }
-      if (event.key === "Escape") {
-        setFocused(false);
-        inputRef.current?.blur();
-      }
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setFocused(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, []);
 
   useEffect(() => setActive(0), [query]);
 
-  function runCommand(item: PortfolioCommand) {
-    setFocused(false);
-    if (item.href) {
-      window.open(item.href, "_blank", "noopener,noreferrer");
+  useEffect(() => {
+    if (!open) return;
+    returnFocus.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => inputRef.current?.focus());
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      setQuery("");
+      returnFocus.current?.focus?.();
+    };
+  }, [open]);
+
+  function run(command: Command) {
+    onClose();
+    if (command.href) {
+      window.open(command.href, "_blank", "noopener,noreferrer");
       return;
     }
-    if (item.section) window.location.hash = item.section;
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "ArrowDown" && filtered.length) {
-      event.preventDefault();
-      setActive((current) => (current + 1) % filtered.length);
-    } else if (event.key === "ArrowUp" && filtered.length) {
-      event.preventDefault();
-      setActive((current) => (current - 1 + filtered.length) % filtered.length);
-    } else if (event.key === "Enter" && filtered[active]) {
-      event.preventDefault();
-      runCommand(filtered[active]);
-    } else if (event.key === "Escape") {
-      setFocused(false);
-      inputRef.current?.blur();
+    if (command.section) {
+      // Wait a frame so the body scroll lock is released before jumping.
+      requestAnimationFrame(() => {
+        document.getElementById(command.section!)?.scrollIntoView({ block: "start" });
+        history.replaceState(null, "", `#${command.section}`);
+      });
     }
   }
 
-  const showResults = focused;
+  function onKeyDown(event: React.KeyboardEvent) {
+    if (event.key === "Escape") { event.preventDefault(); onClose(); }
+    else if (event.key === "ArrowDown" && results.length) { event.preventDefault(); setActive((i) => (i + 1) % results.length); }
+    else if (event.key === "ArrowUp" && results.length) { event.preventDefault(); setActive((i) => (i - 1 + results.length) % results.length); }
+    else if (event.key === "Enter" && results[active]) { event.preventDefault(); run(results[active]); }
+  }
+
+  useEffect(() => {
+    document.getElementById(`palette-option-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [active]);
 
   return (
-    <div ref={rootRef} className="portfolio-search relative z-30 w-full max-w-xl">
-      <div className={`portfolio-search-shell flex items-center gap-3 rounded-2xl border px-4 transition-all ${focused ? "is-focused" : ""}`}>
-        <Search size={19} aria-hidden="true" className="shrink-0 text-cyan" />
-        <label htmlFor="portfolio-search-input" className="sr-only">Search this portfolio</label>
-        <input
-          ref={inputRef}
-          id="portfolio-search-input"
-          role="combobox"
-          aria-autocomplete="list"
-          aria-expanded={showResults}
-          aria-controls="portfolio-search-results"
-          aria-activedescendant={focused && filtered[active] ? `portfolio-result-${active}` : undefined}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          onFocus={() => setFocused(true)}
-          onKeyDown={handleKeyDown}
-          placeholder="Search anything about me..."
-          className="min-w-0 flex-1 bg-transparent py-4 text-sm text-white outline-none placeholder:text-mist/65 sm:text-[15px]"
-        />
-        <kbd className="hidden shrink-0 rounded-lg border border-white/10 bg-white/[.05] px-2 py-1 text-[10px] text-mist sm:inline-flex">CTRL K</kbd>
-      </div>
-      {showResults && (
-        <div className="portfolio-search-results glass absolute inset-x-0 top-[calc(100%+10px)] overflow-hidden rounded-2xl p-2 shadow-2xl">
-          <p className="px-3 pb-2 pt-1 text-[9px] font-bold tracking-[.2em] text-mist/70">
-            {query.trim() ? "MATCHING RESULTS" : "TRY EXPLORING"}
-          </p>
-          {filtered.length ? (
-            <ul id="portfolio-search-results" role="listbox" aria-label="Portfolio search results">
-              {filtered.map((item, index) => (
-                <li key={item.label} role="option" aria-selected={active === index}>
-                  <button
-                    id={`portfolio-result-${index}`}
-                    type="button"
-                    onMouseEnter={() => setActive(index)}
-                    onClick={() => runCommand(item)}
-                    className={`flex w-full items-center justify-between gap-4 rounded-xl px-3 py-3 text-left transition ${active === index ? "bg-white/[.09] text-white" : "text-mist hover:bg-white/[.05] hover:text-white"}`}
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
+          onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search the portfolio"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.18 }}
+            onKeyDown={onKeyDown}
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-line-strong bg-raised shadow-[0_30px_80px_-20px_rgba(0,0,0,.8)]"
+          >
+            <div className="flex items-center gap-3 border-b border-line px-4">
+              <Search size={17} className="shrink-0 text-faint" aria-hidden="true" />
+              <label htmlFor="palette-input" className="sr-only">Search the portfolio</label>
+              <input
+                ref={inputRef}
+                id="palette-input"
+                role="combobox"
+                aria-expanded="true"
+                aria-controls="palette-results"
+                aria-autocomplete="list"
+                aria-activedescendant={results[active] ? `palette-option-${active}` : undefined}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search projects, skills, sections…"
+                className="h-14 min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-faint"
+              />
+              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint">ESC</kbd>
+            </div>
+
+            {results.length ? (
+              <ul id="palette-results" role="listbox" aria-label="Results" className="max-h-[min(55vh,420px)] overflow-y-auto p-2">
+                {results.map((command, index) => (
+                  <li
+                    key={command.label}
+                    id={`palette-option-${index}`}
+                    role="option"
+                    aria-selected={active === index}
+                    onMouseMove={() => setActive(index)}
+                    onClick={() => run(command)}
+                    className={`flex cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2.5 transition-colors duration-150 ${
+                      active === index ? "bg-white/[.06] text-ink" : "text-mist"
+                    }`}
                   >
                     <span className="min-w-0">
-                      <strong className="block truncate text-sm font-semibold">{item.label}</strong>
-                      <span className="mt-0.5 block truncate text-xs text-mist">{item.detail}</span>
+                      <span className="block truncate text-sm font-medium">{command.label}</span>
+                      <span className="block truncate text-xs text-faint">{command.detail}</span>
                     </span>
-                    <ArrowRight size={15} className={active === index ? "shrink-0 text-cyan" : "shrink-0 opacity-35"} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="px-3 py-5 text-center text-sm text-mist">No matches yet. Try “projects”, “networking” or “cybersecurity”.</p>
-          )}
-          <div className="flex items-center justify-between border-t border-white/10 px-3 pt-2 text-[10px] text-mist/65">
-            <span>↑ ↓ to navigate · Enter to open</span>
-            <span>ESC TO CLOSE</span>
-          </div>
-        </div>
+                    {command.href
+                      ? <ArrowUpRight size={15} className="shrink-0 text-faint" aria-hidden="true" />
+                      : active === index && <CornerDownLeft size={14} className="shrink-0 text-accent-ink" aria-hidden="true" />}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="px-4 py-8 text-center text-sm text-mist">No matches. Try &quot;projects&quot;, &quot;networking&quot; or &quot;internship&quot;.</p>
+            )}
+
+            <div className="label flex items-center justify-between border-t border-line px-4 py-2.5 text-faint">
+              <span>↑ ↓ to move · Enter to open</span>
+              <span>{results.length} results</span>
+            </div>
+          </motion.div>
+        </motion.div>
       )}
-    </div>
+    </AnimatePresence>
   );
 }

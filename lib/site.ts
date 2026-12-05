@@ -1,6 +1,8 @@
 // Canonical public origin for metadata, sitemap and crawler directives.
-export const siteUrl = "https://portfolioooo-mauve.vercel.app";
+// Set NEXT_PUBLIC_SITE_URL in Vercel when a custom domain is connected.
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://portfolioooo-mauve.vercel.app").replace(/\/$/, "");
 
-// sessionStorage key for the welcome intro. Read by components/Loader.tsx and by the inline
-// script in app/layout.tsx, which hides the intro before hydration on repeat visits.
-export const INTRO_SEEN_KEY = "sb-intro-seen";
+// True on local dev and Vercel previews: lists what still needs confirming (see lib/data.ts).
+export const showPending = process.env.SHOW_PENDING === "1";
+
+export const credit = { label: "KRUMO", url: "https://krumo.com.np" };
