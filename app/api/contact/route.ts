@@ -1,42 +1,72 @@
 import { NextResponse } from "next/server";
+import { siteUrl } from "@/lib/site";
 
 export const runtime = "nodejs";
 
+const json = (data: unknown, status = 200) =>
+  NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } });
+
 export async function POST(req: Request) {
-  let body: { name?: string; email?: string; subject?: string; message?: string; website?: string; elapsedMs?: unknown };
+  // Contact submissions are browser-originated. Reject cross-origin requests before parsing data.
+  const origin = req.headers.get("origin");
+  if (!origin) return json({ error: "Request origin could not be verified." }, 403);
   try {
-    body = await req.json();
+    const originUrl = new URL(origin);
+    const requestUrl = new URL(req.url);
+    const allowedOrigins = new Set([new URL(siteUrl).origin, requestUrl.origin]);
+    if (!allowedOrigins.has(originUrl.origin)) {
+      return json({ error: "Cross-origin requests are not accepted." }, 403);
+    }
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return json({ error: "Invalid request origin." }, 403);
   }
 
-  // Spam traps: the hidden "website" field (people never fill it) and forms submitted faster than a
-  // person can type (or posted directly without the page). Bots get a fake success and nothing is stored.
+  const contentType = req.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return json({ error: "Content-Type must be application/json." }, 415);
+  }
+
+  const declaredLength = Number(req.headers.get("content-length") || 0);
+  if (declaredLength > 8192) return json({ error: "Request is too large." }, 413);
+
+  let body: Record<string, unknown>;
+  try {
+    const raw = await req.text();
+    if (new TextEncoder().encode(raw).byteLength > 8192) {
+      return json({ error: "Request is too large." }, 413);
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return json({ error: "Invalid request." }, 400);
+    }
+    body = parsed as Record<string, unknown>;
+  } catch {
+    return json({ error: "Invalid request." }, 400);
+  }
+
+  // Honeypot and minimum completion time are lightweight spam signals, not a CAPTCHA.
   const elapsed = typeof body.elapsedMs === "number" ? body.elapsedMs : 0;
-  if (body.website || elapsed < 2500) return NextResponse.json({ ok: true });
+  if (body.website || elapsed < 2500) return json({ ok: true });
 
-  const name = (body.name ?? "").trim();
-  const email = (body.email ?? "").trim();
-  const subject = (body.subject ?? "").trim();
-  const message = (body.message ?? "").trim();
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const subject = typeof body.subject === "string" ? body.subject.trim() : "";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
 
-  const emailParts = email.split("@");
-  const emailValid = emailParts.length === 2 && Boolean(emailParts[0]) && Boolean(emailParts[1]) &&
-    emailParts[1].includes(".") && !/\s/.test(email);
-
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if (
     !name || name.length > 100 ||
     !emailValid || email.length > 150 ||
     !subject || subject.length > 150 ||
     message.length < 5 || message.length > 2000
   ) {
-    return NextResponse.json({ error: "Please check the name, email, subject and message fields." }, { status: 422 });
+    return json({ error: "Please check the name, email, subject and message fields." }, 422);
   }
 
   const supabaseUrl = process.env.SUPABASE_URL;
   const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
   if (!supabaseUrl || !publishableKey) {
-    return NextResponse.json({ error: "Contact storage is not configured yet." }, { status: 503 });
+    return json({ error: "Contact storage is not configured yet." }, 503);
   }
 
   try {
@@ -54,10 +84,10 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       console.error("Supabase contact insert failed:", response.status);
-      return NextResponse.json({ error: "The message could not be saved. Please try again later." }, { status: 502 });
+      return json({ error: "The message could not be saved. Please try again later." }, 502);
     }
-    return NextResponse.json({ ok: true });
+    return json({ ok: true });
   } catch {
-    return NextResponse.json({ error: "Could not reach the message database. Please try again." }, { status: 502 });
+    return json({ error: "Could not reach the message database. Please try again." }, 502);
   }
 }
