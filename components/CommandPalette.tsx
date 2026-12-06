@@ -67,11 +67,19 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
     }
   }
 
-  function onKeyDown(event: React.KeyboardEvent) {
+  function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") { event.preventDefault(); onClose(); }
     else if (event.key === "ArrowDown" && results.length) { event.preventDefault(); setActive((i) => (i + 1) % results.length); }
     else if (event.key === "ArrowUp" && results.length) { event.preventDefault(); setActive((i) => (i - 1 + results.length) % results.length); }
     else if (event.key === "Enter" && results[active]) { event.preventDefault(); run(results[active]); }
+    else if (event.key === "Tab") {
+      const focusable = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('input:not([disabled]), button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'));
+      if (focusable.length < 2) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   }
 
   useEffect(() => {
