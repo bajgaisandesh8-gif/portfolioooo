@@ -8,8 +8,8 @@ export type Photo = { src: string; alt: string; caption: string };
 
 export const profile = {
   name: "Sandesh Bajgai",
-  headline: "Computer Science student heading into cybersecurity. I build software and networking labs to see how systems work up close.",
-  bio: "So far that means a phishing-awareness demo, a networking lab, and a hospital system my team took to 3rd place at my first hackathon. Each project here says whether it works yet or is still in progress.",
+  headline: "Cybersecurity-focused Computer Science student building software and learning how networks and systems work.",
+  bio: "I learn by building: from an AI-assisted hospital workflow that placed 3rd at my first hackathon to networking and service-platform projects. I care about understanding the systems behind the tools, not just using them.",
   location: "Itahari, Nepal",
   email: "bajgaisandesh8@gmail.com",
   links: {
@@ -64,7 +64,7 @@ export const projects: Project[] = [
       "Hospital management plus an X-ray reporting workflow.",
       "Flow: X-ray upload → AI-generated preliminary report → doctor review and confirmation.",
       "The AI report is a draft for clinical review, not an independent diagnosis. The doctor makes the final decision.",
-      "Built as a team and presented at my first hackathon, where it placed 3rd.",
+      "Built by a four-person team in a 1–2 day hackathon sprint; the project placed 3rd.",
     ],
     tech: [],
     result: "3rd place, SOS Hackathon 2026",
@@ -79,32 +79,6 @@ export const projects: Project[] = [
       "Your role in the team",
       "Confirm the event name \"SOS Hackathon 2026\" and the date",
       "GitHub repository, if it can be public",
-    ],
-  },
-  {
-    id: "skill-hunt",
-    title: "SKILL HUNT",
-    category: "Website development competition · Kasturi College",
-    status: { label: "1st place", tone: "award" },
-    summary: "A website development competition held under Kasturi College's KITC Skill Hunt programme, where I won first place and a certificate of achievement.",
-    highlights: [
-      "Category: website development.",
-      "Result: 1st place, with a certificate of achievement.",
-    ],
-    tech: [],
-    result: "1st place, KITC Skill Hunt",
-    featured: true,
-    photos: [
-      { src: "/images/skill-hunt/skill-hunt-team.jpg", alt: "Skill Hunt first-place winners standing in front of the Kasturi College KITC Skill Hunt website development banner", caption: "Winners at the KITC Skill Hunt" },
-      { src: "/images/skill-hunt/skill-hunt-certificate.jpg", alt: "Skill Hunt winners holding a certificate of achievement", caption: "Certificate of achievement" },
-    ],
-    pending: [
-      "What you built for the competition",
-      "Technologies used",
-      "Solo or team entry, and your contribution",
-      "Event date",
-      "Confirm the event name \"KITC Skill Hunt\" and the website development category",
-      "GitHub or live link, if one exists",
     ],
   },
   {
@@ -139,11 +113,10 @@ export const projects: Project[] = [
       "Security modules are conceptual and run on made-up lab data. Nothing scans or attacks real networks.",
       "A public demo link will be added once the deployment passes verification.",
     ],
-    tech: ["React", "TypeScript", "Vite", "Express", "Supabase", "Google GenAI"],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Three.js", "Node.js", "Express", "Supabase (optional)"],
     github: "https://github.com/bajgaisandesh8-gif/NETWORKHUB",
     pending: [
-      "Tech list check: the NETWORKHUB README also lists Tailwind CSS, Motion and Three.js, and does not mention Google GenAI",
-      "Demo link once the Vercel deployment passes",
+      "Demo link once the deployment passes verification",
     ],
   },
   {
@@ -177,38 +150,7 @@ export const projects: Project[] = [
     role: "Product planning, system design and implementation.",
     github: "https://github.com/bajgaisandesh8-gif/SANDESH-HOSPITALITY",
   },
-  {
-    id: "radix-audit",
-    title: "RADIX AUDIT",
-    category: "Security testing",
-    status: { label: "Project work", tone: "neutral" },
-    summary: "A security-audit project exploring structured checks, findings and clear technical reporting.",
-    highlights: [
-      "Methodical testing within an authorised scope.",
-      "Recording observations clearly and communicating findings responsibly.",
-    ],
-    tech: [],
-    pending: [
-      "What RADIX AUDIT actually is and which features are implemented (the current text is generic)",
-      "What was audited and with whose permission",
-      "Repository, tech stack, screenshots and demo link, if any",
-    ],
-  },
-  {
-    id: "local-ai",
-    title: "LOCAL AI EXPERIMENTS",
-    category: "AI & automation",
-    status: { label: "Experiments", tone: "neutral" },
-    summary: "Running language models on my own hardware to see where AI helps with coding, research and automation, and where it falls short.",
-    highlights: [
-      "Local models with Ollama, using Open WebUI as the chat interface.",
-      "Docker for repeatable setups; Python for small scripts.",
-      "Balancing model quality against hardware limits and privacy.",
-      "These are experiments for learning. None of them are production apps.",
-    ],
-    tech: ["Ollama", "Open WebUI", "Docker", "Python"],
-    pending: ["The specific experiments: models tried, what each tested, what you learned", "Hardware used", "Scripts or repositories to link"],
-  },
+
 ];
 
 /* ---------------------------------------------------------------- Experience */
@@ -254,7 +196,7 @@ export const achievements: {
 }[] = [
   {
     id: "skill-hunt", place: "1st place", event: "KITC Skill Hunt", detail: "Website development · Kasturi College",
-    projectId: "skill-hunt", pending: ["Event date"],
+    projectId: "achievements", pending: ["Event date"],
     photo: { src: "/images/skill-hunt/skill-hunt-certificate.jpg", alt: "Skill Hunt winners holding a certificate of achievement" },
   },
   {
@@ -272,7 +214,6 @@ export const journey: { title: string; note: string; when?: string }[] = [
   { title: "Hands-on Linux and networking labs", note: "Kali Linux and VMware host-only networks for practising in isolated, controlled environments." },
   { title: "1st place · KITC Skill Hunt", note: "My first competition win, in website development at Kasturi College." },
   { title: "3rd place · SOS Hackathon 2026", note: "My first hackathon. Our team built and presented RADIX AI, an AI-assisted hospital management system.", when: "2026" },
-  { title: "6-month IT internship · Soaltee Westend, Itahari", note: "Worked as an IT Intern for six months at Soaltee Westend, Itahari." },
   { title: "Building real projects", note: "NET-LAB, SocialShield, SANDESH HOSPITALITY planning and local AI experiments." },
   { title: "Next", note: "Going deeper into security and networking, and writing better software along the way." },
 ];

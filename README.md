@@ -39,7 +39,6 @@ All content lives in `lib/data.ts`: profile, projects, the Soaltee internship, a
 - **Unconfirmed information** goes in a project's or section's `pending` list, or stays `undefined` (for example the internship role, department and dates). Never fill these in from guesses.
 - **Pending notes are preview-only.** On local dev and Vercel preview deployments, each section shows a dashed amber "Preview only · To confirm" box listing what is still missing. On the live site (`main`, `VERCEL_ENV=production`) these boxes and any empty "To be confirmed" fields are never rendered. Remove an item from `pending` once it is confirmed and added.
 - **Photos:** 16:9 JPGs in `public/images/<project>/` (currently `radix-ai/` and `skill-hunt/`), resized for the web with photo metadata removed. Add internship photos under `public/images/soaltee/`.
-- **Field photos** (`components/NetworkGallery.tsx`) still load from the old GitHub Pages site. Once confirmed, move them into `public/images/infrastructure/` and change `base`.
 - **Lab notes** are in `components/FieldNotes.tsx`; each note accepts an optional `date` and `link`.
 - Set `NEXT_PUBLIC_SITE_URL` in Vercel when a custom domain is connected; metadata, sitemap and structured data use it.
 - The social share card (`app/opengraph-image.tsx`) and favicon (`app/icon.svg`) are generated from code.
@@ -57,7 +56,6 @@ Configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the deployment enviro
 ## Design system
 
 - **Colour:** neutral near-black background (`#08090B`), one teal accent (`#2DD4BF`) for interaction and status, amber (`#F5C451`) only for awards. Tokens are in `tailwind.config.ts` and `app/globals.css`; text colours meet WCAG AA contrast.
-- **Type:** Space Grotesk (headings), Inter (body), JetBrains Mono (labels and meta), self-hosted through `next/font`.
+- **Type:** Space Grotesk headings are bundled locally through `next/font/local` (SIL Open Font License; see `public/fonts/OFL.txt`). Body and monospace labels use native system font stacks, so builds and page loads do not depend on Google Fonts.
 - **Motion:** short fade-ups (CSS, so first-paint content never waits for JavaScript), 150–200ms hover transitions, a typing caret in the hero and a flowing line on the selected capability-map node. Everything is disabled under "reduce motion". No custom cursor, 3D scene or loading screen.
 
-Site by [KRUMO](https://krumo.com.np).
