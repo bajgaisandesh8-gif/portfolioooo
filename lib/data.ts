@@ -64,7 +64,7 @@ export const projects: Project[] = [
       "Hospital management plus an X-ray reporting workflow.",
       "Flow: X-ray upload → AI-generated preliminary report → doctor review and confirmation.",
       "The AI report is a draft for clinical review, not an independent diagnosis. The doctor makes the final decision.",
-      "Built as a team and presented at my first hackathon, where it placed 3rd.",
+      "Built by a four-person team in a 1–2 day hackathon sprint; the project placed 3rd.",
     ],
     tech: [],
     result: "3rd place, SOS Hackathon 2026",
@@ -214,7 +214,6 @@ export const journey: { title: string; note: string; when?: string }[] = [
   { title: "Hands-on Linux and networking labs", note: "Kali Linux and VMware host-only networks for practising in isolated, controlled environments." },
   { title: "1st place · KITC Skill Hunt", note: "My first competition win, in website development at Kasturi College." },
   { title: "3rd place · SOS Hackathon 2026", note: "My first hackathon. Our team built and presented RADIX AI, an AI-assisted hospital management system.", when: "2026" },
-  { title: "6-month IT internship · Soaltee Westend, Itahari", note: "Worked as an IT Intern for six months at Soaltee Westend, Itahari." },
   { title: "Building real projects", note: "NET-LAB, SocialShield, SANDESH HOSPITALITY planning and local AI experiments." },
   { title: "Next", note: "Going deeper into security and networking, and writing better software along the way." },
 ];
