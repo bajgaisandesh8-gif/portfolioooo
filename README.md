@@ -56,6 +56,6 @@ Configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the deployment enviro
 ## Design system
 
 - **Colour:** neutral near-black background (`#08090B`), one teal accent (`#2DD4BF`) for interaction and status, amber (`#F5C451`) only for awards. Tokens are in `tailwind.config.ts` and `app/globals.css`; text colours meet WCAG AA contrast.
-- **Type:** Space Grotesk (headings), Inter (body), JetBrains Mono (labels and meta), self-hosted through `next/font`.
+- **Type:** Space Grotesk headings are bundled locally through `next/font/local` (SIL Open Font License; see `public/fonts/OFL.txt`). Body and monospace labels use native system font stacks, so builds and page loads do not depend on Google Fonts.
 - **Motion:** short fade-ups (CSS, so first-paint content never waits for JavaScript), 150–200ms hover transitions, a typing caret in the hero and a flowing line on the selected capability-map node. Everything is disabled under "reduce motion". No custom cursor, 3D scene or loading screen.
 
