@@ -10,7 +10,6 @@ const nextConfig = {
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
     ] }];
   },
-  images: { remotePatterns: [{ protocol: "https", hostname: "bajgaisandesh8-gif.github.io", pathname: "/sandesh/**" }] },
   env: {
     // "Pending confirmation" notes (lib/data.ts) show on local dev and Vercel previews only.
     // Vercel sets VERCEL_ENV=production for deployments from main; those never show them.
