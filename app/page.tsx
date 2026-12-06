@@ -2,7 +2,6 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import RevealObserver from "@/components/RevealObserver";
 import FieldNotes from "@/components/FieldNotes";
-import NetworkGallery from "@/components/NetworkGallery";
 import GitHubPulse from "@/components/GitHubPulse";
 import { About, Contact, Experience, Journey, Principles, Projects, Skills, Topology } from "@/components/Sections";
 import { Footer } from "@/components/ui";
@@ -40,7 +39,6 @@ export default function Page() {
         <Skills />
         <Topology />
         <FieldNotes />
-        <NetworkGallery />
         <GitHubPulse />
         <Journey />
         <Principles />
