@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import MotionProvider from "@/components/MotionProvider";
+import PrivacyNotice from "@/components/PrivacyNotice";
 import "./globals.css";
 
 // Self-hosted at build time by next/font: no request to Google from the visitor's browser.
@@ -62,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <MotionProvider>{children}</MotionProvider>
+        <footer className="border-t border-line px-6 py-5 text-center text-xs text-mist"><a className="hover:text-ink" href="/privacy">Privacy</a><span className="mx-3">·</span><a className="hover:text-ink" href="/terms">Terms</a></footer>
+        <PrivacyNotice />
       </body>
     </html>
   );
