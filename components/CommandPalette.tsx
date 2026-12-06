@@ -2,14 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CornerDownLeft, Search } from "lucide-react";
+import { ArrowUpRight, CornerDownLeft, Search, X } from "lucide-react";
 
 type Command = { label: string; detail: string; keywords: string; section?: string; href?: string };
 
 const commands: Command[] = [
   { label: "Selected work", detail: "All projects", section: "projects", keywords: "projects portfolio work" },
   { label: "RADIX AI", detail: "AI-assisted hospital management · 3rd place", section: "project-radix-ai", keywords: "hackathon xray x-ray hospital ai doctor" },
-  { label: "Skill Hunt", detail: "Website development competition · 1st place", section: "project-skill-hunt", keywords: "kitc kasturi competition website award" },
+  { label: "Skill Hunt", detail: "Website development competition · 1st place", section: "achievements", keywords: "kitc kasturi competition website award" },
+  { label: "TankSathi", detail: "Water-tank and septic-tank service platform", section: "project-tanksathi", keywords: "tanksathi water tank septic service marketplace" },
   { label: "NET-LAB", detail: "Interactive networking lab", section: "project-netlab", keywords: "networking networkhub topology packet subnetting" },
   { label: "SocialShield", detail: "Phishing-awareness simulation", section: "project-socialshield", keywords: "instaaware phishing flask security awareness" },
   { label: "SANDESH HOSPITALITY", detail: "Hotel management platform (planning)", section: "project-hospitality", keywords: "hotel hospitality saas nextjs supabase" },
@@ -19,7 +20,6 @@ const commands: Command[] = [
   { label: "Skills", detail: "What I work with, and how", section: "skills", keywords: "python javascript react linux kali wireshark docker" },
   { label: "Capability map", detail: "How the areas connect", section: "topology", keywords: "map network areas" },
   { label: "Lab notes", detail: "Practical learning notes", section: "field-notes", keywords: "labs vmware kali wireshark notes" },
-  { label: "Field photos", detail: "Network infrastructure", section: "field-gallery", keywords: "photos access point switch fibre rack" },
   { label: "GitHub activity", detail: "Recent public commits and PRs", section: "activity", keywords: "commits github shipping" },
   { label: "Journey", detail: "Milestones so far", section: "journey", keywords: "timeline history" },
   { label: "Contact", detail: "Send a message", section: "contact", keywords: "email message hire" },
@@ -116,7 +116,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
                 placeholder="Search projects, skills, sections…"
                 className="h-14 min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-faint"
               />
-              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint">ESC</kbd>
+              <button type="button" onClick={onClose} aria-label="Close search" className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-faint transition-colors hover:bg-white/[.06] hover:text-ink"><X size={16} aria-hidden="true" /></button>
             </div>
 
             {results.length ? (
