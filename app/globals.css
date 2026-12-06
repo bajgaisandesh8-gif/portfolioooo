@@ -22,7 +22,7 @@
   --accent: #2DD4BF;
   --accent-ink: #5EEAD4;
   --award: #F5C451;
-  --ease: cubic-bezier(.22,1,.36,1);
+  --ease: cubic-bezier(.22,1,.36,1);\n  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;\n  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 html {
