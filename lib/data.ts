@@ -113,11 +113,10 @@ export const projects: Project[] = [
       "Security modules are conceptual and run on made-up lab data. Nothing scans or attacks real networks.",
       "A public demo link will be added once the deployment passes verification.",
     ],
-    tech: ["React", "TypeScript", "Vite", "Express", "Supabase", "Google GenAI"],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Three.js", "Node.js", "Express", "Supabase (optional)"],
     github: "https://github.com/bajgaisandesh8-gif/NETWORKHUB",
     pending: [
-      "Tech list check: the NETWORKHUB README also lists Tailwind CSS, Motion and Three.js, and does not mention Google GenAI",
-      "Demo link once the Vercel deployment passes",
+      "Demo link once the deployment passes verification",
     ],
   },
   {
