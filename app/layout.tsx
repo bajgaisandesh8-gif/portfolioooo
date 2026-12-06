@@ -14,7 +14,7 @@ const display = localFont({
 });
 
 const description =
-  "Portfolio of Sandesh Bajgai, a Computer Science student from Itahari, Nepal, heading into cybersecurity. Projects, competition results, internship and lab notes.";
+  "Portfolio of Sandesh Bajgai, a Computer Science student from Itahari, Nepal, focused on cybersecurity, software development and networking. Projects, competition results and lab notes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
