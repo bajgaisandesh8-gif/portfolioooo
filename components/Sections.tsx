@@ -177,7 +177,7 @@ export function Experience() {
           <ul className="mt-3 space-y-4">
             {achievements.map((a, i) => (
               <li key={a.id} data-reveal style={delay(i * 0.06)}>
-                <a href={`#project-${a.projectId}`} className="card card-hover grid grid-cols-[104px_1fr] items-center gap-4 p-3 pr-4 sm:grid-cols-[150px_1fr]">
+                <a href={a.projectId === "achievements" ? "#achievements" : `#project-${a.projectId}`} className="card card-hover grid grid-cols-[104px_1fr] items-center gap-4 p-3 pr-4 sm:grid-cols-[150px_1fr]">
                   <span className="relative block aspect-video overflow-hidden rounded-lg">
                     <Image src={a.photo.src} alt={a.photo.alt} fill sizes="150px" className="object-cover" />
                   </span>
@@ -334,7 +334,7 @@ export function Topology() {
 
 export function Journey() {
   return (
-    <Section id="journey" index="09" label="Journey" title="How I got here"
+    <Section id="journey" index="08" label="Journey" title="How I got here"
       intro="What I've done so far, roughly in order.">
       <div className="grid gap-10 lg:grid-cols-[1fr_.6fr]">
         <ol className="relative ml-2 border-l border-line pl-7 sm:pl-9">
@@ -364,7 +364,7 @@ const principles = [
 
 export function Principles() {
   return (
-    <Section id="field-words" index="10" label="Principles" title="Ideas I build by">
+    <Section id="field-words" index="09" label="Principles" title="Ideas I build by">
       <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
         {principles.map((item, i) => (
           <li key={item.theme} data-reveal style={delay((i % 2) * 0.06)} className="bg-surface p-6 sm:p-8">
@@ -418,7 +418,7 @@ export function Contact() {
   const activeSocials = socials.filter(([key]) => profile.links[key]);
 
   return (
-    <Section id="contact" index="11" label="Contact" title="Let's talk"
+    <Section id="contact" index="10" label="Contact" title="Let's talk"
       intro="Questions about a project, an internship, or something you saw here? Send me a message.">
       <div className="grid items-start gap-5 lg:grid-cols-[.8fr_1.2fr]">
         <div data-reveal className="space-y-3">
